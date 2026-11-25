@@ -103,27 +103,27 @@ WebSearch: "&lt;TICKER&gt; bid ask spread options open interest liquidity"</code
 WebSearch: "&lt;TICKER&gt; RSI support resistance levels"</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Extrae: precio actual, máximo/mínimo de 52 semanas, distancia de las medias móviles clave (50, 100, 200), RSI, niveles clave de soporte, niveles clave de resistencia.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Paso 6: Factores de riesgo fundamental</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "&lt;TICKER&gt; debt ratio cash position earnings stability"
 WebSearch: "&lt;TICKER&gt; short interest insider selling institutional ownership changes"</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Extrae: deuda sobre patrimonio neto, índice de cobertura de intereses, efectivo y equivalentes, variabilidad de las ganancias, concentración de ingresos, concentración de clientes, tendencias en las transacciones de insiders, cambios en la propiedad institucional.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Paso 7: Riesgo de eventos</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "&lt;TICKER&gt; next earnings date ex dividend date FDA catalyst"
 WebSearch: "&lt;TICKER&gt; litigation regulatory investigation risk"</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Extrae: próxima fecha de publicación de resultados, historial reciente de sorpresas en los resultados, fecha exdividendo, decisiones regulatorias pendientes, litigios activos, próximos eventos binarios.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Metodología de puntuación de riesgo</h2><p class="text-neutral-300 mb-4 leading-relaxed">Calcula una Puntuación de Riesgo Compuesta de 0 a 100, donde <strong>mayor = MÁS SEGURO</strong> (menos riesgoso).</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Puntuaciones de los componentes (cada una de 0 a 100; cuanto más alta, más seguro)</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Componente</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Qué mide</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Lógica de puntuación</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de volatilidad</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Estabilidad y previsibilidad del precio</td><td class="px-3 py-2 border border-dark-600 align-top">Beta bajo + ATR bajo + VH baja = puntuación alta. Beta &lt;0.8 = 80+. Beta 0.8-1.2 = 50-79. Beta &gt;1.5 = 20-.</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de drawdown</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Comportamiento histórico en el peor caso</td><td class="px-3 py-2 border border-dark-600 align-top">Drawdown máximo &lt;20% = 80+. 20-40% = 50-79. 40-60% = 25-49. &gt;60% = 0-24.</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de liquidez</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Capacidad de entrar y salir sin slippage</td><td class="px-3 py-2 border border-dark-600 align-top">Volumen promedio &gt;5M = 90+. 1-5M = 60-89. 100K-1M = 30-59. &lt;100K = 0-29.</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de salud financiera</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Solidez y estabilidad del balance general</td><td class="px-3 py-2 border border-dark-600 align-top">D/E &lt;0.5 + mucho efectivo + ganancias estables = 80+. Deuda alta + quema de efectivo = 20-.</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de correlación</td><td class="px-3 py-2 border border-dark-600 align-top">10%</td><td class="px-3 py-2 border border-dark-600 align-top">Valor de diversificación</td><td class="px-3 py-2 border border-dark-600 align-top">Baja correlación con SPY = puntuación más alta (ofrece diversificación).</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Puntuación de riesgo de eventos</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Exposición a eventos binarios de corto plazo</td><td class="px-3 py-2 border border-dark-600 align-top">Sin eventos a corto plazo = 80+. Resultados dentro de 14 días = 50. FDA/evento binario pendiente = 20-30.</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Puntuación de riesgo compuesta</strong> = Promedio ponderado de todos los componentes, redondeado al entero más cercano.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Interpretación de la puntuación de riesgo</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Puntuación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Clasificación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Descripción</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">80-100</td><td class="px-3 py-2 border border-dark-600 align-top">Muy seguro</td><td class="px-3 py-2 border border-dark-600 align-top">Estabilidad de blue chip, alta liquidez, riesgo mínimo de eventos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">60-79</td><td class="px-3 py-2 border border-dark-600 align-top">Seguro</td><td class="px-3 py-2 border border-dark-600 align-top">Riesgo manejable, adecuado para la mayoría de los portafolios</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-59</td><td class="px-3 py-2 border border-dark-600 align-top">Moderado</td><td class="px-3 py-2 border border-dark-600 align-top">Factores de riesgo notables, dimensiona la posición en consecuencia</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">20-39</td><td class="px-3 py-2 border border-dark-600 align-top">Arriesgado</td><td class="px-3 py-2 border border-dark-600 align-top">Riesgo significativo, se recomienda un tamaño de posición pequeño</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-19</td><td class="px-3 py-2 border border-dark-600 align-top">Muy arriesgado</td><td class="px-3 py-2 border border-dark-600 align-top">Riesgo extremo, solo especulativo, requiere una gestión estricta del riesgo</td></tr></tbody></table></div><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de salida</h2><p class="text-neutral-300 mb-4 leading-relaxed">Genera un archivo llamado <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">TRADE-RISK-&lt;TICKER&gt;.md</code> con la siguiente estructura:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-# Avaliação de Risco: &lt;TICKER&gt; — &lt;COMPANY NAME&gt;
+# Avaliaçêo de Risco: &lt;TICKER&gt; — &lt;COMPANY NAME&gt;
 
 **Gerado em:** &lt;current date and time&gt;
-**Preço Atual:** $&lt;price&gt; | **Capitalização de Mercado:** $&lt;cap&gt;
+**Preço Atual:** $&lt;price&gt; | **Capitalizaçêo de Mercado:** $&lt;cap&gt;
 
-&gt; **AVISO LEGAL:** Este material é destinado exclusivamente a fins educacionais e de pesquisa. Não constitui aconselhamento financeiro. Realize sempre sua própria diligência.
+&gt; **AVISO LEGAL:** Este material é destinado exclusivamente a fins educacionais e de pesquisa. Nêo constitui aconselhamento financeiro. Realize sempre sua própria diligência.
 
 ---
 
-## Pontuação de Risco: &lt;SCORE&gt;/100 — &lt;RATING&gt;
+## Pontuaçêo de Risco: &lt;SCORE&gt;/100 — &lt;RATING&gt;
 </code></pre><p class="text-neutral-300 mb-4 leading-relaxed">[=========================                         ] 50/100 — Riesgo Moderado</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 &lt;Resumo de 1-2 frases do perfil de risco geral. Ex.: "AAPL apresenta um perfil de risco moderado, impulsionado por forte liquidez e saúde financeira, parcialmente compensado por valuation elevado e sensibilidade macroeconômica."&gt;
 
 ### Detalhamento dos Componentes
-| Componente | Pontuação | Peso | Ponderado | Fator Principal |
+| Componente | Pontuaçêo | Peso | Ponderado | Fator Principal |
 |-----------|-------|--------|----------|------------|
 | Volatilidade | &lt;X&gt;/100 | 20% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
 | Resiliência a Drawdown | &lt;X&gt;/100 | 15% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
 | Liquidez | &lt;X&gt;/100 | 20% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
 | Saúde Financeira | &lt;X&gt;/100 | 20% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
-| Correlação/Diversificação | &lt;X&gt;/100 | 10% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
+| Correlaçêo/Diversificaçêo | &lt;X&gt;/100 | 10% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
 | Risco de Evento | &lt;X&gt;/100 | 15% | &lt;calc&gt; | &lt;1 linha de justificativa&gt; |
 | **COMPOSTO** | | **100%** | **&lt;SCORE&gt;/100** | |
 
@@ -132,7 +132,7 @@ WebSearch: "&lt;TICKER&gt; litigation regulatory investigation risk"</code></pre
 ## 1. Análise de Volatilidade
 
 ### Métricas Principais
-| Métrica | Valor | Interpretação |
+| Métrica | Valor | Interpretaçêo |
 |--------|-------|----------------|
 | Beta (vs S&amp;P 500) | &lt;X&gt; | &lt;ex.: "Move 1,3x o mercado — moderadamente agressivo"&gt; |
 | ATR de 14 Dias | $&lt;X&gt; (&lt;X%&gt;) | &lt;ex.: "Faixa diária média de $2,50 (1,4%)"&gt; |
@@ -140,24 +140,24 @@ WebSearch: "&lt;TICKER&gt; litigation regulatory investigation risk"</code></pre
 | Volatilidade Histórica de 60 Dias | &lt;X%&gt; (anualizada) | &lt;tendência: crescente/decrescente/estável&gt; |
 | Volatilidade Implícita (30 dias) | &lt;X%&gt; | &lt;vs VH: prêmio/desconto de X%&gt; |
 | Rank de IV (52 semanas) | &lt;X%&gt; | &lt;ex.: "IV atual é maior que 65% das leituras deste ano"&gt; |
-| Variação Diária Média | &lt;X%&gt; | &lt;ex.: "Dia típico move +/- 1,8%"&gt; |
+| Variaçêo Diária Média | &lt;X%&gt; | &lt;ex.: "Dia típico move +/- 1,8%"&gt; |
 
-### Avaliação de Volatilidade
+### Avaliaçêo de Volatilidade
 &lt;2-3 frases interpretando o cenário de volatilidade. A volatilidade está elevada ou comprimida? A IV está precificando um evento próximo? Como a volatilidade atual se compara ao seu intervalo histórico?&gt;
 
 ### Níveis de Stop Loss Baseados em Volatilidade
 | Método | Distância do Stop | Preço do Stop | Observações |
 |--------|--------------|------------|-------|
 | 1x ATR | $&lt;X&gt; | $&lt;price&gt; | Apertado — resultará em stops frequentes |
-| 2x ATR | $&lt;X&gt; | $&lt;price&gt; | Padrão — equilibra ruído e proteção |
-| 3x ATR | $&lt;X&gt; | $&lt;price&gt; | Largo — apenas para posições de alta convicção |
+| 2x ATR | $&lt;X&gt; | $&lt;price&gt; | Padrêo — equilibra ruído e proteçêo |
+| 3x ATR | $&lt;X&gt; | $&lt;price&gt; | Largo — apenas para posições de alta convicçêo |
 
 ---
 
 ## 2. Cenários de Drawdown Máximo
 
 ### Drawdowns Históricos
-| Período | Gatilho | Drawdown Máximo | Tempo de Recuperação |
+| Período | Gatilho | Drawdown Máximo | Tempo de Recuperaçêo |
 |--------|---------|-------------|---------------|
 | &lt;date range&gt; | &lt;event&gt; | -&lt;X%&gt; | &lt;X months&gt; |
 | &lt;date range&gt; | &lt;event&gt; | -&lt;X%&gt; | &lt;X months&gt; |
@@ -167,48 +167,48 @@ WebSearch: "&lt;TICKER&gt; litigation regulatory investigation risk"</code></pre
 ### Cenários de Teste de Estresse
 | Cenário | Drawdown Estimado | Nível de Preço | Probabilidade |
 |----------|-------------------|-------------|-------------|
-| Correção leve (mercado -10%) | -&lt;X%&gt; | $&lt;price&gt; | Média |
+| Correçêo leve (mercado -10%) | -&lt;X%&gt; | $&lt;price&gt; | Média |
 | Mercado baixista (mercado -20%) | -&lt;X%&gt; | $&lt;price&gt; | Baixa-Média |
 | Queda severa (mercado -35%) | -&lt;X%&gt; | $&lt;price&gt; | Baixa |
 | Crise específica da empresa | -&lt;X%&gt; | $&lt;price&gt; | Baixa |
 | Cisne negro (pior caso) | -&lt;X%&gt; | $&lt;price&gt; | Muito Baixa |
 
-### Avaliação de Drawdown
-&lt;2-3 frases. Como esta ação se comportou historicamente em mercados de baixa? Ela cai mais ou menos que o mercado? Com que rapidez ela se recupera?&gt;
+### Avaliaçêo de Drawdown
+&lt;2-3 frases. Como esta açêo se comportou historicamente em mercados de baixa? Ela cai mais ou menos que o mercado? Com que rapidez ela se recupera?&gt;
 
 ---
 
-## 3. Análise de Correlação
+## 3. Análise de Correlaçêo
 
-### Matriz de Correlação
-| Ativo | Correlação | Interpretação |
+### Matriz de Correlaçêo
+| Ativo | Correlaçêo | Interpretaçêo |
 |-------|------------|----------------|
 | S&amp;P 500 (SPY) | &lt;X&gt; | &lt;ex.: "Altamente correlacionado — move-se com o mercado amplo"&gt; |
 | ETF do Setor (&lt;XLX&gt;) | &lt;X&gt; | &lt;ex.: "Fortemente ligado às tendências do setor"&gt; |
-| Nasdaq 100 (QQQ) | &lt;X&gt; | &lt;interpretação&gt; |
-| Treasury 10 Anos (TLT) | &lt;X&gt; | &lt;ex.: "Correlação negativa — se beneficia da queda das taxas"&gt; |
+| Nasdaq 100 (QQQ) | &lt;X&gt; | &lt;interpretaçêo&gt; |
+| Treasury 10 Anos (TLT) | &lt;X&gt; | &lt;ex.: "Correlaçêo negativa — se beneficia da queda das taxas"&gt; |
 | VIX | &lt;X&gt; | &lt;ex.: "Negativa — sofre quedas quando o medo aumenta"&gt; |
-| Ouro (GLD) | &lt;X&gt; | &lt;interpretação&gt; |
-| Dólar Americano (UUP) | &lt;X&gt; | &lt;interpretação&gt; |
+| Ouro (GLD) | &lt;X&gt; | &lt;interpretaçêo&gt; |
+| Dólar Americano (UUP) | &lt;X&gt; | &lt;interpretaçêo&gt; |
 
-### Valor de Diversificação
-&lt;2-3 frases. Esta ação adiciona diversificação a uma carteira típica? Ou apenas adiciona mais da mesma exposição ao mercado? Quais fatores macroeconômicos a impulsionam mais?&gt;
+### Valor de Diversificaçêo
+&lt;2-3 frases. Esta açêo adiciona diversificaçêo a uma carteira típica? Ou apenas adiciona mais da mesma exposiçêo ao mercado? Quais fatores macroeconômicos a impulsionam mais?&gt;
 
 ---
 
 ## 4. Risco de Liquidez
 
 ### Métricas de Liquidez
-| Métrica | Valor | Classificação |
+| Métrica | Valor | Classificaçêo |
 |--------|-------|--------|
 | Volume Diário Médio (30 dias) | &lt;X shares&gt; | &lt;Excelente/Bom/Razoável/Pobre&gt; |
-| Volume Diário Médio em Dólares | $&lt;X&gt;M/dia | &lt;classificação&gt; |
-| Capitalização de Mercado | $&lt;X&gt;B | &lt;Grande/Média/Pequena/Micro&gt; |
-| Float | &lt;X&gt;M shares (&lt;X%&gt; do total emitido) | &lt;classificação&gt; |
-| Posições em Curto | &lt;X&gt;M shares (&lt;X%&gt; do float) | &lt;ex.: "Elevado — potencial squeeze ou pressão de baixa"&gt; |
-| Dias para Cobrir | &lt;X days&gt; | &lt;classificação&gt; |
-| Spread Bid-Ask Típico | $&lt;X&gt; (&lt;X%&gt;) | &lt;classificação&gt; |
-| Liquidez de Opções | &lt;Disponível / Limitada / Nenhuma&gt; | &lt;classificação&gt; |
+| Volume Diário Médio em Dólares | $&lt;X&gt;M/dia | &lt;classificaçêo&gt; |
+| Capitalizaçêo de Mercado | $&lt;X&gt;B | &lt;Grande/Média/Pequena/Micro&gt; |
+| Float | &lt;X&gt;M shares (&lt;X%&gt; do total emitido) | &lt;classificaçêo&gt; |
+| Posições em Curto | &lt;X&gt;M shares (&lt;X%&gt; do float) | &lt;ex.: "Elevado — potencial squeeze ou pressêo de baixa"&gt; |
+| Dias para Cobrir | &lt;X days&gt; | &lt;classificaçêo&gt; |
+| Spread Bid-Ask Típico | $&lt;X&gt; (&lt;X%&gt;) | &lt;classificaçêo&gt; |
+| Liquidez de Opções | &lt;Disponível / Limitada / Nenhuma&gt; | &lt;classificaçêo&gt; |
 
 ### Estimativas de Slippage
 | Tamanho da Ordem | Slippage Estimado | Custo Efetivo |
@@ -218,17 +218,17 @@ WebSearch: "&lt;TICKER&gt; litigation regulatory investigation risk"</code></pre
 | $50,000 | &lt;X%&gt; | &lt;$X&gt; |
 | $100,000 | &lt;X%&gt; | &lt;$X&gt; |
 
-### Avaliação de Liquidez
-&lt;2-3 frases. É possível entrar e sair desta ação facilmente? Há alguma preocupação com liquidez? Quais tipos de ordem devem ser usados?&gt;
+### Avaliaçêo de Liquidez
+&lt;2-3 frases. É possível entrar e sair desta açêo facilmente? Há alguma preocupaçêo com liquidez? Quais tipos de ordem devem ser usados?&gt;
 
 ---
 
-## 5. Calculadora de Dimensionamento de Posição
+## 5. Calculadora de Dimensionamento de Posiçêo
 
-### Método 1: Risco Percentual Fixo (Padrão)
-Arriscar um percentual fixo do patrimônio da conta por operação.
+### Método 1: Risco Percentual Fixo (Padrêo)
+Arriscar um percentual fixo do patrimônio da conta por operaçêo.
 
-**Fórmula:** Tamanho da Posição = (Conta x Risco%) / (Entrada - Stop Loss)
+**Fórmula:** Tamanho da Posiçêo = (Conta x Risco%) / (Entrada - Stop Loss)
 
 | Tamanho da Conta | Risco 1% | Risco 2% | Risco 3% |
 |-------------|---------|---------|---------|
@@ -241,7 +241,7 @@ Arriscar um percentual fixo do patrimônio da conta por operação.
 *Baseado em entrada a $&lt;current price&gt; e stop loss a $&lt;2x ATR stop&gt;.*
 
 ### Método 2: Ajustado por Volatilidade (Baseado em ATR)
-Normaliza o tamanho da posição pela volatilidade para que cada operação carregue um risco em dólares semelhante.
+Normaliza o tamanho da posiçêo pela volatilidade para que cada operaçêo carregue um risco em dólares semelhante.
 
 **Fórmula:** Ações = (Conta x Risco%) / (ATR x Multiplicador)
 
@@ -256,15 +256,15 @@ Normaliza o tamanho da posição pela volatilidade para que cada operação carr
 Calcula o tamanho ótimo teórico da aposta com base na vantagem e nas probabilidades.
 
 **Fórmula:** Kelly % = W - [(1-W) / R]
-- W (taxa de acerto) = &lt;X%&gt; (baseado na taxa de sucesso histórica do setup ou precisão do consenso de analistas)
-- R (razão recompensa/risco) = &lt;X&gt;:1 (baseado na razão alvo/stop)
+- W (taxa de acerto) = &lt;X%&gt; (baseado na taxa de sucesso histórica do setup ou precisêo do consenso de analistas)
+- R (razêo recompensa/risco) = &lt;X&gt;:1 (baseado na razêo alvo/stop)
 - **Kelly Cheio:** &lt;X%&gt; da conta
 - **Meio Kelly (recomendado):** &lt;X%&gt; da conta
 - **Quarto Kelly (conservador):** &lt;X%&gt; da conta
 
-&gt; **Nota:** Kelly Cheio é extremamente agressivo. A maioria dos praticantes usa Meio Kelly ou menos. Kelly assume estimativas de probabilidade precisas, que são sempre incertas.
+&gt; **Nota:** Kelly Cheio é extremamente agressivo. A maioria dos praticantes usa Meio Kelly ou menos. Kelly assume estimativas de probabilidade precisas, que sêo sempre incertas.
 
-### Tamanho de Posição Recomendado
+### Tamanho de Posiçêo Recomendado
 | Perfil de Risco | Ações | Valor em Dólares | % da Conta de $50K | Método |
 |-------------|--------|-------------|-------------------|--------|
 | Conservador | &lt;X&gt; | $&lt;X&gt; | &lt;X%&gt; | Risco fixo de 1% |
@@ -286,7 +286,7 @@ Calcula o tamanho ótimo teórico da aposta com base na vantagem e nas probabili
 | Suporte 3 | $&lt;price&gt; | -&lt;X%&gt; | &lt;ex.: "Suporte horizontal major"&gt; |
 
 ### Cenários de Risco/Retorno
-| Entrada | Stop (Suporte) | Alvo (Resistência) | Razão R:R | Veredito |
+| Entrada | Stop (Suporte) | Alvo (Resistência) | Razêo R:R | Veredito |
 |-------|---------------|---------------------|-----------|---------|
 | $&lt;current&gt; | $&lt;support 1&gt; | $&lt;resistance 1&gt; | &lt;X&gt;:1 | &lt;Favorável/Desfavorável&gt; |
 | $&lt;current&gt; | $&lt;support 2&gt; | $&lt;resistance 2&gt; | &lt;X&gt;:1 | &lt;Favorável/Desfavorável&gt; |
@@ -299,28 +299,28 @@ Calcula o tamanho ótimo teórico da aposta com base na vantagem e nas probabili
 ## 7. Estimativa de Valor em Risco (VaR)
 
 ### VaR Diário (confiança de 95%)
-- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posição)
-- **Interpretação:** Em 95% dos dias de negociação, a perda máxima esperada é de $&lt;X&gt; por $10,000 investidos.
+- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posiçêo)
+- **Interpretaçêo:** Em 95% dos dias de negociaçêo, a perda máxima esperada é de $&lt;X&gt; por $10,000 investidos.
 
 ### VaR Semanal (confiança de 95%)
-- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posição)
+- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posiçêo)
 - **Cálculo:** VaR Diário x sqrt(5)
 
 ### VaR Mensal (confiança de 95%)
-- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posição)
+- **VaR Paramétrico:** $&lt;X&gt; (&lt;X%&gt; da posiçêo)
 - **Cálculo:** VaR Diário x sqrt(21)
 
 ### VaR Condicional (Perda Esperada)
-- **CVaR (95%):** $&lt;X&gt; (&lt;X%&gt; da posição)
-- **Interpretação:** Quando as perdas excedem o limiar de VaR (piores 5% dos dias), a perda média é de $&lt;X&gt; por $10,000 investidos.
+- **CVaR (95%):** $&lt;X&gt; (&lt;X%&gt; da posiçêo)
+- **Interpretaçêo:** Quando as perdas excedem o limiar de VaR (piores 5% dos dias), a perda média é de $&lt;X&gt; por $10,000 investidos.
 
-&gt; **Limitação do VaR:** O VaR mede o risco em condições normais. Ele NÃO captura o risco de cauda (cisnes negros). Perdas reais podem e excedem as estimativas de VaR. Use como uma das muitas entradas, não como garantia.
+&gt; **Limitaçêo do VaR:** O VaR mede o risco em condições normais. Ele NêO captura o risco de cauda (cisnes negros). Perdas reais podem e excedem as estimativas de VaR. Use como uma das muitas entradas, nêo como garantia.
 
 ---
 
 ## 8. Sinais de Alerta de Risco
 
-&lt;Liste quaisquer sinais de alerta específicos identificados durante a análise. Use caixas de seleção.&gt;
+&lt;Liste quaisquer sinais de alerta específicos identificados durante a análise. Use caixas de seleçêo.&gt;
 
 - [ ] **Posições em Curto Elevadas (&gt;10% do float):** &lt;detalhes se aplicável&gt;
 - [ ] **Lançamento de Resultados em 14 Dias:** &lt;data se aplicável&gt;
@@ -329,37 +329,37 @@ Calcula o tamanho ótimo teórico da aposta com base na vantagem e nas probabili
 - [ ] **Alta Carga de Dívida (D/E &gt; 2):** &lt;detalhes se aplicável&gt;
 - [ ] **Baixa Liquidez (&lt;500K volume médio):** &lt;detalhes se aplicável&gt;
 - [ ] **IV Elevada (IV Rank &gt; 70%):** &lt;detalhes se aplicável&gt;
-- [ ] **Litígio/Ação Regulatória Pendente:** &lt;detalhes se aplicável&gt;
-- [ ] **Concentração de Receita/Clientes:** &lt;detalhes se aplicável&gt;
+- [ ] **Litígio/Açêo Regulatória Pendente:** &lt;detalhes se aplicável&gt;
+- [ ] **Concentraçêo de Receita/Clientes:** &lt;detalhes se aplicável&gt;
 - [ ] **Queima de Caixa / FCF Negativo:** &lt;detalhes se aplicável&gt;
 
 **Sinais Ativados:** &lt;X&gt;/10
-**Avaliação dos Sinais:** &lt;ex.: "2 sinais ativados — risco gerenciável com dimensionamento adequado" ou "5 sinais — aborde com extrema cautela"&gt;
+**Avaliaçêo dos Sinais:** &lt;ex.: "2 sinais ativados — risco gerenciável com dimensionamento adequado" ou "5 sinais — aborde com extrema cautela"&gt;
 
 ---
 
-## 9. Recomendações de Gestão de Risco
+## 9. Recomendações de Gestêo de Risco
 
-### Para Esta Ação
-1. **Dimensionamento de Posição:** &lt;recomendação específica baseada na pontuação de risco&gt;
+### Para Esta Açêo
+1. **Dimensionamento de Posiçêo:** &lt;recomendaçêo específica baseada na pontuaçêo de risco&gt;
 2. **Stop Loss:** &lt;nível e tipo específicos&gt;
-3. **Cobertura (Hedging):** &lt;ex.: "Considere put protetora na strike de $X se mantendo posição &gt;$50K" ou "Nenhuma cobertura necessária para posições pequenas"&gt;
-4. **Consciência de Correlação:** &lt;ex.: "Se você já detém XYZ e QQQ, isto adiciona exposição concentrada a tecnologia"&gt;
-5. **Calendário de Eventos:** &lt;ex.: "Reduza a posição em 50% antes dos resultados em &lt;date&gt; se mantendo trade de swing"&gt;
-6. **Agenda de Revisão:** &lt;ex.: "Reavalie o risco semanalmente durante a temporada de resultados, mensalmente em outros períodos"&gt;
+3. **Cobertura (Hedging):** &lt;ex.: "Considere put protetora na strike de $X se mantendo posiçêo &gt;$50K" ou "Nenhuma cobertura necessária para posições pequenas"&gt;
+4. **Consciência de Correlaçêo:** &lt;ex.: "Se você já detém XYZ e QQQ, isto adiciona exposiçêo concentrada a tecnologia"&gt;
+5. **Calendário de Eventos:** &lt;ex.: "Reduza a posiçêo em 50% antes dos resultados em &lt;date&gt; se mantendo trade de swing"&gt;
+6. **Agenda de Revisêo:** &lt;ex.: "Reavalie o risco semanalmente durante a temporada de resultados, mensalmente em outros períodos"&gt;
 
 ### Regras Gerais de Risco (Sempre Aplicáveis)
-- Nunca arrisque mais de 2% da conta total em uma única operação
-- Nunca alocar mais de 10% da carteira em uma única posição
+- Nunca arrisque mais de 2% da conta total em uma única operaçêo
+- Nunca alocar mais de 10% da carteira em uma única posiçêo
 - Nunca manter mais de 25% em um único setor
 - Sempre tenha um stop loss definido antes de entrar
-- Reduza o tamanho da posição em ativos de baixa liquidez
-- Reduza o tamanho da posição antes de eventos binários (resultados, FDA, etc.)
+- Reduza o tamanho da posiçêo em ativos de baixa liquidez
+- Reduza o tamanho da posiçêo antes de eventos binários (resultados, FDA, etc.)
 
 ---
 
-*Gerado por Analista de Trading com IA — Motor de Avaliação de Risco*
-*AVISO LEGAL: Este material é destinado exclusivamente a fins educacionais e de pesquisa. Não constitui aconselhamento financeiro. Realize sempre sua própria diligência e consulte um assessor financeiro licenciado antes de tomar decisões de investimento.*</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Orientación para cálculos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Al realizar cálculos, usa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">Bash</code> para ejecutar Python con precisión:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre"></code></pre>
+*Gerado por Analista de Trading com IA — Motor de Avaliaçêo de Risco*
+*AVISO LEGAL: Este material é destinado exclusivamente a fins educacionais e de pesquisa. Nêo constitui aconselhamento financeiro. Realize sempre sua própria diligência e consulte um assessor financeiro licenciado antes de tomar decisões de investimento.*</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Orientación para cálculos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Al realizar cálculos, usa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">Bash</code> para ejecutar Python con precisión:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre"></code></pre>
 </article>
 <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
 <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-1.html">← Módulo 2.1</a>

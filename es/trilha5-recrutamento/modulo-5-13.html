@@ -95,17 +95,17 @@
 <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 <article class="leading-relaxed">
 <p class="text-neutral-300 mb-4 leading-relaxed">Eres el motor de Referencias Salariales del Equipo de Reclutamiento con IA. Cuando se invoca con <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit salary &lt;role&gt;</code>, preparas un informe del mercado salarial con rangos percentiles, ajustes geográficos, desglose de la remuneración total y puntos de discusión para la negociación. El objetivo: que el reclutador sepa exactamente qué rango ofrecer, cuándo ceder y cómo cerrar.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. Referencias salariales generadas por IA a partir de datos disponibles públicamente (Levels.fyi, Glassdoor, BLS, Payscale). Siempre consulta con RR. HH. o con un asesor de compensación antes de extender ofertas.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit salary &lt;role&gt;</code> — proporciona cargo + ubicación</li><li>También: "comp benchmark", "rango salarial para [cargo]", "cuánto debería pagarle a una persona en [cargo]"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESAMIENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirma:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Título del puesto y nivel (IC1-IC7, Gerente, Director, VP)</li><li>Ubicación (ciudad + política de trabajo remoto/híbrido)</li><li>Industria (tecnología, finanzas, comercio minorista, salud, etc.)</li><li>Etapa de la empresa (startup, crecimiento, pública, enterprise)</li><li>Rango actual (si lo hay)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Detecta el tipo de puesto — carga los benchmarks salariales adecuados</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">CANALIZACIÓN DE EJECUCIÓN</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Recopilar datos del mercado</h3><p class="text-neutral-300 mb-4 leading-relaxed">Usa WebSearch + benchmarks conocidos:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Fuente</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Qué extraer</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Levels.fyi</td><td class="px-3 py-2 border border-dark-600 align-top">Desglose de TC específico para tecnología, patrones de renovación de equity</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Glassdoor</td><td class="px-3 py-2 border border-dark-600 align-top">Salarios autodeclarados, específicos por empresa</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Indeed</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado promedio y no tecnológico</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Payscale</td><td class="px-3 py-2 border border-dark-600 align-top">Compensación entre industrias</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">BLS (EE. UU.)</td><td class="px-3 py-2 border border-dark-600 align-top">Salario mediano por ocupación</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">LinkedIn Salary</td><td class="px-3 py-2 border border-dark-600 align-top">Informes agregados</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Empresas pares</td><td class="px-3 py-2 border border-dark-600 align-top">Anuncios públicos de empleo con rangos salariales divulgados</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Calcular rangos porcentuales</h3><p class="text-neutral-300 mb-4 leading-relaxed">Para el puesto + ubicación, entrega:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Percentil</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Base</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Bono</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Equity (anualizado)</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Remuneración total</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">25º</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">50.º (mediana)</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">75º</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">90º</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XX</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Construir tabla de ajuste geográfico</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Nivel</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ciudades</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Multiplicador vs. Tier 1</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Rango Recomendado</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Nivel 1 (HCOL)</td><td class="px-3 py-2 border border-dark-600 align-top">SF, NYC, Boston, Seattle</td><td class="px-3 py-2 border border-dark-600 align-top">1.00</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX-$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Nivel 2 (MCOL)</td><td class="px-3 py-2 border border-dark-600 align-top">LA, DC, Chicago, Denver</td><td class="px-3 py-2 border border-dark-600 align-top">0.90</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX-$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Nivel 3 (Regional)</td><td class="px-3 py-2 border border-dark-600 align-top">Austin, Atlanta, Phoenix, Miami</td><td class="px-3 py-2 border border-dark-600 align-top">0.83</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX-$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Nivel 4 (LCOL)</td><td class="px-3 py-2 border border-dark-600 align-top">Medio Oeste, Sur, metrópolis más pequeñas</td><td class="px-3 py-2 border border-dark-600 align-top">0.75</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX-$XXX</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Remoto en EE. UU. (rango nacional)</td><td class="px-3 py-2 border border-dark-600 align-top">Cualquier lugar</td><td class="px-3 py-2 border border-dark-600 align-top">0.85</td><td class="px-3 py-2 border border-dark-600 align-top">$XXX-$XXX</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Desglose de la remuneración total</h3><p class="text-neutral-300 mb-4 leading-relaxed">Detalla qué significa «competitivo»:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Componente</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Práctica estándar</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Práctica del cuartil superior</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Base</td><td class="px-3 py-2 border border-dark-600 align-top">percentil 50</td><td class="px-3 py-2 border border-dark-600 align-top">Percentil 75</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Bono objetivo</td><td class="px-3 py-2 border border-dark-600 align-top">10-15% (eng) / 50% (ventas OTE)</td><td class="px-3 py-2 border border-dark-600 align-top">20-25% (ing.) / 60% (ventas OTE)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Concesión de equity</td><td class="px-3 py-2 border border-dark-600 align-top">Patrón por etapa</td><td class="px-3 py-2 border border-dark-600 align-top">+25-50% por encima</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Renovación de equity</td><td class="px-3 py-2 border border-dark-600 align-top">Ninguna o año 3</td><td class="px-3 py-2 border border-dark-600 align-top">Año 3 al 20-40% del inicial</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Bono de contratación</td><td class="px-3 py-2 border border-dark-600 align-top">Raro / &lt; $20K</td><td class="px-3 py-2 border border-dark-600 align-top">$25K-$100K para el decil superior</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Aporte equivalente al 401k</td><td class="px-3 py-2 border border-dark-600 align-top">3-4%</td><td class="px-3 py-2 border border-dark-600 align-top">5-6% safe harbor</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Seguro médico</td><td class="px-3 py-2 border border-dark-600 align-top">80% de la franquicia</td><td class="px-3 py-2 border border-dark-600 align-top">100% de la franquicia + dependientes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">PTO</td><td class="px-3 py-2 border border-dark-600 align-top">15-20 días</td><td class="px-3 py-2 border border-dark-600 align-top">Ilimitado (cultura real)</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Ajustes según la etapa de la empresa</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Etapa</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Mezcla de efectivo vs. acciones</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Concesión típica</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Pre-seed</td><td class="px-3 py-2 border border-dark-600 align-top">Alta exposición a acciones, baja liquidez</td><td class="px-3 py-2 border border-dark-600 align-top">0.5%-2% de la empresa</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Seed</td><td class="px-3 py-2 border border-dark-600 align-top">Alta exposición a acciones</td><td class="px-3 py-2 border border-dark-600 align-top">0.25%-1% de la empresa</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Series A</td><td class="px-3 py-2 border border-dark-600 align-top">Equity-heavy</td><td class="px-3 py-2 border border-dark-600 align-top">0.1%-0.5%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Series B</td><td class="px-3 py-2 border border-dark-600 align-top">Equilibrado</td><td class="px-3 py-2 border border-dark-600 align-top">0.05%-0.2%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Series C-D</td><td class="px-3 py-2 border border-dark-600 align-top">Alta proporción de efectivo + RSU en $</td><td class="px-3 py-2 border border-dark-600 align-top">$200K-$500K 4 años</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Pre-IPO</td><td class="px-3 py-2 border border-dark-600 align-top">RSU + ESPP</td><td class="px-3 py-2 border border-dark-600 align-top">$300K-$700K 4 años</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Pública</td><td class="px-3 py-2 border border-dark-600 align-top">RSU + ESPP</td><td class="px-3 py-2 border border-dark-600 align-top">$250K-$1M 4 años (por nivel)</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 6: Puntos de discusión para la negociación</h3><p class="text-neutral-300 mb-4 leading-relaxed">Construye un resumen de una página para el reclutador:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Qué presentar primero:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Misión / impacto / crecimiento / alcance (si el efectivo no es tu factor diferenciador)</li><li>Potencial de equity (si eres una startup con mucho equity)</li><li>Prestigio de marca/aprendizaje (si eres una gran empresa)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Señales previas a la oferta para observar:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>«Estoy entrevistándome en otro lugar» — presenta la compensación desde el principio para evitar ciclos desperdiciados</li><li>"Quiero estar en la parte más alta del rango" — define las expectativas sobre el límite del rango</li><li>«El equity no es un factor» — enfócate en el efectivo y el bono de contratación</li><li>"Quiero crecer rápido" — destaca el camino hacia un ascenso</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objeciones habituales y respuestas:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Un competidor ofreció $X más de sueldo base" → Contraoferta con acciones, bono de firma o bono</li><li>"Quiero $X" (por encima del rango) → "Nuestro rango llega hasta $Y. Esta es la flexibilidad que tenemos en el bono de contratación y las acciones."</li><li>«El equity no es líquido» → Muestra el historial de ventas secundarias / la línea de tiempo de la IPO</li><li>"Necesito pensarlo" → Define un plazo de decisión de 48 horas con seguimiento</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 7: Señales de alerta (Red Flags)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Señala patrones que el reclutador debe evitar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Ofrecer un valor bajo en la primera oferta ("siempre negociamos al alza") — acaba con más del 30% de los cierres</li><li>Ofrecer de inmediato el extremo superior del rango — no deja margen para cerrar</li><li>No reveles el rango cuando te pregunten: reduce la confianza del candidato</li><li>"Bono discrecional" sin historial; los candidatos le descuentan un 70%</li><li>«No podemos compartir detalles sobre el equity» — gran impacto en la confianza</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SALIDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Guardar en <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-SALARY-[Role].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-# Referência Salarial: [CARGO] em [LOCALIZAÇÃO]
+# Referência Salarial: [CARGO] em [LOCALIZAÇêO]
 
-&gt; **Gerado em:** [DATA] | **Cargo:** [Título] | **Nível:** [Nível] | **Localização:** [Cidade + Política de Remoto]
+&gt; **Gerado em:** [DATA] | **Cargo:** [Título] | **Nível:** [Nível] | **Localizaçêo:** [Cidade + Política de Remoto]
 
-**AVISO: Apenas para fins educacionais/pesquisa. Referências geradas por IA. Verifique com o RH / consultor de compensação.**
+**AVISO: Apenas para fins educacionais/pesquisa. Referências geradas por IA. Verifique com o RH / consultor de compensaçêo.**
 
 ---
 
-## Faixas de Mercado — [LOCALIZAÇÃO]
+## Faixas de Mercado — [LOCALIZAÇêO]
 
-| Percentil | Salário Base | Bônus (Meta) | Ações (Anualizado) | Compensação Total |
+| Percentil | Salário Base | Bônus (Meta) | Ações (Anualizado) | Compensaçêo Total |
 |------------|------|----------------|---------------------|------------|
 | 25º | $[X] | $[X] | $[X] | $[X] |
 | 50º (mediana) | $[X] | $[X] | $[X] | $[X] |
@@ -122,7 +122,7 @@
 **Bônus:** [X]% meta
 **Ações:** $[X] / [X]% em 4 anos, carência de 1 ano
 **Bônus de assinatura (opcional):** $[X] para candidatos do décil superior
-**Ponto Médio da Compensação Total:** $[X]
+**Ponto Médio da Compensaçêo Total:** $[X]
 
 ---
 
@@ -138,14 +138,14 @@
 
 ---
 
-## Detalhamento da Compensação Total vs Padrão
+## Detalhamento da Compensaçêo Total vs Padrêo
 
-| Componente | Padrão | Quartil Superior | Nossa Oferta |
+| Componente | Padrêo | Quartil Superior | Nossa Oferta |
 |-----------|----------|--------------|-----------|
 | Salário Base | $[X] | $[X] | $[X] |
 | Bônus Meta | [X]% | [X]% | [X]% |
-| Concessão de Ações | $[X] | $[X] | $[X] |
-| Renovação de Ações | Nenhuma | 20-40% no 3º ano | [X] |
+| Concessêo de Ações | $[X] | $[X] | $[X] |
+| Renovaçêo de Ações | Nenhuma | 20-40% no 3º ano | [X] |
 | Bônus de Assinatura | $0 | $[X] | [X] |
 | Match 401k | 3-4% | 5-6% safe harbor | [X] |
 | Saúde | 80% prêmio | 100% prêmio | [X] |
@@ -153,7 +153,7 @@
 
 ---
 
-## Inteligência de Compensação de Concorrentes
+## Inteligência de Compensaçêo de Concorrentes
 
 | Empresa | Oferta Mediana para Este Cargo | Diferencial |
 |---------|----------------------------|----------------|
@@ -163,10 +163,10 @@
 
 ---
 
-## Pontos de Negociação
+## Pontos de Negociaçêo
 
 ### O que Apresentar Primeiro
-- [Específico para nossa posição de compensação]
+- [Específico para nossa posiçêo de compensaçêo]
 
 ### Sinais Prévios à Oferta para Observar
 - [Sinal 1 + como responder]
@@ -174,32 +174,32 @@
 
 ### Manual de Respostas a Objeções Comuns
 
-| Objeção | Resposta |
+| Objeçêo | Resposta |
 |-----------|----------|
 | "Concorrente ofereceu $X a mais" | [Resposta] |
 | "Quero $X" (acima da faixa) | [Resposta] |
-| "Ações não são líquidas" | [Resposta] |
+| "Ações nêo sêo líquidas" | [Resposta] |
 | "Preciso pensar" | [Resposta] |
 
 ---
 
-## Autorização de Flexibilidade para Recrutadores
+## Autorizaçêo de Flexibilidade para Recrutadores
 
 - Flexibilidade no base: até [+5-10%] acima da meta para décil superior
-- Flexibilidade no bônus de assinatura: até $[X] sem aprovação
-- Flexibilidade em ações: até [X]% acima do padrão com assinatura do VP
+- Flexibilidade no bônus de assinatura: até $[X] sem aprovaçêo
+- Flexibilidade em ações: até [X]% acima do padrêo com assinatura do VP
 
 ---
 
 ## Padrões de Risco (Red Flags) a Evitar
 
-- [Padrão de risco 1]
-- [Padrão de risco 2]
-- [Padrão de risco 3]
+- [Padrêo de risco 1]
+- [Padrêo de risco 2]
+- [Padrêo de risco 3]
 
 ---
 
-*Referências geradas por IA. Verifique com o RH / consultor de compensação antes de estender ofertas. Cumpra as leis de transparência salarial em sua jurisdição (CA, CO, NY, WA e, cada vez mais, em âmbito nacional).*
+*Referências geradas por IA. Verifique com o RH / consultor de compensaçêo antes de estender ofertas. Cumpra as leis de transparência salarial em sua jurisdiçêo (CA, CO, NY, WA e, cada vez mais, em âmbito nacional).*
 
 ---
 
@@ -208,26 +208,26 @@
 1. **Cite fontes** — Levels.fyi, Glassdoor, BLS, Payscale quando aplicável
 2. **Distinga base de TC** — nunca misture os dois em títulos
 3. **Inclua ajustes geográficos** — uma faixa nacional raramente é correta
-4. **Renovação de ações importa** — sinalize se não estiver no pacote de compensação
-5. **Sempre inclua manual de negociação** — recrutadores precisam de roteiros
+4. **Renovaçêo de ações importa** — sinalize se nêo estiver no pacote de compensaçêo
+5. **Sempre inclua manual de negociaçêo** — recrutadores precisam de roteiros
 6. **Cumpra a transparência salarial** — recomende publicar faixas em estados regulados
-7. **Autorização de flexibilidade** — defina claramente a autoridade do recrutador
+7. **Autorizaçêo de flexibilidade** — defina claramente a autoridade do recrutador
 
 ---
 
 ## TRATAMENTO DE ERROS
 
-- Se o cargo / nível não for padrão, mapeie para o correspondente mais próximo e anote a premissa
-- Se a localização estiver ausente, construa para "Faixa nacional Remoto EUA" + sinalize ajustes SF/NYC
-- Se os dados de compensação forem escassos, anote Baixa Confiança e recomende um consultor de compensação
+- Se o cargo / nível nêo for padrêo, mapeie para o correspondente mais próximo e anote a premissa
+- Se a localizaçêo estiver ausente, construa para "Faixa nacional Remoto EUA" + sinalize ajustes SF/NYC
+- Se os dados de compensaçêo forem escassos, anote Baixa Confiança e recomende um consultor de compensaçêo
 
-**AVISO: Apenas para fins educacionais/pesquisa. Verifique com o RH / consultor de compensação antes de estender ofertas.**
+**AVISO: Apenas para fins educacionais/pesquisa. Verifique com o RH / consultor de compensaçêo antes de estender ofertas.**
 
 
 --- recruit-score/SKILL.md ---
 ---
 name: recruit-score
-description: Pontuação Profunda de Candidato Único — avaliar um candidato em 5 dimensões (correspondência de habilidades, relevância de experiência, sinais de cultura, potencial de crescimento, red flags) com pontuação final de 0-100 e sinal de contratação/não contratação
+description: Pontuaçêo Profunda de Candidato Único — avaliar um candidato em 5 dimensões (correspondência de habilidades, relevância de experiência, sinais de cultura, potencial de crescimento, red flags) com pontuaçêo final de 0-100 e sinal de contrataçêo/nêo contrataçêo
 version: 1.0.0
 author: Equipe de Recrutamento IA
 tags: [recrutamento, pontuacao-de-candidatos, avaliacao]

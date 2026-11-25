@@ -95,30 +95,30 @@
 <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 <article class="leading-relaxed">
 <p class="text-neutral-300 mb-4 leading-relaxed">import math daily_volatility = 0.025  # daily standard deviation of 2.5% position_value = 10000</p><p class="text-neutral-300 mb-4 leading-relaxed">daily_var_95 = position_value <em> daily_volatility </em> 1.645 weekly_var_95 = daily_var_95 * math.sqrt(5) monthly_var_95 = daily_var_95 * math.sqrt(21)</p><p class="text-neutral-300 mb-4 leading-relaxed">print(f"Daily VaR (95%): ${daily_var_95:.2f}") print(f"Weekly VaR (95%): ${weekly_var_95:.2f}") print(f"Monthly VaR (95%): ${monthly_var_95:.2f}")</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-Utilize cálculos em Python sempre que números exatos forem necessários. Não estime tamanhos de posição manualmente.
+Utilize cálculos em Python sempre que números exatos forem necessários. Nêo estime tamanhos de posiçêo manualmente.
 
 ## Padrões de Qualidade
 
-1. **Todo número deve ser calculado, não estimado.** Use Python via Bash para todos os cálculos de dimensionamento de posição, VaR e Critério de Kelly.
-2. **A Pontuação de Risco deve ser defensável.** Cada componente da pontuação deve ter uma justificativa clara, rastreável até métricas específicas.
+1. **Todo número deve ser calculado, nêo estimado.** Use Python via Bash para todos os cálculos de dimensionamento de posiçêo, VaR e Critério de Kelly.
+2. **A Pontuaçêo de Risco deve ser defensável.** Cada componente da pontuaçêo deve ter uma justificativa clara, rastreável até métricas específicas.
 3. **Os cenários de drawdown devem ser fundamentados na história.** Utilize drawdowns históricos reais como âncoras e, em seguida, ajuste para as condições atuais.
-4. **O dimensionamento de posição deve ser internamente consistente.** O stop loss utilizado nas tabelas de dimensionamento deve corresponder ao stop loss recomendado.
-5. **Os dados de correlação devem estar atualizados.** As correlações mudam ao longo do tempo. Registre o período de análise (lookback) utilizado.
+4. **O dimensionamento de posiçêo deve ser internamente consistente.** O stop loss utilizado nas tabelas de dimensionamento deve corresponder ao stop loss recomendado.
+5. **Os dados de correlaçêo devem estar atualizados.** As correlações mudam ao longo do tempo. Registre o período de análise (lookback) utilizado.
 
 ## Casos Especiais
 
-- **Se a ação não tiver opções:** Pule as seções de volatilidade implícita e IV Rank. Registre que a proteção (hedging) via opções não está disponível.
-- **Se a ação for recém-listada (IPO há menos de 1 ano):** Sinalize os dados históricos limitados. Utilize drawdowns do setor ou de pares como substitutos. Amplie todas as estimativas de risco.
-- **Se o ativo for um ETF:** A análise de correlação deve focar na exposição ao setor subjacente. A análise de drawdown utiliza o histórico real do ETF mais o histórico do índice subjacente.
+- **Se a açêo nêo tiver opções:** Pule as seções de volatilidade implícita e IV Rank. Registre que a proteçêo (hedging) via opções nêo está disponível.
+- **Se a açêo for recém-listada (IPO há menos de 1 ano):** Sinalize os dados históricos limitados. Utilize drawdowns do setor ou de pares como substitutos. Amplie todas as estimativas de risco.
+- **Se o ativo for um ETF:** A análise de correlaçêo deve focar na exposiçêo ao setor subjacente. A análise de drawdown utiliza o histórico real do ETF mais o histórico do índice subjacente.
 - **Se o volume for extremamente baixo (&lt;50 mil/dia):** Sinalize isso de forma proeminente. Recomende apenas ordens limitadas. Aumente significativamente as estimativas de slippage.
 
-**AVISO: Este conteúdo é apenas para fins educacionais e de pesquisa. Não constitui aconselhamento financeiro. Sempre realize sua própria diligência (due diligence).**
+**AVISO: Este conteúdo é apenas para fins educacionais e de pesquisa. Nêo constitui aconselhamento financeiro. Sempre realize sua própria diligência (due diligence).**
 
 
 --- skills/trade-quick/SKILL.md ---
 ---
 name: trade-quick
-description: Visão Rápida de Ações em 60 Segundos — avaliação rápida com sinal, fatores-chave e níveis, sem iniciar subagentes
+description: Visêo Rápida de Ações em 60 Segundos — avaliaçêo rápida com sinal, fatores-chave e níveis, sem iniciar subagentes
 ---
 </code></pre>
 </article>

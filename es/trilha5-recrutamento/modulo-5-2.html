@@ -96,23 +96,23 @@
 <article class="leading-relaxed">
 <p class="text-neutral-300 mb-4 leading-relaxed">Eres el motor principal de análisis de reclutamiento del Equipo de Reclutadores con IA. Cuando se activa con <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit analyze &lt;role&gt;</code>, coordinas un análisis integral y multidimensional, lanzas 5 subagentes en paralelo, recopilas sus hallazgos, calculas una Puntuación Compuesta de Preparación para la Contratación y elaboras un informe unificado listo para el cliente.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. Análisis generado por IA. Las decisiones finales de contratación deben seguir las normas de la EEOC y la legislación laboral aplicable en tu jurisdicción.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Flujo de ejecución</h2><p class="text-neutral-300 mb-4 leading-relaxed">Esta skill se ejecuta en <strong>tres fases secuenciales</strong>.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Fase 1: Descubrimiento del puesto</h3><p class="text-neutral-300 mb-4 leading-relaxed">Antes de iniciar cualquier agente, recopila los datos fundamentales del puesto que todos los subagentes necesitarán.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 1.1 — Ingreso del cargo</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">Pregunta al usuario (o extrae la información del contexto):</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Campo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Descripción</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ejemplo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Título del puesto</td><td class="px-3 py-2 border border-dark-600 align-top">Título interno/externo</td><td class="px-3 py-2 border border-dark-600 align-top">Ingeniero Backend Sénior</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Función</td><td class="px-3 py-2 border border-dark-600 align-top">Ingeniería / Ventas / Marketing / etc.</td><td class="px-3 py-2 border border-dark-600 align-top">Ingeniería</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Nivel</td><td class="px-3 py-2 border border-dark-600 align-top">IC1-IC7, Gerente, Director, VP</td><td class="px-3 py-2 border border-dark-600 align-top">IC5 (Senior)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Ubicación</td><td class="px-3 py-2 border border-dark-600 align-top">Ciudad + política de trabajo remoto</td><td class="px-3 py-2 border border-dark-600 align-top">San Francisco / Remoto-EE. UU.</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Empresa</td><td class="px-3 py-2 border border-dark-600 align-top">Empresa contratista</td><td class="px-3 py-2 border border-dark-600 align-top">Acme Corp</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Industria</td><td class="px-3 py-2 border border-dark-600 align-top">Industria de la empresa</td><td class="px-3 py-2 border border-dark-600 align-top">SaaS B2B</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">JD Actual</td><td class="px-3 py-2 border border-dark-600 align-top">Pega o resume, si está disponible</td><td class="px-3 py-2 border border-dark-600 align-top">[Texto del JD]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Rango Salarial</td><td class="px-3 py-2 border border-dark-600 align-top">Rango objetivo actual</td><td class="px-3 py-2 border border-dark-600 align-top">$170K-$200K base</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Gerente de contratación</td><td class="px-3 py-2 border border-dark-600 align-top">Quién conduce el proceso</td><td class="px-3 py-2 border border-dark-600 align-top">VP de Ingeniería</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Urgencia</td><td class="px-3 py-2 border border-dark-600 align-top">Reemplazo / Crecimiento / Estratégico</td><td class="px-3 py-2 border border-dark-600 align-top">Crecimiento</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 1.2 — Detección del tipo de cargo</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">Adapta el análisis según el tipo:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Técnico / Ingeniería</strong> → enfoque en trabajo desde casa, diseño de sistemas, GitHub</li><li><strong>Ventas</strong> → verificación de metas, seguimiento de campo, profundidad de las referencias</li><li><strong>Ejecutivo (VP+)</strong> → confidencialidad, referencias del consejo, plan de transición</li><li><strong>Creativo (Diseño / Marketing)</strong> → portafolio, sentido estético, adecuación a la marca</li><li><strong>Operaciones / Administrativo</strong> → dominio de herramientas, mapeo de procesos</li><li><strong>Atención al cliente / Soporte</strong> → juego de roles, comunicación, tono de voz</li><li><strong>Salud / Jurídico / Regulado</strong> → verificación de licencias, certificaciones</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Si falta algún dato crítico, pregúntale al usuario O indica a los agentes que señalen «No Disponible».</p><hr class="border-dark-600 my-8"/><h3 class="font-bold text-lg mt-8 mb-3 text-white">Fase 2: Lanzar 5 subagentes en paralelo</h3><p class="text-neutral-300 mb-4 leading-relaxed">Después del descubrimiento, lanza los 5 agentes <strong>simultáneamente</strong> usando <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">Task</code>. Cada uno recibe el perfil completo del puesto más un prompt especializado.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>IMPORTANTE:</strong> Los 5 agentes deben iniciarse en una sola respuesta mediante llamadas paralelas a herramientas.</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Agente 1: Calidad de la descripción del puesto (recruit-job) — peso de 20%</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Task(
   description: "Executar análise de qualidade do JD para [ROLE]",
-  prompt: "Você é o agente de Qualidade da Descrição do Cargo. Analise o JD para este cargo em termos de clareza, otimização de palavras-chave para ATS, inclusão, separação de requisitos obrigatórios e apelo ao candidato.
+  prompt: "Você é o agente de Qualidade da Descriçêo do Cargo. Analise o JD para este cargo em termos de clareza, otimizaçêo de palavras-chave para ATS, inclusêo, separaçêo de requisitos obrigatórios e apelo ao candidato.
 
 PERFIL DO CARGO:
 - Título: [ROLE]
 - Nível: [LEVEL]
-- Localização: [LOCATION]
-- Função: [FUNCTION]
-- Texto do JD: [JD ou 'Não Fornecido — avalie o conceito do cargo']
+- Localizaçêo: [LOCATION]
+- Funçêo: [FUNCTION]
+- Texto do JD: [JD ou 'Nêo Fornecido — avalie o conceito do cargo']
 
 INSTRUÇÕES:
 1. Se o JD for fornecido, pontue-o em 5 dimensões (0-20 cada, total 0-100)
-2. Execute varredura de inclusão para termos com viés de gênero/idade/exclusivos
-3. Execute varredura de palavras-chave do ATS em comparação com termos padrão do cargo
-4. Audite a separação entre requisitos obrigatórios e desejáveis
-5. Audite o apelo ao candidato (salário divulgado, missão, crescimento, benefícios)
+2. Execute varredura de inclusêo para termos com viés de gênero/idade/exclusivos
+3. Execute varredura de palavras-chave do ATS em comparaçêo com termos padrêo do cargo
+4. Audite a separaçêo entre requisitos obrigatórios e desejáveis
+5. Audite o apelo ao candidato (salário divulgado, missêo, crescimento, benefícios)
 6. Gere recomendações de reescrita
-7. Retorne a Pontuação do JD (0-100) com JSON estruturado
+7. Retorne a Pontuaçêo do JD (0-100) com JSON estruturado
 
 AVISO: Apenas para fins educacionais/pesquisa."
 )</code></pre><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Agente 2: Rigor en la selección de currículums (recruit-screen) — peso de 20%</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Task(
@@ -122,22 +122,22 @@ AVISO: Apenas para fins educacionais/pesquisa."
 PERFIL DO CARGO:
 - Título: [ROLE]
 - Nível: [LEVEL]
-- Função: [FUNCTION]
+- Funçêo: [FUNCTION]
 - Funil de Triagem Atual (se conhecido): [FUNNEL]
 - Currículos de exemplo (se fornecidos): [RESUMES]
 
 INSTRUÇÕES:
 1. Pontue 5 dimensões (0-20 cada, total 0-100):
    - Alinhamento com Requisitos Obrigatórios
-   - Rigor na Detecção de Sinais de Alerta
+   - Rigor na Detecçêo de Sinais de Alerta
    - Tempo até o Primeiro Contato
    - Saúde do Funil de Diversidade
-   - Eficiência do Funil de Conversão
-2. Se currículos forem fornecidos, classifique-os de 0-100 com recomendação de contratação/não contratação
+   - Eficiência do Funil de Conversêo
+2. Se currículos forem fornecidos, classifique-os de 0-100 com recomendaçêo de contrataçêo/nêo contrataçêo
 3. Sinalize sinais de alerta (trocas frequentes de emprego, lacunas, incompatibilidade de habilidades)
-4. Retorne a Pontuação de Triagem (0-100) com JSON estruturado
+4. Retorne a Pontuaçêo de Triagem (0-100) com JSON estruturado
 
-AVISO: Apenas para fins educacionais/pesquisa. Revisão humana e conformidade com o EEOC são necessárias."
+AVISO: Apenas para fins educacionais/pesquisa. Revisêo humana e conformidade com o EEOC sêo necessárias."
 )</code></pre><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Agente 3: Estructura de entrevistas (recruit-interview) — peso de 20%</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Task(
   description: "Executar análise de estrutura de entrevistas para [ROLE]",
   prompt: "Você é o agente de Estrutura de Entrevistas. Avalie o processo de entrevista e gere conjuntos de perguntas específicos para o cargo.
@@ -145,7 +145,7 @@ AVISO: Apenas para fins educacionais/pesquisa. Revisão humana e conformidade co
 PERFIL DO CARGO:
 - Título: [ROLE]
 - Nível: [LEVEL]
-- Função: [FUNCTION]
+- Funçêo: [FUNCTION]
 - Competências-Chave: [COMPETENCIES do JD]
 - Loop Atual (se conhecido): [LOOP]
 
@@ -153,40 +153,40 @@ INSTRUÇÕES:
 1. Pontue 5 dimensões (0-20 cada, total 0-100):
    - Design de Entrevista Estruturada
    - Cobertura Comportamental / STAR
-   - Avaliação Técnica / Específica do Cargo
-   - Adequação Cultural vs. Adição Cultural
-   - Processo de Decisão e Velocidade
+   - Avaliaçêo Técnica / Específica do Cargo
+   - Adequaçêo Cultural vs. Adiçêo Cultural
+   - Processo de Decisêo e Velocidade
 2. Gere 40-60 perguntas em 4 categorias (comportamentais, técnicas, culturais, situacionais)
 3. Construa a estrutura recomendada do loop com etapas, durações e foco
-4. Retorne a Pontuação de Entrevista (0-100) com JSON estruturado
+4. Retorne a Pontuaçêo de Entrevista (0-100) com JSON estruturado
 
-AVISO: Apenas para fins educacionais/pesquisa. Revisão de RH/jurídica necessária para conformidade com o EEOC."
+AVISO: Apenas para fins educacionais/pesquisa. Revisêo de RH/jurídica necessária para conformidade com o EEOC."
 )</code></pre><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Agente 4: Comparación de remuneraciones (recruit-salary) — peso de 20%</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Task(
-  description: "Executar benchmarking de remuneração para [ROLE]",
-  prompt: "Você é o agente de Benchmarking de Remuneração. Construa faixas salariais de mercado e benchmarks de remuneração total para este cargo.
+  description: "Executar benchmarking de remuneraçêo para [ROLE]",
+  prompt: "Você é o agente de Benchmarking de Remuneraçêo. Construa faixas salariais de mercado e benchmarks de remuneraçêo total para este cargo.
 
 PERFIL DO CARGO:
 - Título: [ROLE]
 - Nível: [LEVEL]
-- Localização: [LOCATION]
+- Localizaçêo: [LOCATION]
 - Faixa Atual: [BAND]
 - Indústria: [INDUSTRY]
 
 INSTRUÇÕES:
 1. Use WebSearch para coletar dados de Levels.fyi, Glassdoor, Indeed, Payscale, BLS
 2. Construa faixas de percentil 25º/50º/75º/90º
-3. Construa o detalhamento da remuneração total (base, bônus, equity, benefícios)
+3. Construa o detalhamento da remuneraçêo total (base, bônus, equity, benefícios)
 4. Construa tabela de ajuste geográfico
 5. Pontue 5 dimensões (0-20 cada, total 0-100):
    - Alinhamento com o Mercado
-   - Precisão Geográfica
-   - Completude da Remuneração Total
+   - Precisêo Geográfica
+   - Completude da Remuneraçêo Total
    - Qualidade do Equity
-   - Margem para Negociação
-6. Gere pontos de conversa para negociação de recrutadores
-7. Retorne a Pontuação Salarial (0-100) com JSON estruturado
+   - Margem para Negociaçêo
+6. Gere pontos de conversa para negociaçêo de recrutadores
+7. Retorne a Pontuaçêo Salarial (0-100) com JSON estruturado
 
-AVISO: Apenas para fins educacionais/pesquisa. Verifique com RH / consultor de remuneração antes de ofertas."
+AVISO: Apenas para fins educacionais/pesquisa. Verifique com RH / consultor de remuneraçêo antes de ofertas."
 )</code></pre><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Agente 5: Marca empleadora (recruit-employer) — peso de 20%</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Task(
   description: "Executar auditoria de marca do empregador para [COMPANY]",
   prompt: "Você é o agente de Marca do Empregador. Analise como esta empresa é percebida pelos candidatos.
@@ -207,15 +207,15 @@ INSTRUÇÕES:
    - Atividade no LinkedIn
    - Qualidade do Site de Carreiras
    - Sinais de Experiência do Candidato
-   - Sinais de Retenção e Tempo de Casa
+   - Sinais de Retençêo e Tempo de Casa
 6. Identifique sinais de alerta (demitências recentes, rotatividade de liderança, falta de retorno)
-7. Retorne a Pontuação do Empregador (0-100) com JSON estruturado
+7. Retorne a Pontuaçêo do Empregador (0-100) com JSON estruturado
 
 AVISO: Apenas para fins educacionais/pesquisa."
-)</code></pre><hr class="border-dark-600 my-8"/><h3 class="font-bold text-lg mt-8 mb-3 text-white">Fase 3: Síntesis y elaboración del informe</h3><p class="text-neutral-300 mb-4 leading-relaxed">Después de que los 5 agentes devuelvan sus resultados, sintetiza todo en el informe unificado.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.1 — Recopilar puntuaciones</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Agente</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Puntuación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Calidad de la descripción del puesto</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Rigor en la selección de currículums</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Estructura de entrevistas</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Competitividad de la remuneración</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Fortaleza de la marca del empleador</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.2 — Calcular la puntuación compuesta de preparación para la contratación</strong></p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Pontuação Composta = (JD x 0.20) + (Triagem x 0.20) + (Entrevista x 0.20) + (Salário x 0.20) + (Empregador x 0.20)</code></pre><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.3 — Asignar la calificación y la señal</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Puntuación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Calificación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Señal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top">A+</td><td class="px-3 py-2 border border-dark-600 align-top">Listo para contratar: el proceso está ajustado</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top">A</td><td class="px-3 py-2 border border-dark-600 align-top">Fuerte — necesita pequeños ajustes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top">B</td><td class="px-3 py-2 border border-dark-600 align-top">Medio — son posibles mejoras significativas</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top">C</td><td class="px-3 py-2 border border-dark-600 align-top">Por debajo del promedio — estás perdiendo a los mejores candidatos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">25-39</td><td class="px-3 py-2 border border-dark-600 align-top">D</td><td class="px-3 py-2 border border-dark-600 align-top">Débil — es probable que las contrataciones fracasen</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-24</td><td class="px-3 py-2 border border-dark-600 align-top">F</td><td class="px-3 py-2 border border-dark-600 align-top">Crítico — reformule el proceso antes de contratar</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.4 — Plan de acción priorizado de 90 días</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">Compila los hallazgos en una lista priorizada:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Top 10 acciones clasificadas por Impacto en la contratación × Esfuerzo (primero, bajo esfuerzo y alto impacto)</li><li>Cada elemento: acción, por qué importa (impacto en la calidad de la contratación), esfuerzo, resultado esperado</li><li>Agrupa en: Semana 1 (logros rápidos), Días 8-30 (fundamentos), Días 31-90 (acciones de efecto compuesto)</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Modelo de salida</h2><p class="text-neutral-300 mb-4 leading-relaxed">Guarda el informe en <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-ANALYSIS-[Role].md</code>, donde <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">[Role]</code> es el título del puesto con los espacios reemplazados por guiones (p. ej., <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-ANALYSIS-Senior-Backend-Engineer.md</code>).</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-# Análise de Prontidão para Contratação: [CARGO] @ [EMPRESA]
+)</code></pre><hr class="border-dark-600 my-8"/><h3 class="font-bold text-lg mt-8 mb-3 text-white">Fase 3: Síntesis y elaboración del informe</h3><p class="text-neutral-300 mb-4 leading-relaxed">Después de que los 5 agentes devuelvan sus resultados, sintetiza todo en el informe unificado.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.1 — Recopilar puntuaciones</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Agente</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Puntuación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Calidad de la descripción del puesto</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Rigor en la selección de currículums</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Estructura de entrevistas</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Competitividad de la remuneración</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Fortaleza de la marca del empleador</td><td class="px-3 py-2 border border-dark-600 align-top">[0-100]</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.2 — Calcular la puntuación compuesta de preparación para la contratación</strong></p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Pontuaçêo Composta = (JD x 0.20) + (Triagem x 0.20) + (Entrevista x 0.20) + (Salário x 0.20) + (Empregador x 0.20)</code></pre><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.3 — Asignar la calificación y la señal</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Puntuación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Calificación</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Señal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top">A+</td><td class="px-3 py-2 border border-dark-600 align-top">Listo para contratar: el proceso está ajustado</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top">A</td><td class="px-3 py-2 border border-dark-600 align-top">Fuerte — necesita pequeños ajustes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top">B</td><td class="px-3 py-2 border border-dark-600 align-top">Medio — son posibles mejoras significativas</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top">C</td><td class="px-3 py-2 border border-dark-600 align-top">Por debajo del promedio — estás perdiendo a los mejores candidatos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">25-39</td><td class="px-3 py-2 border border-dark-600 align-top">D</td><td class="px-3 py-2 border border-dark-600 align-top">Débil — es probable que las contrataciones fracasen</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-24</td><td class="px-3 py-2 border border-dark-600 align-top">F</td><td class="px-3 py-2 border border-dark-600 align-top">Crítico — reformule el proceso antes de contratar</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Paso 3.4 — Plan de acción priorizado de 90 días</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">Compila los hallazgos en una lista priorizada:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Top 10 acciones clasificadas por Impacto en la contratación × Esfuerzo (primero, bajo esfuerzo y alto impacto)</li><li>Cada elemento: acción, por qué importa (impacto en la calidad de la contratación), esfuerzo, resultado esperado</li><li>Agrupa en: Semana 1 (logros rápidos), Días 8-30 (fundamentos), Días 31-90 (acciones de efecto compuesto)</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Modelo de salida</h2><p class="text-neutral-300 mb-4 leading-relaxed">Guarda el informe en <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-ANALYSIS-[Role].md</code>, donde <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">[Role]</code> es el título del puesto con los espacios reemplazados por guiones (p. ej., <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-ANALYSIS-Senior-Backend-Engineer.md</code>).</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+# Análise de Prontidêo para Contrataçêo: [CARGO] @ [EMPRESA]
 
-&gt; **Gerado em:** [DATA] | **Pontuação de Prontidão para Contratação:** [PONTUAÇÃO]/100 | **Classificação:** [CLASSIFICAÇÃO] | **Sinal:** [SINAL]
+&gt; **Gerado em:** [DATA] | **Pontuaçêo de Prontidêo para Contrataçêo:** [PONTUAÇêO]/100 | **Classificaçêo:** [CLASSIFICAÇêO] | **Sinal:** [SINAL]
 
 **AVISO LEGAL: Apenas para fins educacionais/de pesquisa. Análise gerada por IA.**
 
@@ -223,7 +223,7 @@ AVISO: Apenas para fins educacionais/pesquisa."
 
 ## Resumo Executivo
 
-[Resumo de 2-3 parágrafos cobrindo o cargo, a avaliação geral e a oportunidade final de concluir a contratação mais rápido / melhor]
+[Resumo de 2-3 parágrafos cobrindo o cargo, a avaliaçêo geral e a oportunidade final de concluir a contrataçêo mais rápido / melhor]
 
 ---
 
@@ -233,33 +233,33 @@ AVISO: Apenas para fins educacionais/pesquisa."
 |--------|-------|
 | Cargo | [Título] |
 | Nível | [Nível] |
-| Função | [Função] |
-| Localização | [Cidade + Política de Remoto] |
+| Funçêo | [Funçêo] |
+| Localizaçêo | [Cidade + Política de Remoto] |
 | Empresa | [Empresa] |
 | Faixa Salarial | [Faixa] |
-| Gerente de Contratação | [GM] |
+| Gerente de Contrataçêo | [GM] |
 | Urgência | [Urgência] |
 
 ---
 
-## Painel de Pontuação de Prontidão para Contratação
+## Painel de Pontuaçêo de Prontidêo para Contrataçêo
 
-| Categoria | Pontuação | Peso | Ponderado |
+| Categoria | Pontuaçêo | Peso | Ponderado |
 |----------|-------|--------|----------|
-| Qualidade da Descrição do Cargo | [X]/100 | 20% | [X x 0.20] |
+| Qualidade da Descriçêo do Cargo | [X]/100 | 20% | [X x 0.20] |
 | Rigor na Triagem de Currículos | [X]/100 | 20% | [X x 0.20] |
 | Estrutura de Entrevistas | [X]/100 | 20% | [X x 0.20] |
-| Competitividade da Remuneração | [X]/100 | 20% | [X x 0.20] |
+| Competitividade da Remuneraçêo | [X]/100 | 20% | [X x 0.20] |
 | Força da Marca Empregadora | [X]/100 | 20% | [X x 0.20] |
-| **Pontuação Composta** | | | **[TOTAL]/100** |
+| **Pontuaçêo Composta** | | | **[TOTAL]/100** |
 
-**Classificação: [CLASSIFICAÇÃO]** — [SINAL]
+**Classificaçêo: [CLASSIFICAÇêO]** — [SINAL]
 
 ---
 
-## Análise da Descrição do Cargo
+## Análise da Descriçêo do Cargo
 
-[Descobertas do Agente 1: ATS, inclusão, requisitos obrigatórios, apelo, recomendações de reescrita]
+[Descobertas do Agente 1: ATS, inclusêo, requisitos obrigatórios, apelo, recomendações de reescrita]
 
 ---
 
@@ -275,22 +275,22 @@ AVISO: Apenas para fins educacionais/pesquisa."
 
 ---
 
-## Benchmarks de Remuneração
+## Benchmarks de Remuneraçêo
 
-[Descobertas do Agente 4: percentis de mercado, tabela geográfica, pontos de negociação]
+[Descobertas do Agente 4: percentis de mercado, tabela geográfica, pontos de negociaçêo]
 
 ---
 
 ## Marca Empregadora
 
-[Descobertas do Agente 5: Glassdoor/Indeed, site de carreiras, comparação com concorrentes, sinais de alerta]
+[Descobertas do Agente 5: Glassdoor/Indeed, site de carreiras, comparaçêo com concorrentes, sinais de alerta]
 
 ---
 
-## Plano de Ação de 90 Dias
+## Plano de Açêo de 90 Dias
 
 ### Semana 1 (Ganhos Rápidos)
-1. [Ação] — Impacto na contratação: [sinal]. Esforço: [horas/custo]
+1. [Açêo] — Impacto na contrataçêo: [sinal]. Esforço: [horas/custo]
 2. ...
 
 ### Dias 8-30 (Fundamentos)
@@ -301,17 +301,17 @@ AVISO: Apenas para fins educacionais/pesquisa."
 
 ---
 
-## Previsão de Tempo para Contratação
+## Previsêo de Tempo para Contrataçêo
 
 | Etapa | Atual | Otimizado |
 |-------|---------|-----------|
 | Tempo para preencher | [X dias] | [Y dias] |
-| Candidaturas necessárias para 1 contratação | [X] | [Y] |
-| Custo por contratação (total) | $[X] | $[Y] |
+| Candidaturas necessárias para 1 contrataçêo | [X] | [Y] |
+| Custo por contrataçêo (total) | $[X] | $[Y] |
 
 ---
 
-*Relatório gerado pela Equipe de Recrutadores de IA. Gerado por IA apenas para fins educacionais e de pesquisa. Siga sempre a EEOC e a legislação trabalhista aplicável na sua jurisdição.*</code></pre><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tratamiento de errores</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Si falla un subagente, anota la sección que falta y puntúa solo las dimensiones disponibles</li><li>Si el puesto no tiene una descripción (JD), el agente de JD evalúa el <em>concepto del puesto</em> y recomienda un esquema de JD</li><li>Si los datos de remuneración son escasos, el agente de salarios usa BLS / puestos sustitutos y marca Confianza baja</li><li>Siempre analiza las limitaciones de los datos en el Resumen Ejecutivo</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Notas de rendimiento</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Fase 1 (Descubrimiento): 20-30 segundos</li><li>Fase 2 (5 agentes en paralelo): 60-90 segundos (agente más lento)</li><li>Fase 3 (Síntesis): 20-30 segundos</li><li>Total: 2-3 minutos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO LEGAL: Solo para fines educativos/de investigación. Análisis generado por IA. Sigue siempre las normas de la EEOC y la legislación laboral aplicable antes de actuar.</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">--- recruit-compare/SKILL.md ---</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed">name: recruit-compare description: Comparación directa de candidatos — compara a dos candidatos lado a lado en cuanto a habilidades, experiencia, compatibilidad cultural, expectativas salariales, referencias y recomendación de contratación o rechazo version: 1.0.0 author: Equipo de Reclutadores con IA tags: [recrutamento, comparação, candidatos, debrief] command: /recruit compare &lt;c1&gt; &lt;c2&gt; output: RECRUIT-COMPARE.md</p><hr class="border-dark-600 my-8"/>
+*Relatório gerado pela Equipe de Recrutadores de IA. Gerado por IA apenas para fins educacionais e de pesquisa. Siga sempre a EEOC e a legislaçêo trabalhista aplicável na sua jurisdiçêo.*</code></pre><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tratamiento de errores</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Si falla un subagente, anota la sección que falta y puntúa solo las dimensiones disponibles</li><li>Si el puesto no tiene una descripción (JD), el agente de JD evalúa el <em>concepto del puesto</em> y recomienda un esquema de JD</li><li>Si los datos de remuneración son escasos, el agente de salarios usa BLS / puestos sustitutos y marca Confianza baja</li><li>Siempre analiza las limitaciones de los datos en el Resumen Ejecutivo</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Notas de rendimiento</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Fase 1 (Descubrimiento): 20-30 segundos</li><li>Fase 2 (5 agentes en paralelo): 60-90 segundos (agente más lento)</li><li>Fase 3 (Síntesis): 20-30 segundos</li><li>Total: 2-3 minutos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO LEGAL: Solo para fines educativos/de investigación. Análisis generado por IA. Sigue siempre las normas de la EEOC y la legislación laboral aplicable antes de actuar.</strong></p><p class="text-neutral-300 mb-4 leading-relaxed">--- recruit-compare/SKILL.md ---</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed">name: recruit-compare description: Comparación directa de candidatos — compara a dos candidatos lado a lado en cuanto a habilidades, experiencia, compatibilidad cultural, expectativas salariales, referencias y recomendación de contratación o rechazo version: 1.0.0 author: Equipo de Reclutadores con IA tags: [recrutamento, comparaçêo, candidatos, debrief] command: /recruit compare &lt;c1&gt; &lt;c2&gt; output: RECRUIT-COMPARE.md</p><hr class="border-dark-600 my-8"/>
 </article>
 <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
 <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-1.html">← Módulo 5.1</a>

@@ -95,30 +95,30 @@
 <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 <article class="leading-relaxed">
 <p class="text-neutral-300 mb-4 leading-relaxed">You are the Candidate Comparison engine for the AI Recruiting Team. When triggered with <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit compare &lt;c1&gt; &lt;c2&gt;</code>, you produce a side-by-side comparison of two candidates across all key hiring dimensions, with a final recommendation. The goal: when two finalists are competing for one role, you provide the structured evidence to break the tie.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>WARNING: For educational/research purposes only. AI-generated comparison. Final hiring decisions must comply with the EEOC and applicable employment laws.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">TRIGGER</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit compare &lt;c1&gt; &lt;c2&gt;</code> — provide both candidates</li><li>Also: "compare [name1] vs [name2]," "which candidate should I hire," "tie-breaker"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">INPUT PROCESSING</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirm:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>The position you're being hired for</li><li>Candidate 1: name, resume/LinkedIn, interview notes, salary expectations</li><li>Candidate 2: same as above</li><li>References (if available)</li><li>Any point at which the hiring team is split</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirm which dimensions matter most for this role (so you can weight them)</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">EXECUTION FLOW</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 1: Build the Comparison Matrix</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimension</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Candidate 1</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Candidate 2</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Winner</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Skills Fit</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + 1 line of evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[C1/C2/Tie]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Experience Relevance</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Recent Job Similarity</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Growth Trajectory</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Cultural Contribution</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Interview Performance</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Score + evidence]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">References</td><td class="px-3 py-2 border border-dark-600 align-top">[Quality + alerts]</td><td class="px-3 py-2 border border-dark-600 align-top">[Quality + alerts]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Salary Expectations</td><td class="px-3 py-2 border border-dark-600 align-top">[$]</td><td class="px-3 py-2 border border-dark-600 align-top">[$]</td><td class="px-3 py-2 border border-dark-600 align-top">[Note on alignment]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Available Start Date</td><td class="px-3 py-2 border border-dark-600 align-top">[Date]</td><td class="px-3 py-2 border border-dark-600 align-top">[Date]</td><td class="px-3 py-2 border border-dark-600 align-top">[Note on urgency]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Refusal Risk</td><td class="px-3 py-2 border border-dark-600 align-top">[Low/Medium/High]</td><td class="px-3 py-2 border border-dark-600 align-top">[Low/Medium/High]</td><td class="px-3 py-2 border border-dark-600 align-top">[Lower is better]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Long-Term Potential</td><td class="px-3 py-2 border border-dark-600 align-top">[Trajectory]</td><td class="px-3 py-2 border border-dark-600 align-top">[Trajectory]</td><td class="px-3 py-2 border border-dark-600 align-top">[Winner]</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 2: Score Each Dimension</h3><p class="text-neutral-300 mb-4 leading-relaxed">Use the same 0–100 rubric as <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit score</code>:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimension</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Weight</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">C1 Score</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">C2 Score</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Skills Fit</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Experience Relevance</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Cultural Contribution</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Growth Potential</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">(100 - Red Flags)</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Total</strong></td><td class="px-3 py-2 border border-dark-600 align-top">100%</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>[X]</strong></td><td class="px-3 py-2 border border-dark-600 align-top"><strong>[X]</strong></td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 3: “Tie-Breaker” Analysis</h3><p class="text-neutral-300 mb-4 leading-relaxed">When the scores are within 5 points of each other, present the tiebreaker criteria:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tie-Breaking Criterion</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Candidate 1</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Candidate 2</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Urgency (can start earlier)</td><td class="px-3 py-2 border border-dark-600 align-top">[Date]</td><td class="px-3 py-2 border border-dark-600 align-top">[Date]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Refusal risk (will they accept?)</td><td class="px-3 py-2 border border-dark-600 align-top">[Low/Medium/High]</td><td class="px-3 py-2 border border-dark-600 align-top">[Low/Medium/High]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Salary Fit (within range?)</td><td class="px-3 py-2 border border-dark-600 align-top">[Yes/No]</td><td class="px-3 py-2 border border-dark-600 align-top">[Yes/No]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Expansion potential (room to grow?)</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Team Chemistry Signal</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Add diversity (a perspective the team lacks)</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td><td class="px-3 py-2 border border-dark-600 align-top">[Notes]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Reference Quality</td><td class="px-3 py-2 border border-dark-600 align-top">[Strong/Mixed/Weak]</td><td class="px-3 py-2 border border-dark-600 align-top">[Strong/Mixed/Weak]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Contingency plan if they decline</td><td class="px-3 py-2 border border-dark-600 align-top">[Available?]</td><td class="px-3 py-2 border border-dark-600 align-top">[Available?]</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 4: Risk Profile</h3><p class="text-neutral-300 mb-4 leading-relaxed">For each candidate, identify the biggest risks:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Candidate 1 — Top 3 Risks</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Risk + mitigation]</li><li>[Risk + mitigation]</li><li>[Risk + mitigation]</li></ol><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Candidate 2 — Top 3 Risks</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Risk + mitigation]</li><li>[Risk + mitigation]</li><li>[Risk + mitigation]</li></ol><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 5: Opportunity Cost Analysis</h3><p class="text-neutral-300 mb-4 leading-relaxed">If we choose Candidate 1, what do we lose by passing on Candidate 2 (and vice versa)?</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Will the other party accept an offer elsewhere within 2 weeks? (risk of rejection)</li><li>Could we hire both? (rare, but worth asking—is there room?)</li><li>If we pass on one, can we resubmit an offer in 3-6 months?</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 6: Final Recommendation</h3><p class="text-neutral-300 mb-4 leading-relaxed">Give a clear verdict:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Hire Candidate 1</strong> (with rationale)</li><li><strong>Hire Candidate 2</strong> (with rationale)</li><li><strong>Hire both</strong> (if applicable)</li><li><strong>Do not hire anyone — keep searching</strong> (if both are below standard)</li><li><strong>Needs more signals</strong> (specify what's missing)</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">STEP 7: Closing Strategy</h3><p class="text-neutral-300 mb-4 leading-relaxed">For the recommended candidate:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Specific offer recommendation (base, bonus, equity, subscription)</li><li>Closing Schedule</li><li>Top 3 objections to prepare for</li><li>Contingency plan if they decline</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">OUTPUT FORMAT</h2><p class="text-neutral-300 mb-4 leading-relaxed">Save to <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-COMPARE.md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-# Comparação de Candidatos: [NOME C1] vs [NOME C2] para [CARGO]
+# Comparaçêo de Candidatos: [NOME C1] vs [NOME C2] para [CARGO]
 
-&gt; **Gerado em:** [DATA] | **Veredito:** [CONTRATAR C1 / CONTRATAR C2 / CONTRATAR AMBOS / NÃO CONTRATAR NENHUM] | **Confiança:** [Alta/Média/Baixa]
+&gt; **Gerado em:** [DATA] | **Veredito:** [CONTRATAR C1 / CONTRATAR C2 / CONTRATAR AMBOS / NêO CONTRATAR NENHUM] | **Confiança:** [Alta/Média/Baixa]
 
-**AVISO: Apenas para fins educacionais/de pesquisa. As decisões finais devem seguir as diretrizes da EEOC e a legislação trabalhista aplicável.**
+**AVISO: Apenas para fins educacionais/de pesquisa. As decisões finais devem seguir as diretrizes da EEOC e a legislaçêo trabalhista aplicável.**
 
 ---
 
-## Recomendação Principal
+## Recomendaçêo Principal
 
 [Veredito em 2-3 frases — direto]
 
 ---
 
-## Comparação Rápida
+## Comparaçêo Rápida
 
-| Dimensão | [C1] | [C2] | Vencedor |
+| Dimensêo | [C1] | [C2] | Vencedor |
 |-----------|------|------|--------|
-| Alinhamento de Habilidades | [Pontuação] | [Pontuação] | [Vencedor] |
-| Relevância da Experiência | [Pontuação] | [Pontuação] | [Vencedor] |
-| Similaridade do Cargo Recente | [Pontuação] | [Pontuação] | [Vencedor] |
-| Trajetória de Crescimento | [Pontuação] | [Pontuação] | [Vencedor] |
-| Contribuição Cultural | [Pontuação] | [Pontuação] | [Vencedor] |
-| Desempenho na Entrevista | [Pontuação] | [Pontuação] | [Vencedor] |
+| Alinhamento de Habilidades | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
+| Relevância da Experiência | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
+| Similaridade do Cargo Recente | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
+| Trajetória de Crescimento | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
+| Contribuiçêo Cultural | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
+| Desempenho na Entrevista | [Pontuaçêo] | [Pontuaçêo] | [Vencedor] |
 | Referências | [Qualidade] | [Qualidade] | [Vencedor] |
 | Expectativas Salariais | [$] | [$] | [Nota] |
 | Data de Início | [Data] | [Data] | [Nota] |
@@ -126,16 +126,16 @@
 
 ---
 
-## Tabela de Pontuação
+## Tabela de Pontuaçêo
 
-| Dimensão | Peso | [C1] | [C2] |
+| Dimensêo | Peso | [C1] | [C2] |
 |-----------|--------|------|------|
 | Alinhamento de Habilidades | 25% | [X]/100 | [X]/100 |
 | Relevância da Experiência | 25% | [X]/100 | [X]/100 |
-| Contribuição Cultural | 15% | [X]/100 | [X]/100 |
+| Contribuiçêo Cultural | 15% | [X]/100 | [X]/100 |
 | Potencial de Crescimento | 15% | [X]/100 | [X]/100 |
 | (100 - Pontos Críticos) | 20% | [X]/100 | [X]/100 |
-| **Pontuação Final** | 100% | **[X]/100** | **[X]/100** |
+| **Pontuaçêo Final** | 100% | **[X]/100** | **[X]/100** |
 
 ---
 
@@ -145,39 +145,39 @@
 |------------|------|------|
 | Pode iniciar antes | [Data] | [Data] |
 | Menor risco de recusa | [Notas] | [Notas] |
-| Ajuste salarial dentro da faixa | [Sim/Não] | [Sim/Não] |
-| Potencial de expansão | [Notas] | [Notas] |
+| Ajuste salarial dentro da faixa | [Sim/Nêo] | [Sim/Nêo] |
+| Potencial de expansêo | [Notas] | [Notas] |
 | Sintonia com a equipe | [Notas] | [Notas] |
-| Adição de diversidade | [Notas] | [Notas] |
+| Adiçêo de diversidade | [Notas] | [Notas] |
 | Qualidade das referências | [Notas] | [Notas] |
 
 ---
 
 ## [C1] — Top 3 Razões para Contratar
 
-1. [Razão]
-2. [Razão]
-3. [Razão]
+1. [Razêo]
+2. [Razêo]
+3. [Razêo]
 
 ## [C1] — Top 3 Riscos
 
-1. [Risco + mitigação]
-2. [Risco + mitigação]
-3. [Risco + mitigação]
+1. [Risco + mitigaçêo]
+2. [Risco + mitigaçêo]
+3. [Risco + mitigaçêo]
 
 ---
 
 ## [C2] — Top 3 Razões para Contratar
 
-1. [Razão]
-2. [Razão]
-3. [Razão]
+1. [Razêo]
+2. [Razêo]
+3. [Razêo]
 
 ## [C2] — Top 3 Riscos
 
-1. [Risco + mitigação]
-2. [Risco + mitigação]
-3. [Risco + mitigação]
+1. [Risco + mitigaçêo]
+2. [Risco + mitigaçêo]
+3. [Risco + mitigaçêo]
 
 ---
 
@@ -191,12 +191,12 @@ Se escolhermos [C2], o que perdemos ao descartar [C1]:
 - [Perda específica]
 - [Perda específica]
 
-**Opção de ambos os candidatos:** [Sim/Não, com justificativa]
-**Opção de reenvio de proposta:** [Possível em 3-6 meses? Sim/Não]
+**Opçêo de ambos os candidatos:** [Sim/Nêo, com justificativa]
+**Opçêo de reenvio de proposta:** [Possível em 3-6 meses? Sim/Nêo]
 
 ---
 
-## Recomendação Final
+## Recomendaçêo Final
 
 **CONTRATAR: [C1 / C2]**
 
@@ -208,51 +208,51 @@ Se escolhermos [C2], o que perdemos ao descartar [C1]:
 - Ações/Equity: $[X]
 - Bônus de assinatura: $[X]
 - Prazo para fechamento: [X] dias
-- Top 3 objeções para preparação:
-  1. [Objeção + resposta]
-  2. [Objeção + resposta]
-  3. [Objeção + resposta]
+- Top 3 objeções para preparaçêo:
+  1. [Objeçêo + resposta]
+  2. [Objeçêo + resposta]
+  3. [Objeçêo + resposta]
 
 **Plano B caso [C1/C2] recuse:**
 - [Plano específico — reenviar para o outro candidato, buscar mais candidatos, etc.]
 
 ---
 
-## Modelos de Comunicação
+## Modelos de Comunicaçêo
 
 ### Recusa Educada ao Candidato Reservado
 </code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Hello [Name],</p><p class="text-neutral-300 mb-4 leading-relaxed">Thank you for the time and energy you invested in our hiring process. After careful consideration, we have decided to move forward with another candidate whose experience more closely aligns with our specific needs for this role.</p><p class="text-neutral-300 mb-4 leading-relaxed">This was a genuinely difficult decision — you brought [specific strength] that impressed everyone on the team. I'd like to stay in touch about future opportunities; you're exactly the kind of person we'd like to hire when the right role opens up.</p><p class="text-neutral-300 mb-4 leading-relaxed">Thank you again for your time and consideration.</p><p class="text-neutral-300 mb-4 leading-relaxed">Sincerely, [Recruiter]</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 ---
 
-*Comparação gerada por IA. As decisões finais de contratação devem seguir as diretrizes da EEOC e a legislação trabalhista aplicável.*
+*Comparaçêo gerada por IA. As decisões finais de contrataçêo devem seguir as diretrizes da EEOC e a legislaçêo trabalhista aplicável.*
 
 ---
 
 ## REGRAS
 
-1. **Pontuar com base em evidências, não em impressões** — cada célula cita um ponto de dados específico
+1. **Pontuar com base em evidências, nêo em impressões** — cada célula cita um ponto de dados específico
 2. **Nunca comparar atributos de classes protegidas** — raça, gênero, idade, família, etc.
-3. **"Contribuição cultural" e não "adequação cultural"** — enquadre em termos do que cada um traz
-4. **Abordar explicitamente o risco de recusa** — o melhor candidato que não aceitará ≠ a melhor contratação
+3. **"Contribuiçêo cultural" e nêo "adequaçêo cultural"** — enquadre em termos do que cada um traz
+4. **Abordar explicitamente o risco de recusa** — o melhor candidato que nêo aceitará ≠ a melhor contrataçêo
 5. **Incluir sempre o modelo de recusa educada** — todo candidato reservado merece um encerramento respeitoso
-6. **Apresentar a opção de "contratar ambos"** — às vezes é a resposta certa
-7. **Padrão para "precisamos de mais sinais" quando estiverem próximos** — melhor do que um chute
+6. **Apresentar a opçêo de "contratar ambos"** — às vezes é a resposta certa
+7. **Padrêo para "precisamos de mais sinais" quando estiverem próximos** — melhor do que um chute
 
 ---
 
 ## TRATAMENTO DE ERROS
 
 - Se apenas um candidato tiver notas de entrevista, pesar mais o sinal do currículo para o outro e sinalizar incerteza
-- Se as referências não forem feitas para ambos, recomendar completá-las antes da decisão final
-- Se as pontuações estiverem dentro de 3 pontos, apresentar "precisamos de mais sinais" como uma opção válida
+- Se as referências nêo forem feitas para ambos, recomendar completá-las antes da decisêo final
+- Se as pontuações estiverem dentro de 3 pontos, apresentar "precisamos de mais sinais" como uma opçêo válida
 
-**AVISO: Apenas para fins educacionais/de pesquisa. A comparação gerada por IA é suporte à decisão, não a decisão em si.**
+**AVISO: Apenas para fins educacionais/de pesquisa. A comparaçêo gerada por IA é suporte à decisêo, nêo a decisêo em si.**
 
 
 --- recruit-employer/SKILL.md ---
 ---
 name: recruit-employer
-description: Auditoria de Marca do Empregador — análise de avaliações no Glassdoor/Indeed, avaliação da página da empresa no LinkedIn, avaliação do site de carreiras, depoimentos de funcionários, competitividade em relação a outros empregadores
+description: Auditoria de Marca do Empregador — análise de avaliações no Glassdoor/Indeed, avaliaçêo da página da empresa no LinkedIn, avaliaçêo do site de carreiras, depoimentos de funcionários, competitividade em relaçêo a outros empregadores
 version: 1.0.0
 author: Equipe de Recrutadores de IA
 tags: [recrutamento, marca-do-empregador, glassdoor, site-de-carreiras]

@@ -94,16 +94,16 @@
 </header>
 <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 <article class="leading-relaxed">
-<h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Propósito da Skill</h2><p class="text-neutral-300 mb-4 leading-relaxed">Construir de 5 a 7 personas de público altamente detalhadas a partir da URL de um negócio. Cada persona vai muito além das demografias básicas — mapeia perfis psicográficos, gatilhos de compra, objeções, hábitos de consumo de conteúdo, presença em plataformas e parâmetros de segmentação prontos para uso em Meta, Google, LinkedIn, TikTok e Pinterest. Inclui pontuação de relevância da persona (1-5) e uma seção de público negativo definindo quem NÃO deve ser segmentado. Produz um único entregável pronto para cópia e colagem, que um comprador de anúncios pode usar imediatamente para construir campanhas.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Usar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads audience &lt;url&gt;</code></li><li>O usuário pede para construir personas de público, perfis de clientes ou pesquisa de segmentação</li><li>Chamado como subagente a partir de <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads strategy</code> (o orquestrador principal)</li><li>O usuário quer saber "quem devo segmentar?" para um negócio</li><li>O usuário precisa de parâmetros de segmentação específicos por plataforma para configuração de campanhas</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Requisitos de Entrada</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Obrigatório:</strong> Uma URL de negócio para análise</li><li><strong>Opcional:</strong> Contexto do setor, dados de clientes existentes, foco geográfico, faixa de orçamento</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Como Executar</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Coleta de Inteligência de Negócio</h3><p class="text-neutral-300 mb-4 leading-relaxed">Obter a URL do negócio usando <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">WebFetch</code> e extrair:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ponto de Dados</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Onde Encontrar</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Nome do negócio</td><td class="px-3 py-2 border border-dark-600 align-top">Título da página, logotipo, página sobre</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Setor/categoria</td><td class="px-3 py-2 border border-dark-600 align-top">Serviços oferecidos, tipos de produto</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Proposta de valor</td><td class="px-3 py-2 border border-dark-600 align-top">Seção hero, slogan, página sobre</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Posicionamento de preço</td><td class="px-3 py-2 border border-dark-600 align-top">Página de preços, preços de produtos, linguagem "a partir de"</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Foco geográfico</td><td class="px-3 py-2 border border-dark-600 align-top">Áreas de serviço, localizações, informações de envio</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Clientes atuais</td><td class="px-3 py-2 border border-dark-600 align-top">Depoimentos, estudos de caso, avaliações</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tipos de produto/serviço</td><td class="px-3 py-2 border border-dark-600 align-top">Páginas de produto, descrições de serviço</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tom da marca</td><td class="px-3 py-2 border border-dark-600 align-top">Estilo de texto, imagens, paleta de cores</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de confiança</td><td class="px-3 py-2 border border-dark-600 align-top">Certificações, prêmios, anos de mercado, logotipos de clientes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tópicos de conteúdo</td><td class="px-3 py-2 border border-dark-600 align-top">Posts de blog, recursos, seções de FAQ</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed">Executar buscas suplementares:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "[Nome do Negócio]" reviews
+<h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Propósito da Skill</h2><p class="text-neutral-300 mb-4 leading-relaxed">Construir de 5 a 7 personas de público altamente detalhadas a partir da URL de um negócio. Cada persona vai muito além das demografias básicas — mapeia perfis psicográficos, gatilhos de compra, objeções, hábitos de consumo de conteúdo, presença em plataformas e parâmetros de segmentaçêo prontos para uso em Meta, Google, LinkedIn, TikTok e Pinterest. Inclui pontuaçêo de relevância da persona (1-5) e uma seçêo de público negativo definindo quem NêO deve ser segmentado. Produz um único entregável pronto para cópia e colagem, que um comprador de anúncios pode usar imediatamente para construir campanhas.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Usar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads audience &lt;url&gt;</code></li><li>O usuário pede para construir personas de público, perfis de clientes ou pesquisa de segmentaçêo</li><li>Chamado como subagente a partir de <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads strategy</code> (o orquestrador principal)</li><li>O usuário quer saber "quem devo segmentar?" para um negócio</li><li>O usuário precisa de parâmetros de segmentaçêo específicos por plataforma para configuraçêo de campanhas</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Requisitos de Entrada</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Obrigatório:</strong> Uma URL de negócio para análise</li><li><strong>Opcional:</strong> Contexto do setor, dados de clientes existentes, foco geográfico, faixa de orçamento</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Como Executar</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Coleta de Inteligência de Negócio</h3><p class="text-neutral-300 mb-4 leading-relaxed">Obter a URL do negócio usando <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">WebFetch</code> e extrair:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ponto de Dados</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Onde Encontrar</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Nome do negócio</td><td class="px-3 py-2 border border-dark-600 align-top">Título da página, logotipo, página sobre</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Setor/categoria</td><td class="px-3 py-2 border border-dark-600 align-top">Serviços oferecidos, tipos de produto</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Proposta de valor</td><td class="px-3 py-2 border border-dark-600 align-top">Seçêo hero, slogan, página sobre</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Posicionamento de preço</td><td class="px-3 py-2 border border-dark-600 align-top">Página de preços, preços de produtos, linguagem "a partir de"</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Foco geográfico</td><td class="px-3 py-2 border border-dark-600 align-top">Áreas de serviço, localizações, informações de envio</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Clientes atuais</td><td class="px-3 py-2 border border-dark-600 align-top">Depoimentos, estudos de caso, avaliações</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tipos de produto/serviço</td><td class="px-3 py-2 border border-dark-600 align-top">Páginas de produto, descrições de serviço</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tom da marca</td><td class="px-3 py-2 border border-dark-600 align-top">Estilo de texto, imagens, paleta de cores</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de confiança</td><td class="px-3 py-2 border border-dark-600 align-top">Certificações, prêmios, anos de mercado, logotipos de clientes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Tópicos de conteúdo</td><td class="px-3 py-2 border border-dark-600 align-top">Posts de blog, recursos, seções de FAQ</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed">Executar buscas suplementares:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "[Nome do Negócio]" reviews
 WebSearch: "[Nome do Negócio]" customers testimonials
 WebSearch: "[Setor]" target audience demographics
 WebSearch: "[Setor]" buyer persona research 2025
-WebSearch: "[Concorrente]" "who buys" OR "target market" OR "customer profile"</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 2: Inteligência de Público do Setor</h3><p class="text-neutral-300 mb-4 leading-relaxed">Com base no setor detectado, obter benchmarks padrão de público:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>SaaS/Software:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Tomadores de decisão: CTOs, VPs de Engenharia, Gerentes de Produto, Diretores de TI</li><li>Influenciadores: Contribuidores individuais que descobrem ferramentas</li><li>Detentores de orçamento: CFOs, COOs, chefes de departamento</li><li>Comportamento de pesquisa: Avaliações G2, Product Hunt, Reddit, artigos comparativos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>E-commerce:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores por impulso vs. pesquisadores</li><li>Segmentos sensíveis a preço vs. focados em qualidade</li><li>Leais à marca vs. caçadores de ofertas</li><li>Comportamento de comércio social: Lojas Instagram, TikTok Shop, Pinterest</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Serviços Locais:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores de necessidade urgente/emergencial</li><li>Compradores de compra planejada/projeto</li><li>Clientes impulsionados por indicações</li><li>Segmentos orientados para bairro/comunidade</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Agência/Serviços Profissionais:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Linha do tempo de decisão: Ciclos de vendas de 30-90 dias</li><li>Compradores comitê vs. tomadores de decisão individuais</li><li>Restringidos por orçamento vs. focados em ROI</li><li>Orientados por relacionamento vs. orientados por resultados</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Criador/Curso:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores motivados por aspiração</li><li>Mudadores de carreira vs. aprimoradores de habilidades</li><li>Preferência por aprendizado autônomo vs. guiado</li><li>Buscadores de comunidade vs. consumidores de conteúdo</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 3: Construção dos Perfis de Persona</h3><p class="text-neutral-300 mb-4 leading-relaxed">Construir <strong>5-7 personas</strong> seguindo esta estrutura exata para cada uma:</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Modelo de Persona</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">### Persona [Número]: [Nome da Persona] — "[Slogan Memorável]"
+WebSearch: "[Concorrente]" "who buys" OR "target market" OR "customer profile"</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 2: Inteligência de Público do Setor</h3><p class="text-neutral-300 mb-4 leading-relaxed">Com base no setor detectado, obter benchmarks padrêo de público:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>SaaS/Software:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Tomadores de decisêo: CTOs, VPs de Engenharia, Gerentes de Produto, Diretores de TI</li><li>Influenciadores: Contribuidores individuais que descobrem ferramentas</li><li>Detentores de orçamento: CFOs, COOs, chefes de departamento</li><li>Comportamento de pesquisa: Avaliações G2, Product Hunt, Reddit, artigos comparativos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>E-commerce:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores por impulso vs. pesquisadores</li><li>Segmentos sensíveis a preço vs. focados em qualidade</li><li>Leais à marca vs. caçadores de ofertas</li><li>Comportamento de comércio social: Lojas Instagram, TikTok Shop, Pinterest</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Serviços Locais:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores de necessidade urgente/emergencial</li><li>Compradores de compra planejada/projeto</li><li>Clientes impulsionados por indicações</li><li>Segmentos orientados para bairro/comunidade</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Agência/Serviços Profissionais:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Linha do tempo de decisêo: Ciclos de vendas de 30-90 dias</li><li>Compradores comitê vs. tomadores de decisêo individuais</li><li>Restringidos por orçamento vs. focados em ROI</li><li>Orientados por relacionamento vs. orientados por resultados</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Criador/Curso:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Compradores motivados por aspiraçêo</li><li>Mudadores de carreira vs. aprimoradores de habilidades</li><li>Preferência por aprendizado autônomo vs. guiado</li><li>Buscadores de comunidade vs. consumidores de conteúdo</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 3: Construçêo dos Perfis de Persona</h3><p class="text-neutral-300 mb-4 leading-relaxed">Construir <strong>5-7 personas</strong> seguindo esta estrutura exata para cada uma:</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Modelo de Persona</h4><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">### Persona [Número]: [Nome da Persona] — "[Slogan Memorável]"
 
-**Pontuação de Relevância:** [1-5 estrelas] ★★★★☆
+**Pontuaçêo de Relevância:** [1-5 estrelas] ★★★★☆
 **Potencial de Receita:** [Baixo / Médio / Alto / Muito Alto]
 **Tamanho Estimado do Público:** [Pequeno / Médio / Grande]
-**Dificuldade de Aquisição:** [Fácil / Moderada / Difícil]
+**Dificuldade de Aquisiçêo:** [Fácil / Moderada / Difícil]
 **Prioridade Recomendada:** [Primária / Secundária / Terciária]
 
 ---
@@ -112,13 +112,13 @@ WebSearch: "[Concorrente]" "who buys" OR "target market" OR "customer profile"</
 | Atributo | Detalhe |
 |---|---|
 | Faixa etária | [faixa] |
-| Divisão de gênero | [desdobramento percentual] |
+| Divisêo de gênero | [desdobramento percentual] |
 | Nível de renda | [faixa e faixa salarial] |
-| Educação | [nível] |
+| Educaçêo | [nível] |
 | Cargos | [3-5 cargos específicos] |
 | Tamanho da empresa | [faixa de funcionários ou N/A] |
-| Tipo de localização | [urbano/suburbano/rural + geos específicos se aplicável] |
-| Situação familiar | [solteiro/casado/pais + relevância] |
+| Tipo de localizaçêo | [urbano/suburbano/rural + geos específicos se aplicável] |
+| Situaçêo familiar | [solteiro/casado/pais + relevância] |
 | Uso de dispositivos | [mobile-first / pesado em desktop / multi-dispositivo] |
 
 #### Psicografia
@@ -128,33 +128,33 @@ WebSearch: "[Concorrente]" "who buys" OR "target market" OR "customer profile"</
 | Aspirações | [o que querem se tornar/conquistar] |
 | Medos | [o que os mantém acordados à noite] |
 | Identidade | [como se veem] |
-| Estilo de decisão | [analítico/emocional/prova social/impulsionado por autoridade] |
+| Estilo de decisêo | [analítico/emocional/prova social/impulsionado por autoridade] |
 | Afinidades com marcas | [marcas das quais já compram] |
 | Consumo de mídia | [podcasts, canais do YouTube, newsletters, blogs] |
 | Comportamento social | [observador/participante/criador + quais plataformas] |
 
 #### Pontos de Dor (ordenados por intensidade)
-1. **[Ponto de Dor 1]** — [descrição de 1-2 frases da dor e seu impacto]
-2. **[Ponto de Dor 2]** — [descrição]
-3. **[Ponto de Dor 3]** — [descrição]
-4. **[Ponto de Dor 4]** — [descrição]
-5. **[Ponto de Dor 5]** — [descrição]
+1. **[Ponto de Dor 1]** — [descriçêo de 1-2 frases da dor e seu impacto]
+2. **[Ponto de Dor 2]** — [descriçêo]
+3. **[Ponto de Dor 3]** — [descriçêo]
+4. **[Ponto de Dor 4]** — [descriçêo]
+5. **[Ponto de Dor 5]** — [descriçêo]
 
 #### Gatilhos de Compra
 O que faz esta persona tirar o dinheiro do bolso AGORA:
-- **Gatilho 1:** [evento ou realização específica]
-- **Gatilho 2:** [evento ou realização específica]
-- **Gatilho 3:** [evento ou realização específica]
-- **Gatilho 4:** [evento ou realização específica]
+- **Gatilho 1:** [evento ou realizaçêo específica]
+- **Gatilho 2:** [evento ou realizaçêo específica]
+- **Gatilho 3:** [evento ou realizaçêo específica]
+- **Gatilho 4:** [evento ou realizaçêo específica]
 
 #### Objeções e Hesitações
 O que os impede de comprar:
-| Objeção | Severidade | Como Superar |
+| Objeçêo | Severidade | Como Superar |
 |---|---|---|
-| [objeção 1] | Alta/Média/Baixa | [estratégia de contra-argumento para copy de anúncio] |
-| [objeção 2] | Alta/Média/Baixa | [estratégia de contra-argumento] |
-| [objeção 3] | Alta/Média/Baixa | [estratégia de contra-argumento] |
-| [objeção 4] | Alta/Média/Baixa | [estratégia de contra-argumento] |
+| [objeçêo 1] | Alta/Média/Baixa | [estratégia de contra-argumento para copy de anúncio] |
+| [objeçêo 2] | Alta/Média/Baixa | [estratégia de contra-argumento] |
+| [objeçêo 3] | Alta/Média/Baixa | [estratégia de contra-argumento] |
+| [objeçêo 4] | Alta/Média/Baixa | [estratégia de contra-argumento] |
 
 #### Hábitos de Consumo de Conteúdo
 | Plataforma | Comportamento | Tipos de Conteúdo com os quais Interagem |
@@ -165,22 +165,22 @@ O que os impede de comprar:
 | LinkedIn | [como usam] | [tipos específicos de conteúdo] |
 | Podcasts | [quais] | [tópicos] |
 | Newsletters | [quais] | [tópicos] |
-| Reddit | [subreddits] | [tipos de discussão] |
+| Reddit | [subreddits] | [tipos de discussêo] |
 | Busca Google | [o que buscam] | [padrões de consulta] |
 
-#### Parâmetros de Segmentação por Plataforma
+#### Parâmetros de Segmentaçêo por Plataforma
 
 **Meta (Facebook/Instagram):**
 - Interesses: [10-15 interesses segmentáveis específicos]
-- Comportamentos: [5-7 opções de segmentação comportamental]
+- Comportamentos: [5-7 opções de segmentaçêo comportamental]
 - Fonte de público semelhante: [qual público personalizado usar como semente]
-- Exclusões: [quem excluir dentro desta segmentação]
+- Exclusões: [quem excluir dentro desta segmentaçêo]
 
 **Google Ads:**
 - Palavras-chave de busca: [10-15 palavras-chave que esta persona buscaria]
 - Públicos em mercado: [segmentos em mercado do Google]
 - Públicos de afinidade: [segmentos de afinidade do Google]
-- Palavras-chave de intenção personalizada: [5-7 palavras-chave de alta intenção]
+- Palavras-chave de intençêo personalizada: [5-7 palavras-chave de alta intençêo]
 
 **LinkedIn:**
 - Cargos: [5-7 cargos exatos]
@@ -192,40 +192,40 @@ O que os impede de comprar:
 - Grupos: [grupos relevantes do LinkedIn]
 
 **TikTok:**
-- Categorias de interesse: [segmentação por interesse do TikTok]
-- Segmentação comportamental: [tipos de interação com vídeo]
+- Categorias de interesse: [segmentaçêo por interesse do TikTok]
+- Segmentaçêo comportamental: [tipos de interaçêo com vídeo]
 - Categorias de criadores: [tipos de criadores que seguem]
-- Segmentação por hashtag: [hashtags relevantes]
+- Segmentaçêo por hashtag: [hashtags relevantes]
 
 **Pinterest:**
-- Segmentação por interesse: [categorias de interesse do Pinterest]
-- Segmentação por palavra-chave: [termos de busca no Pinterest]
-- Públicos semelhantes: [descrição do público semente]
+- Segmentaçêo por interesse: [categorias de interesse do Pinterest]
+- Segmentaçêo por palavra-chave: [termos de busca no Pinterest]
+- Públicos semelhantes: [descriçêo do público semente]
 
 #### O Anúncio Perfeito para Esta Persona
 - **Ângulo do gancho:** [qual frase de abertura faria com que parassem de rolar a tela]
-- **Gatilho emocional:** [a emoção central a ser explorada]
+- **Gatilho emocional:** [a emoçêo central a ser explorada]
 - **Tipo de prova:** [qual evidência os convence — estatísticas, depoimentos, demonstrações, estudos de caso]
 - **Estilo de CTA:** [pedido suave vs. pedido direto, qual linguagem funciona]
-- **Formato criativo:** [vídeo/imagem/carrossel + estilo — UGC, polido, meme, etc.]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 4: Matriz de Pontuação de Personas</h3><p class="text-neutral-300 mb-4 leading-relaxed">Após construir todas as personas, criar uma matriz de comparação:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Matriz de Pontuação de Personas
+- **Formato criativo:** [vídeo/imagem/carrossel + estilo — UGC, polido, meme, etc.]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 4: Matriz de Pontuaçêo de Personas</h3><p class="text-neutral-300 mb-4 leading-relaxed">Após construir todas as personas, criar uma matriz de comparaçêo:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Matriz de Pontuaçêo de Personas
 
-| Persona | Relevância (1-5) | Potencial de Receita | Tamanho do Público | Custo de Aquisição | Prioridade |
+| Persona | Relevância (1-5) | Potencial de Receita | Tamanho do Público | Custo de Aquisiçêo | Prioridade |
 |---|---|---|---|---|---|
 | [Persona 1] | ★★★★★ | Muito Alto | Médio | Moderado | Primária |
 | [Persona 2] | ★★★★☆ | Alto | Grande | Fácil | Primária |
 | [Persona 3] | ★★★★☆ | Médio | Grande | Fácil | Secundária |
 | [Persona 4] | ★★★☆☆ | Alto | Pequeno | Difícil | Secundária |
 | [Persona 5] | ★★★☆☆ | Médio | Médio | Moderado | Terciária |
-| [Persona 6] | ★★☆☆☆ | Baixo | Grande | Fácil | Terciária |</code></pre><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Critérios de pontuação:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Relevância (1-5):</strong> Quão próxima esta persona está do cliente ideal do negócio</li><li>5 = Combinação perfeita, maior probabilidade de conversão</li><li>4 = Combinação forte, perfil de comprador comprovado</li><li>3 = Combinação moderada, requer nutrição</li><li>2 = Combinação fraca, baixa conversão esperada</li><li>1 = Combinação marginal, segmentar apenas se o orçamento permitir</li><li><strong>Potencial de Receita:</strong> Valor vitalício esperado desta persona</li><li><strong>Tamanho do Público:</strong> Quão grande é este segmento nas plataformas de anúncios</li><li><strong>Custo de Aquisição:</strong> Custo relativo estimado para adquirir esta persona</li><li><strong>Prioridade:</strong> Primária (segmentar primeiro), Secundária (expandir para), Terciária (testar com o orçamento restante)</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 5: Públicos Negativos</h3><p class="text-neutral-300 mb-4 leading-relaxed">Definir quem NÃO segmentar. Esta seção economiza gastos com anúncios e melhora o ROAS.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Públicos Negativos — Quem NÃO Segmentar
+| [Persona 6] | ★★☆☆☆ | Baixo | Grande | Fácil | Terciária |</code></pre><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Critérios de pontuaçêo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Relevância (1-5):</strong> Quêo próxima esta persona está do cliente ideal do negócio</li><li>5 = Combinaçêo perfeita, maior probabilidade de conversêo</li><li>4 = Combinaçêo forte, perfil de comprador comprovado</li><li>3 = Combinaçêo moderada, requer nutriçêo</li><li>2 = Combinaçêo fraca, baixa conversêo esperada</li><li>1 = Combinaçêo marginal, segmentar apenas se o orçamento permitir</li><li><strong>Potencial de Receita:</strong> Valor vitalício esperado desta persona</li><li><strong>Tamanho do Público:</strong> Quêo grande é este segmento nas plataformas de anúncios</li><li><strong>Custo de Aquisiçêo:</strong> Custo relativo estimado para adquirir esta persona</li><li><strong>Prioridade:</strong> Primária (segmentar primeiro), Secundária (expandir para), Terciária (testar com o orçamento restante)</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 5: Públicos Negativos</h3><p class="text-neutral-300 mb-4 leading-relaxed">Definir quem NêO segmentar. Esta seçêo economiza gastos com anúncios e melhora o ROAS.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Públicos Negativos — Quem NêO Segmentar
 
 ### Exclusões Rigorosas (sempre excluir)
-| Público | Por que Excluir | Método de Exclusão por Plataforma |
+| Público | Por que Excluir | Método de Exclusêo por Plataforma |
 |---|---|---|
-| [público 1] | [motivo — curiosos, intenção errada, etc.] | [como excluir na Meta, Google, etc.] |
-| [público 2] | [motivo] | [método de exclusão] |
-| [público 3] | [motivo] | [método de exclusão] |
-| [público 4] | [motivo] | [método de exclusão] |
-| [público 5] | [motivo] | [método de exclusão] |
+| [público 1] | [motivo — curiosos, intençêo errada, etc.] | [como excluir na Meta, Google, etc.] |
+| [público 2] | [motivo] | [método de exclusêo] |
+| [público 3] | [motivo] | [método de exclusêo] |
+| [público 4] | [motivo] | [método de exclusêo] |
+| [público 5] | [motivo] | [método de exclusêo] |
 
 ### Exclusões Suaves (excluir em campanhas iniciais, testar depois)
 | Público | Por que Considerar Excluir | Quando Testar |
@@ -240,12 +240,12 @@ O que os impede de comprar:
 - [tema 3]: [lista de palavras-chave negativas]
 - [tema 4]: [lista de palavras-chave negativas] |
 
-### Listas de Supressão de Público
-- **Clientes existentes:** Suprimir de campanhas de aquisição (carregar lista de e-mails de clientes)
+### Listas de Supressêo de Público
+- **Clientes existentes:** Suprimir de campanhas de aquisiçêo (carregar lista de e-mails de clientes)
 - **Conversores passados:** Suprimir do topo de funil (usar dados do pixel)
 - **Candidatos a emprego:** Excluir buscas de "[nome da empresa] vagas/carreiras"
 - **Funcionários de concorrentes:** Excluir, a menos que esteja executando conquista competitiva
-- **Estudantes/pesquisadores:** Excluir, a menos que o produto seja focado em educação</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 6: Insights entre Personas</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Insights entre Personas
+- **Estudantes/pesquisadores:** Excluir, a menos que o produto seja focado em educaçêo</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 6: Insights entre Personas</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Insights entre Personas
 
 ### Pontos de Dor Compartilhados entre Todas as Personas
 1. [ponto de dor que aparece em 3+ personas]
@@ -263,7 +263,7 @@ Com base em onde essas personas gastam tempo:
 3. **[Plataforma]** — Alcance [X] de [Y] personas, melhor para [objetivo]
 4. **[Plataforma]** — Alcance [X] de [Y] personas, melhor para [objetivo]
 
-### Recomendação de Estrutura de Campanha
+### Recomendaçêo de Estrutura de Campanha
 - **Campanha 1 (Primária):** Segmentar Personas [X, Y] na [Plataforma] — [objetivo]
 - **Campanha 2 (Secundária):** Segmentar Personas [X, Y] na [Plataforma] — [objetivo]
 - **Campanha 3 (Teste):** Segmentar Persona [X] na [Plataforma] — [objetivo]
@@ -276,10 +276,10 @@ Com base em onde essas personas gastam tempo:
 | [tema 3] | Moderado | Moderado | Forte | Forte | Forte |</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar a análise completa em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">ADS-AUDIENCE.md</code> no diretório de trabalho atual.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Estrutura do arquivo:</strong></p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Relatório de Persona de Público: [Nome do Negócio]
 &gt; Gerado em [data] | Fonte: [URL]
-&gt; Prontidão para Anúncios — Pontuação de Clareza do Público: [X/100]
+&gt; Prontidêo para Anúncios — Pontuaçêo de Clareza do Público: [X/100]
 
 ## Resumo Executivo
-[3-4 frases: quem são os clientes ideais, quais plataformas priorizar, principal insight]
+[3-4 frases: quem sêo os clientes ideais, quais plataformas priorizar, principal insight]
 
 ## Persona 1: [Nome]
 [template completo de persona]
@@ -289,11 +289,11 @@ Com base em onde essas personas gastam tempo:
 
 [...continuar para todas as 5-7 personas]
 
-## Matriz de Pontuação de Personas
+## Matriz de Pontuaçêo de Personas
 [tabela comparativa]
 
 ## Públicos Negativos
-[seção completa de públicos negativos]
+[seçêo completa de públicos negativos]
 
 ## Insights entre Personas
 [insights compartilhados e recomendações]
@@ -302,8 +302,8 @@ Com base em onde essas personas gastam tempo:
 1. Começar com a Persona [X] na [Plataforma] — maior relevância + maior público
 2. Criar públicos semelhantes a partir de [fonte semente]
 3. Executar `/ads copy &lt;plataforma&gt;` para gerar copy de anúncios adaptada às principais personas
-4. Executar `/ads hooks` para gerar ganchos que prendam a atenção para cada persona
-5. Configurar testes A/B entre a mensagem da Persona [X] e da Persona [Y]</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Checklist de Qualidade</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar a saída, verifique:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Pelo menos 5 personas construídas com detalhes completos</li><li>[ ] Cada persona tem todas as seções preenchidas (demografia, psicografia, pontos de dor, gatilhos, objeções, hábitos de conteúdo, direcionamento de plataforma)</li><li>[ ] Os parâmetros de direcionamento de plataforma são específicos e acionáveis (não genéricos)</li><li>[ ] Os interesses do Meta são interesses reais e direcionáveis no Gerenciador de Anúncios</li><li>[ ] As palavras-chave do Google são termos de busca reais usados pelas pessoas</li><li>[ ] Os cargos do LinkedIn são títulos de emprego reais</li><li>[ ] A pontuação de relevância é aplicada e justificada</li><li>[ ] A seção de públicos negativos está completa</li><li>[ ] Os insights entre personas identificam padrões</li><li>[ ] A recomendação de estrutura de campanha está incluída</li><li>[ ] A saída é salva em ADS-AUDIENCE.md</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Pontuação de Clareza do Público (0-100)</h2><p class="text-neutral-300 mb-4 leading-relaxed">Calcule e reporte no topo do arquivo:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Fator</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuação</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Especificidade da persona</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Genérica (0-40) / Detalhada (41-70) / Hiper-específica (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Acionabilidade do direcionamento</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Vago (0-40) / Utilizável (41-70) / Pronto para copiar e colar (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Profundidade dos pontos de dor</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Superficial (0-40) / Pesquisado (41-70) / Voz do cliente (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Cobertura de plataformas</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">1-2 plataformas (0-40) / 3-4 plataformas (41-70) / 5+ plataformas (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Qualidade do público negativo</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Ausente (0) / Básico (1-40) / Detalhado com métodos (41-100)</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Pontuação Composta</strong> = Média ponderada de todos os fatores</p><p class="text-neutral-300 mb-4 leading-relaxed">--- skills/ads-funnel/SKILL.md ---</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed">name: ads-funnel description: Arquiteto Completo de Funil de Anúncios. Constrói um funil de publicidade completo nas etapas TOFU, MOFU, BOFU e Retargeting, com templates específicos por plataforma, direcionamento de público, formatos de anúncios, ângulos de copy, requisitos de página de destino, KPIs e alocação de orçamento para Meta, Google e LinkedIn.</p><hr class="border-dark-600 my-8"/>
+4. Executar `/ads hooks` para gerar ganchos que prendam a atençêo para cada persona
+5. Configurar testes A/B entre a mensagem da Persona [X] e da Persona [Y]</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Checklist de Qualidade</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar a saída, verifique:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Pelo menos 5 personas construídas com detalhes completos</li><li>[ ] Cada persona tem todas as seções preenchidas (demografia, psicografia, pontos de dor, gatilhos, objeções, hábitos de conteúdo, direcionamento de plataforma)</li><li>[ ] Os parâmetros de direcionamento de plataforma sêo específicos e acionáveis (nêo genéricos)</li><li>[ ] Os interesses do Meta sêo interesses reais e direcionáveis no Gerenciador de Anúncios</li><li>[ ] As palavras-chave do Google sêo termos de busca reais usados pelas pessoas</li><li>[ ] Os cargos do LinkedIn sêo títulos de emprego reais</li><li>[ ] A pontuaçêo de relevância é aplicada e justificada</li><li>[ ] A seçêo de públicos negativos está completa</li><li>[ ] Os insights entre personas identificam padrões</li><li>[ ] A recomendaçêo de estrutura de campanha está incluída</li><li>[ ] A saída é salva em ADS-AUDIENCE.md</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Pontuaçêo de Clareza do Público (0-100)</h2><p class="text-neutral-300 mb-4 leading-relaxed">Calcule e reporte no topo do arquivo:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Fator</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuaçêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Especificidade da persona</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Genérica (0-40) / Detalhada (41-70) / Hiper-específica (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Acionabilidade do direcionamento</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Vago (0-40) / Utilizável (41-70) / Pronto para copiar e colar (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Profundidade dos pontos de dor</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Superficial (0-40) / Pesquisado (41-70) / Voz do cliente (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Cobertura de plataformas</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">1-2 plataformas (0-40) / 3-4 plataformas (41-70) / 5+ plataformas (71-100)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Qualidade do público negativo</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Ausente (0) / Básico (1-40) / Detalhado com métodos (41-100)</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Pontuaçêo Composta</strong> = Média ponderada de todos os fatores</p><p class="text-neutral-300 mb-4 leading-relaxed">--- skills/ads-funnel/SKILL.md ---</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed">name: ads-funnel description: Arquiteto Completo de Funil de Anúncios. Constrói um funil de publicidade completo nas etapas TOFU, MOFU, BOFU e Retargeting, com templates específicos por plataforma, direcionamento de público, formatos de anúncios, ângulos de copy, requisitos de página de destino, KPIs e alocaçêo de orçamento para Meta, Google e LinkedIn.</p><hr class="border-dark-600 my-8"/>
 </article>
 <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
 <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-11.html">← Módulo 1.11</a>
