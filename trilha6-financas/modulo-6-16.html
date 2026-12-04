@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 6.16: /finance screen — Selecionador de Investimentos | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 6.16: /finance screen — Selecionador de Investimentos | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-16.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha6-financas/modulo-6-16.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha6-financas/modulo-6-16.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-cyan-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-cyan-400" href="index.html">Trilha 6</a>
-<span>/</span>
-<span class="text-cyan-400">Módulo 6.16</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-cyan-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-semibold rounded-full mb-4">MÓDULO 6.16 · TRILHA 6</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">💰 /finance screen — Selecionador de Investimentos</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">**AVISO: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro. Esta nêo é uma recomendaçêo para comprar qualquer valor específico.**</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">17</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">12 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">Finanças</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro. Esta nêo é uma recomendaçêo para comprar qualquer valor específico.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Objetivo</h2><p class="text-neutral-300 mb-4 leading-relaxed">Auxiliar o usuário a construir ou refinar uma carteira de investimentos utilizando critérios de seleçêo comprovados e baseados em evidências. A saída é uma carteira modelo com exemplos específicos de tickers, pesos de alocaçêo e comportamento esperado — nêo uma recomendaçêo de compra/venda.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Acionar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário digita <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/finance screen &lt;estratégia&gt;</code> ou <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/finance screen</code> (e entêo solicita a estratégia)</li><li>O usuário pergunta "em que devo investir?", "monte uma carteira para mim", "quais ETFs para X?", "carteira de fundos indexados de baixo custo"</li><li>O usuário deseja adicionar diversificaçêo a ativos existentes</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Critérios Pré-Definidos</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">1. Critério de Crescimento de Dividendos</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Empresas com dividendos em crescimento, taxas de pagamento sustentáveis e vantagens competitivas duradouras.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Critérios:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>10+ anos consecutivos de aumentos de dividendos (Dividend Aristocrats / Achievers)</li><li>Taxa de pagamento (payout ratio) &lt; 60%</li><li>Crescimento do fluxo de caixa livre &gt; 5%/ano</li><li>Rendimento de dividendos (dividend yield) 2-5%</li><li>Dívida/Próprio &lt; 1.5</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>JNJ, PG, KO, PEP, MMM (Dividend Aristocrats)</li><li>VIG (Vanguard Dividend Appreciation ETF, taxa de administraçêo 0,06%)</li><li>SCHD (Schwab US Dividend Equity, 0,06%)</li><li>DGRO (iShares Core Dividend Growth, 0,08%)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno total anualizado de 8-10%, rendimento de 2-3%, volatilidade menor que a do S&amp;P 500.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">2. Carteira Indexada de Três Fundos (Bogleheads)</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Diversificaçêo máxima, menor custo, estratégia de "configurar e esquecer".</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocaçêo (baseada na idade):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Mercado de Ações Total dos EUA: (110 - idade)% * 0.6</li><li>Ações Totais Internacionais: (110 - idade)% * 0.4</li><li>Mercado Total de Títulos dos EUA: idade%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Exemplo para idade 35:</strong> 45% Ações EUA / 30% Internacional / 25% Títulos</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VTI (Vanguard Total Stock, 0,03%) ou FSKAX</li><li>VXUS (Vanguard Total International, 0,07%) ou FTIHX</li><li>BND (Vanguard Total Bond, 0,03%) ou FXNAX</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno real anualizado de 7-9%, exposiçêo ampla ao mercado, risco idiossincrático próximo de zero.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">3. Critério de Alocaçêo em Títulos</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Estabilidade, renda, lastro contra quedas nas ações.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Sub-alocaçêo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Mercado Total de Títulos dos EUA (intermediário): 50%</li><li>Títulos Protegidos contra Inflaçêo (TIPS): 20%</li><li>Títulos do Tesouro de Curto Prazo (colchêo de caixa): 15%</li><li>Corporativos de Alto Rendimento (pequena alocaçêo, opcional): 10%</li><li>Títulos Internacionais (hedge em USD): 5%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>BND, AGG (mercado total de títulos)</li><li>VTIP, SCHP (TIPS)</li><li>VGSH, SHY (Tesouro de curto prazo)</li><li>JNK, HYG (alto rendimento — sinalizar como maior risco)</li><li>BNDX (títulos internacionais, hedge em USD)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno anualizado de 3-5%, baixa correlaçêo com ações, proteçêo contra quedas.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">4. Imóveis (REITs)</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Exposiçêo a imóveis sem possuir propriedades; proteçêo contra inflaçêo; renda.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocaçêo:</strong> Limitar a exposiçêo a REITs a 5-15% da carteira.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VNQ (Vanguard Real Estate, 0,12%)</li><li>SCHH (Schwab US REIT, 0,07%)</li><li>REET (iShares Global REIT, 0,14%)</li><li>O (Realty Income — açêo individual, dividendo mensal)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Sub-setores a considerar:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Residencial, Industrial (data centers, logística), Saúde, Auto-armazenamento (Self-Storage)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno de 7-9%, rendimento de 3-4%, sensível às taxas de juros.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">5. Diversificaçêo Internacional</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Reduzir o viés do país de origem; capturar o crescimento global.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocaçêo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Internacional Desenvolvido (Europa, Japêo, Ásia-Pacífico): 60% da fatia internacional</li><li>Mercados Emergentes: 30%</li><li>Pequenas Capitalizações Internacionais: 10%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VEA, IXUS (Internacional Desenvolvido)</li><li>VWO, IEMG (Mercados Emergentes)</li><li>VSS (Pequenas Capitalizações Internacionais)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Regra geral:</strong> 30-40% da fatia de ações em internacional.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno de 6-9%, maior volatilidade devido à exposiçêo cambial + emergentes.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">6. ESG / Sustentável</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Critério ambiental, social e de governança (ESG); alinhar a carteira com valores.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>ESGV (Vanguard ESG US Stock, 0,09%)</li><li>VSGX (Vanguard ESG International, 0,12%)</li><li>ESGD (iShares ESG Developed Markets, 0,20%)</li><li>SUSL (iShares MSCI USA ESG Leaders, 0,15%)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Observações a sinalizar:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>As definições de ESG variam; verifique a metodologia do fundo</li><li>Alguns fundos ESG têm menor peso em energia, podendo ter desempenho inferior durante altas de energia</li><li>Taxas de administraçêo mais altas que fundos indexados comuns</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retornos próximos ao índice amplo menos 0,1-0,3%/ano; erro de rastreamento.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Critério Personalizado</h2><p class="text-neutral-300 mb-4 leading-relaxed">Se o usuário especificar critérios personalizados, aceitar entradas como:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Preferência de setor (tecnologia, saúde, energia, etc.)</li><li>Foco geográfico (apenas EUA, ex-EUA, emergentes)</li><li>Inclinações de fator (valor, crescimento, momentum, qualidade, pequena capitalizaçêo)</li><li>Meta de rendimento (ex.: "rendimento de dividendos 3%+")</li><li>Limite de taxa de administraçêo (ex.: "abaixo de 0,20%")</li><li>Tolerância ao risco (conservador / moderado / agressivo)</li><li>Requisitos de ESG</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Combinar com os critérios pré-definidos relevantes e fornecer uma alocaçêo personalizada.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Entradas Obrigatórias</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Escolha da estratégia</strong> (uma das 6 acima, ou "personalizado")</li><li><strong>Valor investível</strong> (lump sum ou contribuiçêo mensal)</li><li><strong>Horizonte de tempo</strong> (anos até a necessidade)</li><li><strong>Tolerância ao risco</strong> (escala 1-10 ou conservador/moderado/agressivo)</li><li><strong>Idade</strong> (para alocações baseadas na idade)</li><li><strong>Tipo de conta</strong> (tributável / IRA / Roth / 401k — afeta escolhas de eficiência fiscal)</li><li><strong>Ativos existentes</strong> (para evitar sobreposiçêo e identificar concentraçêo)</li></ol><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">FINANCE-SCREEN.md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-16.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha6-financas/modulo-6-16.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha6-financas/modulo-6-16.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-cyan-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-cyan-400" href="index.html">Trilha 6</a> <span>/</span> <span class="text-cyan-400">Módulo 6.16</span> </div> </nav> <header class="bg-gradient-to-br from-cyan-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-semibold rounded-full mb-4">MÓDULO 6.16 · TRILHA 6</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">💰 /finance screen — Selecionador de Investimentos</h1> <p class="text-lg text-neutral-400 max-w-3xl">**AVISO: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro. Esta não é uma recomendação para comprar qualquer valor específico.**</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">17</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">12 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">Finanças</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro. Esta não é uma recomendação para comprar qualquer valor específico.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Objetivo</h2><p class="text-neutral-300 mb-4 leading-relaxed">Auxiliar o usuário a construir ou refinar uma carteira de investimentos utilizando critérios de seleção comprovados e baseados em evidências. A saída é uma carteira modelo com exemplos específicos de tickers, pesos de alocação e comportamento esperado — não uma recomendação de compra/venda.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Acionar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário digita <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/finance screen &lt;estratégia&gt;</code> ou <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/finance screen</code> (e então solicita a estratégia)</li><li>O usuário pergunta "em que devo investir?", "monte uma carteira para mim", "quais ETFs para X?", "carteira de fundos indexados de baixo custo"</li><li>O usuário deseja adicionar diversificação a ativos existentes</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Critérios Pré-Definidos</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">1. Critério de Crescimento de Dividendos</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Empresas com dividendos em crescimento, taxas de pagamento sustentáveis e vantagens competitivas duradouras.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Critérios:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>10+ anos consecutivos de aumentos de dividendos (Dividend Aristocrats / Achievers)</li><li>Taxa de pagamento (payout ratio) &lt; 60%</li><li>Crescimento do fluxo de caixa livre &gt; 5%/ano</li><li>Rendimento de dividendos (dividend yield) 2-5%</li><li>Dívida/Próprio &lt; 1.5</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>JNJ, PG, KO, PEP, MMM (Dividend Aristocrats)</li><li>VIG (Vanguard Dividend Appreciation ETF, taxa de administração 0,06%)</li><li>SCHD (Schwab US Dividend Equity, 0,06%)</li><li>DGRO (iShares Core Dividend Growth, 0,08%)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno total anualizado de 8-10%, rendimento de 2-3%, volatilidade menor que a do S&amp;P 500.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">2. Carteira Indexada de Três Fundos (Bogleheads)</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Diversificação máxima, menor custo, estratégia de "configurar e esquecer".</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocação (baseada na idade):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Mercado de Ações Total dos EUA: (110 - idade)% * 0.6</li><li>Ações Totais Internacionais: (110 - idade)% * 0.4</li><li>Mercado Total de Títulos dos EUA: idade%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Exemplo para idade 35:</strong> 45% Ações EUA / 30% Internacional / 25% Títulos</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VTI (Vanguard Total Stock, 0,03%) ou FSKAX</li><li>VXUS (Vanguard Total International, 0,07%) ou FTIHX</li><li>BND (Vanguard Total Bond, 0,03%) ou FXNAX</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno real anualizado de 7-9%, exposição ampla ao mercado, risco idiossincrático próximo de zero.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">3. Critério de Alocação em Títulos</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Estabilidade, renda, lastro contra quedas nas ações.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Sub-alocação:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Mercado Total de Títulos dos EUA (intermediário): 50%</li><li>Títulos Protegidos contra Inflação (TIPS): 20%</li><li>Títulos do Tesouro de Curto Prazo (colchão de caixa): 15%</li><li>Corporativos de Alto Rendimento (pequena alocação, opcional): 10%</li><li>Títulos Internacionais (hedge em USD): 5%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>BND, AGG (mercado total de títulos)</li><li>VTIP, SCHP (TIPS)</li><li>VGSH, SHY (Tesouro de curto prazo)</li><li>JNK, HYG (alto rendimento — sinalizar como maior risco)</li><li>BNDX (títulos internacionais, hedge em USD)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno anualizado de 3-5%, baixa correlação com ações, proteção contra quedas.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">4. Imóveis (REITs)</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Exposição a imóveis sem possuir propriedades; proteção contra inflação; renda.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocação:</strong> Limitar a exposição a REITs a 5-15% da carteira.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VNQ (Vanguard Real Estate, 0,12%)</li><li>SCHH (Schwab US REIT, 0,07%)</li><li>REET (iShares Global REIT, 0,14%)</li><li>O (Realty Income — ação individual, dividendo mensal)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Sub-setores a considerar:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Residencial, Industrial (data centers, logística), Saúde, Auto-armazenamento (Self-Storage)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno de 7-9%, rendimento de 3-4%, sensível às taxas de juros.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">5. Diversificação Internacional</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Reduzir o viés do país de origem; capturar o crescimento global.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Alocação:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Internacional Desenvolvido (Europa, Japão, Ásia-Pacífico): 60% da fatia internacional</li><li>Mercados Emergentes: 30%</li><li>Pequenas Capitalizações Internacionais: 10%</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>VEA, IXUS (Internacional Desenvolvido)</li><li>VWO, IEMG (Mercados Emergentes)</li><li>VSS (Pequenas Capitalizações Internacionais)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Regra geral:</strong> 30-40% da fatia de ações em internacional.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retorno de 6-9%, maior volatilidade devido à exposição cambial + emergentes.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">6. ESG / Sustentável</h3><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Objetivo:</strong> Critério ambiental, social e de governança (ESG); alinhar a carteira com valores.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ativos Representativos:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>ESGV (Vanguard ESG US Stock, 0,09%)</li><li>VSGX (Vanguard ESG International, 0,12%)</li><li>ESGD (iShares ESG Developed Markets, 0,20%)</li><li>SUSL (iShares MSCI USA ESG Leaders, 0,15%)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Observações a sinalizar:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>As definições de ESG variam; verifique a metodologia do fundo</li><li>Alguns fundos ESG têm menor peso em energia, podendo ter desempenho inferior durante altas de energia</li><li>Taxas de administração mais altas que fundos indexados comuns</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Esperado:</strong> Retornos próximos ao índice amplo menos 0,1-0,3%/ano; erro de rastreamento.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Critério Personalizado</h2><p class="text-neutral-300 mb-4 leading-relaxed">Se o usuário especificar critérios personalizados, aceitar entradas como:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Preferência de setor (tecnologia, saúde, energia, etc.)</li><li>Foco geográfico (apenas EUA, ex-EUA, emergentes)</li><li>Inclinações de fator (valor, crescimento, momentum, qualidade, pequena capitalização)</li><li>Meta de rendimento (ex.: "rendimento de dividendos 3%+")</li><li>Limite de taxa de administração (ex.: "abaixo de 0,20%")</li><li>Tolerância ao risco (conservador / moderado / agressivo)</li><li>Requisitos de ESG</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Combinar com os critérios pré-definidos relevantes e fornecer uma alocação personalizada.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Entradas Obrigatórias</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Escolha da estratégia</strong> (uma das 6 acima, ou "personalizado")</li><li><strong>Valor investível</strong> (lump sum ou contribuição mensal)</li><li><strong>Horizonte de tempo</strong> (anos até a necessidade)</li><li><strong>Tolerância ao risco</strong> (escala 1-10 ou conservador/moderado/agressivo)</li><li><strong>Idade</strong> (para alocações baseadas na idade)</li><li><strong>Tipo de conta</strong> (tributável / IRA / Roth / 401k — afeta escolhas de eficiência fiscal)</li><li><strong>Ativos existentes</strong> (para evitar sobreposição e identificar concentração)</li></ol><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">FINANCE-SCREEN.md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Tela de Investimento: [Nome da Estratégia]
 
 **Gerado em:** [Data]
@@ -133,15 +41,15 @@
 **Perfil de Risco:** [Conservador / Moderado / Agressivo]
 **Tipo de Conta:** [Tributável / IRA / Roth / 401k]
 
-&gt; **AVISO LEGAL:** Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro. Nêo é uma recomendaçêo para comprar qualquer título específico. Consulte sempre um assessor financeiro licenciado.
+&gt; **AVISO LEGAL:** Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro. Não é uma recomendação para comprar qualquer título específico. Consulte sempre um assessor financeiro licenciado.
 
 ---
 
 ## Resumo da Estratégia
 
-[Descriçêo de 2-3 frases da estratégia, filosofia e base de evidências]
+[Descrição de 2-3 frases da estratégia, filosofia e base de evidências]
 
-## Alocaçêo Recomendada
+## Alocação Recomendada
 
 | Classe de Ativos | Peso | Veículo | Taxa de Despesa | Exemplo de Ticker |
 |-------------|--------|---------|---------------|----------------|
@@ -153,10 +61,10 @@
 **Taxa de Despesa Total (ponderada):** X,XX%
 **Custo Anual sobre $100K:** $XX
 
-## Alocaçêo em Dólares
+## Alocação em Dólares
 
 Se investir $X hoje:
-| Posiçêo | Valor | Ações (aprox.) |
+| Posição | Valor | Ações (aprox.) |
 |---------|--------|-----------------|
 | VTI     | $X     | Y               |
 | ...     |        |                 |
@@ -166,10 +74,10 @@ Se investir $X hoje:
 | Métrica | Estimativa |
 |--------|----------|
 | Retorno anual esperado | X-Y% |
-| Volatilidade esperada (desvio padrêo) | X% |
+| Volatilidade esperada (desvio padrão) | X% |
 | Máxima queda (histórico) | -X% |
 | Rendimento de dividendos esperado | X% |
-| Correlaçêo com S&amp;P 500 | X,XX |
+| Correlação com S&amp;P 500 | X,XX |
 
 ## Notas de Eficiência Fiscal
 
@@ -180,69 +88,56 @@ Se investir $X hoje:
 
 ## Regras de Rebalanceamento
 
-- **Frequência:** Anualmente, ou quando qualquer alocaçêo se desviar &gt;5% do alvo
+- **Frequência:** Anualmente, ou quando qualquer alocação se desviar &gt;5% do alvo
 - **Método:** Rebalancear primeiro com novas contribuições (eficiente fiscalmente); vender apenas se o desvio for severo
-- **Limite para açêo:** ±5 pontos percentuais em relaçêo ao peso alvo
+- **Limite para ação:** ±5 pontos percentuais em relação ao peso alvo
 
 ## Riscos a Compreender
 
 1. **Risco de mercado** — Quedas amplas de 30-50% em ações ocorreram historicamente
-2. **Risco de inflaçêo** — [Como esta estratégia se comporta]
-3. **Risco de taxa de juros** — [Considerações sobre duraçêo de títulos]
-4. **Risco de concentraçêo** — [Sobreposiçêo com posições existentes, exposiçêo a um único país]
+2. **Risco de inflação** — [Como esta estratégia se comporta]
+3. **Risco de taxa de juros** — [Considerações sobre duração de títulos]
+4. **Risco de concentração** — [Sobreposição com posições existentes, exposição a um único país]
 5. **Risco comportamental** — Você realmente permanecerá investido durante uma queda de 40%?
 
-## O Que Esta Estratégia NêO É
+## O Que Esta Estratégia Não É
 
-- Nêo é uma estratégia de timing de mercado
-- Nêo é uma abordagem de negociaçêo de curto prazo
-- Nêo é seleçêo de ações
-- Nêo é garantida de superar o mercado
+- Não é uma estratégia de timing de mercado
+- Não é uma abordagem de negociação de curto prazo
+- Não é seleção de ações
+- Não é garantida de superar o mercado
 
-## Passos de Açêo Para Esta Semana
+## Passos de Ação Para Esta Semana
 
-1. Abrir ou financiar conta em [recomendações de corretoras: Vanguard, Fidelity, Schwab — todas oferecem negociaçêo de ETFs sem comissêo]
+1. Abrir ou financiar conta em [recomendações de corretoras: Vanguard, Fidelity, Schwab — todas oferecem negociação de ETFs sem comissão]
 2. Emitir ordens de compra iniciais para: [lista]
 3. Configurar contribuições mensais automáticas de $X
-4. Agendar uma verificaçêo de rebalanceamento 12 meses a partir de hoje
+4. Agendar uma verificação de rebalanceamento 12 meses a partir de hoje
 
 ---
 
-**AVISO LEGAL:** Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro. Nêo é uma recomendaçêo para comprar qualquer título específico. Os tickers sêo exemplos de veículos que atendem aos critérios da tela — existem alternativas equivalentes de outros provedores. Consulte sempre um assessor financeiro licenciado, CPA ou profissional de impostos antes de tomar decisões de investimento. O desempenho passado nêo garante resultados futuros. Todos os investimentos carregam risco de perda.
+**AVISO LEGAL:** Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro. Não é uma recomendação para comprar qualquer título específico. Os tickers são exemplos de veículos que atendem aos critérios da tela — existem alternativas equivalentes de outros provedores. Consulte sempre um assessor financeiro licenciado, CPA ou profissional de impostos antes de tomar decisões de investimento. O desempenho passado não garante resultados futuros. Todos os investimentos carregam risco de perda.
 
 ## Avisos Importantes a Incluir
 
 - Nunca apresentar telas como "seleções de ações" ou "recomendações de compra"
 - Sempre mencionar que existem alternativas (VTI ≈ ITOT ≈ SCHB ≈ SPTM)
 - Sinalizar explicitamente quaisquer veículos de alto custo ou alto risco
-- Observar que backtests nêo preveem o futuro
-- Enfatizar a disciplina comportamental em vez do alfa de seleçêo
+- Observar que backtests não preveem o futuro
+- Enfatizar a disciplina comportamental em vez do alfa de seleção
 
 ## Tom
 
-Educativo. Quantitativo. Citar evidências acadêmicas de longo prazo (ex.: "modelo de três fatores de Fama-French", "fundos indexados de baixo custo superam ~80% dos gestores ativos em 15 anos, segundo SPIVA"). Nêo fazer hype sobre nenhuma estratégia.
+Educativo. Quantitativo. Citar evidências acadêmicas de longo prazo (ex.: "modelo de três fatores de Fama-French", "fundos indexados de baixo custo superam ~80% dos gestores ativos em 15 anos, segundo SPIVA"). Não fazer hype sobre nenhuma estratégia.
 
-**AVISO LEGAL: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro.**
+**AVISO LEGAL: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro.**
 
 --- skills/finance-emergency/SKILL.md ---
 ---
 name: finance-emergency
-description: Analisador de fundo de emergência. Calcula o tamanho adequado do fundo de emergência com base na estabilidade do emprego, estrutura familiar, despesas fixas, dependentes e status de funcionário vs. proprietário de negócio. Recomenda onde mantê-lo (HYSA, mercado monetário, T-bills, I-Bonds), a velocidade de construçêo, o que conta como verdadeira emergência e como reabastecer após o uso. Gera FINANCE-EMERGENCY.md.
+description: Analisador de fundo de emergência. Calcula o tamanho adequado do fundo de emergência com base na estabilidade do emprego, estrutura familiar, despesas fixas, dependentes e status de funcionário vs. proprietário de negócio. Recomenda onde mantê-lo (HYSA, mercado monetário, T-bills, I-Bonds), a velocidade de construção, o que conta como verdadeira emergência e como reabastecer após o uso. Gera FINANCE-EMERGENCY.md.
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-6-15.html">← Módulo 6.15</a>
-<a class="flex-1 text-center px-6 py-3 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-500 transition-colors" href="modulo-6-17.html">Módulo 6.17 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-6-15.html">← Módulo 6.15</a> <a class="flex-1 text-center px-6 py-3 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-500 transition-colors" href="modulo-6-17.html">Módulo 6.17 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -253,7 +148,45 @@ description: Analisador de fundo de emergência. Calcula o tamanho adequado do f
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

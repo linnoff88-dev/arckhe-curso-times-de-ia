@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.6: Gerador de Hooks que Param o Scroll | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.6: Gerador de Hooks que Param o Scroll | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha1-ads/modulo-1-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha1-ads/modulo-1-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a>
-<span>/</span>
-<span class="text-emerald-400">Módulo 1.6</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.6 · TRILHA 1</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">📣 Gerador de Hooks que Param o Scroll</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Gerar mais de 20 hooks testados e aprovados que interrompem o scroll em todas as principais plataformas de anúncios. Hooks sêo o elemento mais importante em qualquer anúncio — os primeiros 1-3 segundos determinam se o se…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">22</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">21 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">Ads</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Propósito da Skill</h2><p class="text-neutral-300 mb-4 leading-relaxed">Gerar mais de 20 hooks testados e aprovados que interrompem o scroll em todas as principais plataformas de anúncios. Hooks sêo o elemento mais importante em qualquer anúncio — os primeiros 1-3 segundos determinam se o seu anúncio será assistido ou ignorado. Esta skill produz hooks organizados por ângulo psicológico, cada um com formataçêo específica para a plataforma, uma variaçêo A/B, uma análise psicológica explicando por que funciona e orientações sobre onde usá-lo. A saída está pronta para ser inserida diretamente em copy de anúncios, roteiros de vídeo ou linhas de assunto de e-mails.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Usar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads hooks</code></li><li>O usuário solicita hooks que param o scroll, linhas de abertura ou ganchos de atençêo</li><li>Chamado como subagente de <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads strategy</code> (o orquestrador principal)</li><li>O usuário precisa de hooks para criativos de anúncios, intros de vídeos ou campanhas de e-mail</li><li>O usuário deseja melhorar o CTR de anúncios existentes testando novos hooks</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Requisitos de Entrada</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Obrigatório:</strong> Contexto do negócio — uma URL, descriçêo do produto/serviço ou dados de estratégia anteriores</li><li><strong>Opcional:</strong> Persona-alvo, foco em plataforma específica, vertical de indústria, detalhes da oferta</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Como Executar</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 1: Coletar Contexto do Negócio e do Público</h3><p class="text-neutral-300 mb-4 leading-relaxed">Se uma URL for fornecida, busque-a usando <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">WebFetch</code> e extraia:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome do negócio, indústria e nicho</li><li>Proposta de valor central e USPs (Pontos Únicos de Venda)</li><li>Indicadores do público-alvo</li><li>Pontos de dor que o produto/serviço resolve</li><li>Faixa de preço e estrutura da oferta</li><li>Ativos de prova social (número de avaliações, número de clientes, prêmios)</li><li>Cenário competitivo</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Execute pesquisa complementar:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "[Indústria]" melhores hooks de anúncios
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha1-ads/modulo-1-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha1-ads/modulo-1-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.6</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.6 · TRILHA 1</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">📣 Gerador de Hooks que Param o Scroll</h1> <p class="text-lg text-neutral-400 max-w-3xl">Gerar mais de 20 hooks testados e aprovados que interrompem o scroll em todas as principais plataformas de anúncios. Hooks são o elemento mais importante em qualquer anúncio — os primeiros 1-3 segundos determinam se o se…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">22</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">21 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">Ads</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Propósito da Skill</h2><p class="text-neutral-300 mb-4 leading-relaxed">Gerar mais de 20 hooks testados e aprovados que interrompem o scroll em todas as principais plataformas de anúncios. Hooks são o elemento mais importante em qualquer anúncio — os primeiros 1-3 segundos determinam se o seu anúncio será assistido ou ignorado. Esta skill produz hooks organizados por ângulo psicológico, cada um com formatação específica para a plataforma, uma variação A/B, uma análise psicológica explicando por que funciona e orientações sobre onde usá-lo. A saída está pronta para ser inserida diretamente em copy de anúncios, roteiros de vídeo ou linhas de assunto de e-mails.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Quando Usar</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads hooks</code></li><li>O usuário solicita hooks que param o scroll, linhas de abertura ou ganchos de atenção</li><li>Chamado como subagente de <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/ads strategy</code> (o orquestrador principal)</li><li>O usuário precisa de hooks para criativos de anúncios, intros de vídeos ou campanhas de e-mail</li><li>O usuário deseja melhorar o CTR de anúncios existentes testando novos hooks</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Requisitos de Entrada</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Obrigatório:</strong> Contexto do negócio — uma URL, descrição do produto/serviço ou dados de estratégia anteriores</li><li><strong>Opcional:</strong> Persona-alvo, foco em plataforma específica, vertical de indústria, detalhes da oferta</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Como Executar</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 1: Coletar Contexto do Negócio e do Público</h3><p class="text-neutral-300 mb-4 leading-relaxed">Se uma URL for fornecida, busque-a usando <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">WebFetch</code> e extraia:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome do negócio, indústria e nicho</li><li>Proposta de valor central e USPs (Pontos Únicos de Venda)</li><li>Indicadores do público-alvo</li><li>Pontos de dor que o produto/serviço resolve</li><li>Faixa de preço e estrutura da oferta</li><li>Ativos de prova social (número de avaliações, número de clientes, prêmios)</li><li>Cenário competitivo</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Execute pesquisa complementar:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">WebSearch: "[Indústria]" melhores hooks de anúncios
 WebSearch: "[Indústria]" exemplos de anúncios virais
 WebSearch: "[Categoria de produto]" exemplos de copy de anúncios com alto CTR</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Estabeleça a base dos hooks:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Base dos Hooks
 
@@ -135,27 +43,27 @@ WebSearch: "[Categoria de produto]" exemplos de copy de anúncios com alto CTR</
 **Desejo Central:** [O resultado nº 1 que o público quer]
 **USP:** [O que torna isso diferente dos concorrentes]
 **Pontos de Prova:** [Estatísticas, resultados, depoimentos disponíveis]
-**Oferta:** [Promoçêo atual, preços, teste grátis]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 2: Gerar Hooks por Ângulo Psicológico</h3><p class="text-neutral-300 mb-4 leading-relaxed">Gere <strong>no mínimo 20 hooks</strong> distribuídos em 5 ângulos psicológicos:</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 1: Hooks de Dor/Problema (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks funcionam ao apontar uma dor que o público já sente. Eles criam reconhecimento instantâneo — "isso sou eu!" — o que interrompe o scroll.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Aversêo à perda. Pessoas sêo 2x mais motivadas a evitar dor do que a ganhar prazer. Hooks de dor ativam o sistema de detecçêo de ameaças da amígdala.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Pare de [fazer algo doloroso] e comece a [fazer algo desejado]"</li><li>"Se você ainda está [situaçêo dolorosa], aqui está o porquê..."</li><li>"[Número]% do [público] estêo cometendo esse erro de [tema]"</li><li>"O erro de [tema] que está custando [perda específica] para você"</li><li>"Você está perdendo [quantia específica] a cada [período de tempo] porque..."</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">### Hook P[número]: [Texto do Hook]
+**Oferta:** [Promoção atual, preços, teste grátis]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 2: Gerar Hooks por Ângulo Psicológico</h3><p class="text-neutral-300 mb-4 leading-relaxed">Gere <strong>no mínimo 20 hooks</strong> distribuídos em 5 ângulos psicológicos:</p><hr class="border-dark-600 my-8"><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 1: Hooks de Dor/Problema (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks funcionam ao apontar uma dor que o público já sente. Eles criam reconhecimento instantâneo — "isso sou eu!" — o que interrompe o scroll.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Aversão à perda. Pessoas são 2x mais motivadas a evitar dor do que a ganhar prazer. Hooks de dor ativam o sistema de detecção de ameaças da amígdala.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Pare de [fazer algo doloroso] e comece a [fazer algo desejado]"</li><li>"Se você ainda está [situação dolorosa], aqui está o porquê..."</li><li>"[Número]% do [público] estão cometendo esse erro de [tema]"</li><li>"O erro de [tema] que está custando [perda específica] para você"</li><li>"Você está perdendo [quantia específica] a cada [período de tempo] porque..."</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">### Hook P[número]: [Texto do Hook]
 
 **Texto completo:** [O hook completo — no máximo 1-2 frases]
-**Variaçêo A/B:** [Versêo alternativa testando um ângulo diferente ou escolha de palavras]
+**Variação A/B:** [Versão alternativa testando um ângulo diferente ou escolha de palavras]
 **Contagem de caracteres:** [contagem] caracteres
 **Melhor(es) plataforma(s):** [onde este hook tem melhor desempenho]
 **Estágio do funil:** [TOFU / MOFU / BOFU]
-**Por que funciona:** [2-3 frases sobre a psicologia — qual viés cognitivo, gatilho emocional ou quebra de padrêo está em jogo]
+**Por que funciona:** [2-3 frases sobre a psicologia — qual viés cognitivo, gatilho emocional ou quebra de padrão está em jogo]
 **Como usá-lo:**
 - **Anúncio Facebook/Instagram:** [como formatar — como abertura do texto principal, título ou texto sobreposto]
-- **TikTok/Reels:** [como entregar — texto na tela, abertura de narraçêo ou ambos]
-- **Anúncio Google:** [como adaptar — como título, abertura da descriçêo]
+- **TikTok/Reels:** [como entregar — texto na tela, abertura de narração ou ambos]
+- **Anúncio Google:** [como adaptar — como título, abertura da descrição]
 - **Pré-roll YouTube:** [como entregar nos primeiros 5 segundos]
-- **Linha de assunto de e-mail:** [versêo adaptada para e-mail]
+- **Linha de assunto de e-mail:** [versão adaptada para e-mail]
 **Tratamento de emojis:** [quais emojis adicionar e onde, ou "nenhum — deixe as palavras falarem"]
-**Combinaçêo de hashtags:** [2-3 hashtags relevantes se usadas em redes sociais]</code></pre><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 2: Hooks de Curiosidade/Pergunta (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks criam uma lacuna de informaçêo que o espectador deve preencher. O cérebro nêo tolera um loop aberto — a curiosidade é fisicamente desconfortável até ser resolvida.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> O Efeito Zeigarnik. Pensamentos inacabados criam tensêo cognitiva. Hooks de pergunta exploram a compulsêo do cérebro em encontrar respostas.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"O que acontece quando você [açêo inesperada] com [tema]?"</li><li>"Testei [coisa] por [período de tempo]. Aqui está o que aconteceu..."</li><li>"O segredo de [tema] que [autoridade] nêo quer que você saiba"</li><li>"Por que [pessoas bem-sucedidas] sempre [comportamento inesperado]?"</li><li>"Perguntei a [número] [especialistas] uma pergunta. A resposta os chocou."</li><li>"Essa [coisa simples] mudou meu [tema] para sempre. (Nêo é o que você pensa.)"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 3: Hooks de Prova Social/Autoridade (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks aproveitam as ações ou endossos de outras pessoas para disparar o comportamento de manada. Se outros estêo fazendo, deve ser bom.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Prova social (Cialdini). Viés de autoridade. O efeito bandwagon. Olhamos para o comportamento dos outros para determinar o curso de açêo correto, especialmente sob incerteza.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"[Número] [tipo de público] já [açêo]. Aqui está o porquê."</li><li>"[Figura de autoridade/empresa] usa este [produto/estratégia]. Você também deveria."</li><li>"Ajudamos [X] clientes a [alcançar resultado] em [prazo]"</li><li>"Avaliado com [X] estrelas por [número] [público]. Veja o que estêo dizendo..."</li><li>"[Empresa conhecida] mudou para [produto/abordagem]. Os resultados?"</li><li>"O [produto/método] que [estatística impressionante] pessoas nêo param de falar"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 4: Hooks Contrários/Controversiais (mínimo 3)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks desafiam a sabedoria convencional ou dizem algo que o público nêo espera. Eles criam uma quebra de padrêo — o cérebro marca informações inesperadas como importantes.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> O Efeito Von Restorff (efeito de isolamento). Informações que se destacam do ambiente sêo lembradas melhor. Posições contrárias também disparam a resposta de erro de previsêo do cérebro, liberando dopamina e aumentando a atençêo.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"[Conselho comum] está na verdade matando sua [métrica]. Aqui está a prova."</li><li>"Opiniêo impopular: [visêo contrária sobre a indústria]"</li><li>"Tudo o que você foi ensinado sobre [tema] está errado."</li><li>"Parei de [prática comum] e [resultado positivo] aconteceu."</li><li>"A mentira da [indústria] que ninguém fala"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Importante:</strong> Hooks contrários devem ser defensáveis. Nunca faça alegações falsas. A visêo contrária deve desafiar um equívoco genuíno ou oferecer uma perspectiva alternativa legítima.</p><hr class="border-dark-600 my-8"/><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 5: Hooks de Urgência/Escassez (mínimo 2)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks criam pressêo de tempo ou exclusividade. Funcionam melhor na parte inferior do funil, quando o público já está consciente e considerando.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Princípio da escassez (Cialdini) e aversêo à perda (Kahneman). O medo de perder (FOMO) é um motivador mais forte do que a alegria de ganhar. Ofertas com prazo disparam a resposta de urgência do cérebro, atalhando a deliberaçêo.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Última chance: [oferta] termina [tempo específico]"</li><li>"Apenas [número] vagas restantes para [oferta/programa]"</li><li>"[Oferta] expira em [tempo]. Nêo diga que nêo avisei."</li><li>"Esta [oportunidade] nêo voltará. Aqui está o porquê."</li><li>"Estamos fechando [oferta] para novos [clientes/membros] em [data]"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Importante:</strong> Hooks de urgência devem ser verdadeiros. Escassez falsa destrói a confiança e viola as políticas das plataformas. Use apenas quando houver escassez genuína ou um prazo real.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 3: Guia de Formataçêo Específico por Plataforma</h3><p class="text-neutral-300 mb-4 leading-relaxed">Inclua uma referência de formataçêo abrangente:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Formataçêo de Hooks Específica por Plataforma
+**Combinação de hashtags:** [2-3 hashtags relevantes se usadas em redes sociais]</code></pre><hr class="border-dark-600 my-8"><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 2: Hooks de Curiosidade/Pergunta (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks criam uma lacuna de informação que o espectador deve preencher. O cérebro não tolera um loop aberto — a curiosidade é fisicamente desconfortável até ser resolvida.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> O Efeito Zeigarnik. Pensamentos inacabados criam tensão cognitiva. Hooks de pergunta exploram a compulsão do cérebro em encontrar respostas.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"O que acontece quando você [ação inesperada] com [tema]?"</li><li>"Testei [coisa] por [período de tempo]. Aqui está o que aconteceu..."</li><li>"O segredo de [tema] que [autoridade] não quer que você saiba"</li><li>"Por que [pessoas bem-sucedidas] sempre [comportamento inesperado]?"</li><li>"Perguntei a [número] [especialistas] uma pergunta. A resposta os chocou."</li><li>"Essa [coisa simples] mudou meu [tema] para sempre. (Não é o que você pensa.)"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><hr class="border-dark-600 my-8"><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 3: Hooks de Prova Social/Autoridade (mínimo 5)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks aproveitam as ações ou endossos de outras pessoas para disparar o comportamento de manada. Se outros estão fazendo, deve ser bom.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Prova social (Cialdini). Viés de autoridade. O efeito bandwagon. Olhamos para o comportamento dos outros para determinar o curso de ação correto, especialmente sob incerteza.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"[Número] [tipo de público] já [ação]. Aqui está o porquê."</li><li>"[Figura de autoridade/empresa] usa este [produto/estratégia]. Você também deveria."</li><li>"Ajudamos [X] clientes a [alcançar resultado] em [prazo]"</li><li>"Avaliado com [X] estrelas por [número] [público]. Veja o que estão dizendo..."</li><li>"[Empresa conhecida] mudou para [produto/abordagem]. Os resultados?"</li><li>"O [produto/método] que [estatística impressionante] pessoas não param de falar"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><hr class="border-dark-600 my-8"><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 4: Hooks Contrários/Controversiais (mínimo 3)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks desafiam a sabedoria convencional ou dizem algo que o público não espera. Eles criam uma quebra de padrão — o cérebro marca informações inesperadas como importantes.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> O Efeito Von Restorff (efeito de isolamento). Informações que se destacam do ambiente são lembradas melhor. Posições contrárias também disparam a resposta de erro de previsão do cérebro, liberando dopamina e aumentando a atenção.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"[Conselho comum] está na verdade matando sua [métrica]. Aqui está a prova."</li><li>"Opinião impopular: [visão contrária sobre a indústria]"</li><li>"Tudo o que você foi ensinado sobre [tema] está errado."</li><li>"Parei de [prática comum] e [resultado positivo] aconteceu."</li><li>"A mentira da [indústria] que ninguém fala"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Importante:</strong> Hooks contrários devem ser defensáveis. Nunca faça alegações falsas. A visão contrária deve desafiar um equívoco genuíno ou oferecer uma perspectiva alternativa legítima.</p><hr class="border-dark-600 my-8"><h4 class="font-bold text-base mt-8 mb-3 text-white">Ângulo 5: Hooks de Urgência/Escassez (mínimo 2)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Esses hooks criam pressão de tempo ou exclusividade. Funcionam melhor na parte inferior do funil, quando o público já está consciente e considerando.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Psicologia:</strong> Princípio da escassez (Cialdini) e aversão à perda (Kahneman). O medo de perder (FOMO) é um motivador mais forte do que a alegria de ganhar. Ofertas com prazo disparam a resposta de urgência do cérebro, atalhando a deliberação.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Padrões de modelo:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Última chance: [oferta] termina [tempo específico]"</li><li>"Apenas [número] vagas restantes para [oferta/programa]"</li><li>"[Oferta] expira em [tempo]. Não diga que não avisei."</li><li>"Esta [oportunidade] não voltará. Aqui está o porquê."</li><li>"Estamos fechando [oferta] para novos [clientes/membros] em [data]"</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Para cada hook, use o mesmo modelo do Ângulo 1.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Importante:</strong> Hooks de urgência devem ser verdadeiros. Escassez falsa destrói a confiança e viola as políticas das plataformas. Use apenas quando houver escassez genuína ou um prazo real.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 3: Guia de Formatação Específico por Plataforma</h3><p class="text-neutral-300 mb-4 leading-relaxed">Inclua uma referência de formatação abrangente:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Formatação de Hooks Específica por Plataforma
 
 ### Anúncios de Feed Facebook/Instagram
-- **Orientaçêo de caracteres:** Mantenha hooks abaixo de 125 caracteres para exibir acima da dobra (antes de "Ver Mais")
+- **Orientação de caracteres:** Mantenha hooks abaixo de 125 caracteres para exibir acima da dobra (antes de "Ver Mais")
 - **Uso de emojis:** Máximo de 1-2 emojis no início ou no final — nunca no meio de uma frase
-- **Quebras de linha:** Use uma quebra de linha após o hook para criar separaçêo visual
+- **Quebras de linha:** Use uma quebra de linha após o hook para criar separação visual
 - **Hashtags:** 0 na copy do anúncio (use apenas em posts orgânicos, máximo 3-5)
 - **Formato:** Texto primeiro, depois reforço visual
 
@@ -168,10 +76,10 @@ WebSearch: "[Categoria de produto]" exemplos de copy de anúncios com alto CTR</
 
 ### Google Ads (Busca)
 - **Limite de título:** 30 caracteres por título — hooks devem ser comprimidos
-- **Sem emojis:** O Google Ads nêo permite emojis na copy do anúncio
-- **Integraçêo de palavras-chave:** Inclua a palavra-chave alvo naturalmente no hook
-- **Pontuaçêo:** Use pontos finais e pontos de exclamaçêo estrategicamente (o Google os exibe)
-- **Formato:** Correspondência de intençêo — o hook deve responder ao que eles pesquisaram
+- **Sem emojis:** O Google Ads não permite emojis na copy do anúncio
+- **Integração de palavras-chave:** Inclua a palavra-chave alvo naturalmente no hook
+- **Pontuação:** Use pontos finais e pontos de exclamação estrategicamente (o Google os exibe)
+- **Formato:** Correspondência de intenção — o hook deve responder ao que eles pesquisaram
 
 ### LinkedIn
 - **Tom:** Profissional, mas humano — evite jargões, linguagem corporativa e buzzwords
@@ -181,24 +89,24 @@ WebSearch: "[Categoria de produto]" exemplos de copy de anúncios com alto CTR</
 - **Quebras de linha:** Use com frequência — o feed do LinkedIn comprime parágrafos longos
 
 ### Pré-roll YouTube
-- **Tempo:** O hook deve cair nos primeiros 5 segundos (antes do botêo de pular)
-- **Entrega:** Tanto falado (narraçêo) quanto mostrado (texto na tela)
+- **Tempo:** O hook deve cair nos primeiros 5 segundos (antes do botão de pular)
+- **Entrega:** Tanto falado (narração) quanto mostrado (texto na tela)
 - **Sem emojis:** O texto na tela deve ser limpo e em negrito
-- **Hashtags:** Nêo aplicável
+- **Hashtags:** Não aplicável
 - **Formato:** Abra com o hook verbalmente, reforce com texto na tela e um visual relevante
 
 ### Pinterest
-- **Posicionamento:** O hook vai no título do Pin (100 caracteres) e na primeira linha da descriçêo
+- **Posicionamento:** O hook vai no título do Pin (100 caracteres) e na primeira linha da descrição
 - **Uso de emojis:** Moderado — o Pinterest é mais visual, emojis ajudam o texto a se destacar
-- **Hashtags:** 2-5 na descriçêo, relevantes para a intençêo de busca
+- **Hashtags:** 2-5 na descrição, relevantes para a intenção de busca
 - **Formato:** Rico em palavras-chave — o Pinterest é um mecanismo de busca, hooks devem incluir termos pesquisáveis
 
 ### Linhas de Assunto de E-mail
-- **Orientaçêo de caracteres:** 40-60 caracteres para desktop, abaixo de 35 para pré-visualizaçêo mobile
+- **Orientação de caracteres:** 40-60 caracteres para desktop, abaixo de 35 para pré-visualização mobile
 - **Uso de emojis:** 1 emoji no início pode aumentar as taxas de abertura em 10-15%
-- **Personalizaçêo:** Inclua [Primeiro Nome] ou [Empresa] quando possível
-- **Texto de pré-visualizaçêo:** 40-90 caracteres que complementem (nêo repitam) a linha de assunto
-- **Formato:** Crie uma lacuna de curiosidade — nunca revele a resposta na linha de assunto</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 4: Previsêo de Desempenho dos Hooks</h3><p class="text-neutral-300 mb-4 leading-relaxed">Classifique o desempenho esperado de cada hook:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Previsões de Desempenho dos Hooks
+- **Personalização:** Inclua [Primeiro Nome] ou [Empresa] quando possível
+- **Texto de pré-visualização:** 40-90 caracteres que complementem (não repitam) a linha de assunto
+- **Formato:** Crie uma lacuna de curiosidade — nunca revele a resposta na linha de assunto</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 4: Previsão de Desempenho dos Hooks</h3><p class="text-neutral-300 mb-4 leading-relaxed">Classifique o desempenho esperado de cada hook:</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Previsões de Desempenho dos Hooks
 
 | # | Hook (abreviado) | Ângulo | Impacto Esperado no CTR | Confiança | Melhor Plataforma |
 |---|---|---|---|---|---|
@@ -207,13 +115,13 @@ WebSearch: "[Categoria de produto]" exemplos de copy de anúncios com alto CTR</
 | C1 | [primeiros 40 chars...] | Curiosidade | Muito Alto (+50%+) | Média | TikTok |
 | [etc.] | | | | | |
 
-**Classificaçêo de Impacto no CTR:**
+**Classificação de Impacto no CTR:**
 - Muito Alto: Esperado superar hooks médios em 50%+
 - Alto: Esperado superar em 30-50%
 - Médio: Esperado superar em 15-30%
 - Baseline: Esperado performar na média da indústria
 
-**Classificaçêo de Confiança:**
+**Classificação de Confiança:**
 - Alta: Baseado em padrões comprovados e forte correspondência com o público
 - Média: Baseado em princípios sólidos, mas precisa de teste
 - Baixa: Ângulo experimental, alta variância esperada</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Passo 5: Estratégia de Teste de Hooks</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">## Estratégia de Teste A/B
@@ -224,17 +132,17 @@ Teste um hook de cada ângulo contra os outros:
 - Conjunto de Anúncios B: [Melhor hook de Curiosidade]
 - Conjunto de Anúncios C: [Melhor hook de Prova Social]
 - Conjunto de Anúncios D: [Melhor hook Contrário]
-- Orçamento: Divisêo igual entre todos os 4 conjuntos
+- Orçamento: Divisão igual entre todos os 4 conjuntos
 - Métrica: CTR (taxa de cliques)
 - Critério de vencedor: Maior CTR após 1.000 impressões por conjunto de anúncios
 
 ### Fase 2: Teste de Variações (Semana 3-4)
 Pegue o ângulo vencedor e teste variações A/B:
-- Anúncio A: [Hook vencedor — Versêo A]
-- Anúncio B: [Hook vencedor — Versêo B]
-- Orçamento: Divisêo 50/50
-- Métrica: CTR + taxa de conversêo
-- Critério de vencedor: Maior taxa de conversêo após 500 cliques por anúncio
+- Anúncio A: [Hook vencedor — Versão A]
+- Anúncio B: [Hook vencedor — Versão B]
+- Orçamento: Divisão 50/50
+- Métrica: CTR + taxa de conversão
+- Critério de vencedor: Maior taxa de conversão após 500 cliques por anúncio
 
 ### Fase 3: Escala (Semana 5+)
 Pegue o vencedor geral e:
@@ -265,8 +173,8 @@ Pegue o vencedor geral e:
 ## Ganchos de Urgência/Escassez (2)
 [ganchos U1 a U2 com detalhes completos]
 
-## Guia de Formataçêo por Plataforma
-[referência de formataçêo]
+## Guia de Formatação por Plataforma
+[referência de formatação]
 
 ## Previsões de Desempenho dos Ganchos
 [tabela de previsões]
@@ -275,7 +183,7 @@ Pegue o vencedor geral e:
 [plano de testes]
 
 ## Lista Rápida de Referência dos Ganchos
-[lista numerada de todos os ganchos — apenas o texto, sem formataçêo, para leitura rápida]
+[lista numerada de todos os ganchos — apenas o texto, sem formatação, para leitura rápida]
 
 ## Próximos Passos
 1. Comece com os ganchos [X, Y, Z] — maior desempenho previsto
@@ -283,20 +191,7 @@ Pegue o vencedor geral e:
 3. Execute `/ads video &lt;produto&gt;` para transformar os ganchos em roteiros de anúncios em vídeo
 4. Configure os testes A/B seguindo o plano da Fase 1 acima
 5. Atualize os ganchos a cada 3-4 semanas para evitar fadiga criativa
-</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Checklist de Qualidade</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar a saída, verifique:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Pelo menos 20 ganchos gerados no total</li><li>[ ] Dor/Problema: pelo menos 5 ganchos</li><li>[ ] Curiosidade/Pergunta: pelo menos 5 ganchos</li><li>[ ] Prova Social/Autoridade: pelo menos 5 ganchos</li><li>[ ] Contrário/Controversial: pelo menos 3 ganchos</li><li>[ ] Urgência/Escassez: pelo menos 2 ganchos</li><li>[ ] Cada gancho tem uma variaçêo A/B</li><li>[ ] Cada gancho tem orientaçêo de uso específica por plataforma</li><li>[ ] Cada gancho tem uma explicaçêo psicológica do "por que funciona"</li><li>[ ] Contagem de caracteres incluída para cada gancho</li><li>[ ] Guia de formataçêo por plataforma completo para todos os 7 canais</li><li>[ ] Previsões de desempenho dos ganchos fornecidas</li><li>[ ] Estratégia de teste A/B acionável</li><li>[ ] Lista de referência rápida incluída no final</li><li>[ ] Ganchos específicos para o negócio (nêo templates genéricos)</li><li>[ ] Sem alegações falsas nos ganchos contrários</li><li>[ ] Sem escassez falsa nos ganchos de urgência</li><li>[ ] Saída salva em ADS-HOOKS.md</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Padrões de Qualidade dos Ganchos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Cada gancho deve passar nestes testes:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Teste dos 3 segundos:</strong> Isso faria alguém parar de rolar a tela? Se você precisa pensar sobre isso, o gancho nêo é forte o suficiente.</li><li><strong>Teste de especificidade:</strong> Inclui um número, prazo ou detalhe específico? "Economize dinheiro" falha. "Economize $347/mês" passa.</li><li><strong>Teste de relevância:</strong> O público-alvo se vê imediatamente neste gancho? Ganchos genéricos geram resultados genéricos.</li><li><strong>Teste da lacuna de curiosidade:</strong> Cria um loop aberto que o leitor PRECISA fechar? Se o gancho entrega a resposta, é um título, nêo um gancho.</li><li><strong>Teste da verdade:</strong> Todas as alegações sêo defensáveis? Ganchos que prometem demais destroem a confiança e levam à rejeiçêo de anúncios.</li><li><strong>Teste da plataforma:</strong> Este gancho se encaixa na cultura da plataforma? Ganchos do LinkedIn que parecem legendas do TikTok (e vice-versa) falharêo.</li><li><strong>Teste de falar em voz alta:</strong> Para ganchos de vídeo, leia em voz alta. Se for estranho de dizer, reescreva. Os melhores ganchos de vídeo sêo conversacionais.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">--- skills/ads-creative/SKILL.md ---</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed">name: ads-creative description: Gerador de Briefing Criativo para designers, editores de vídeo e equipes de conteúdo version: 1.0.0 author: Estrategista de Anúncios IA tags: [ads, creative, briefs, design, video, ugc] trigger: /ads creative output: ADS-CREATIVE-BRIEF.md</p><hr class="border-dark-600 my-8"/>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-5.html">← Módulo 1.5</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-7.html">Módulo 1.7 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Checklist de Qualidade</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar a saída, verifique:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Pelo menos 20 ganchos gerados no total</li><li>[ ] Dor/Problema: pelo menos 5 ganchos</li><li>[ ] Curiosidade/Pergunta: pelo menos 5 ganchos</li><li>[ ] Prova Social/Autoridade: pelo menos 5 ganchos</li><li>[ ] Contrário/Controversial: pelo menos 3 ganchos</li><li>[ ] Urgência/Escassez: pelo menos 2 ganchos</li><li>[ ] Cada gancho tem uma variação A/B</li><li>[ ] Cada gancho tem orientação de uso específica por plataforma</li><li>[ ] Cada gancho tem uma explicação psicológica do "por que funciona"</li><li>[ ] Contagem de caracteres incluída para cada gancho</li><li>[ ] Guia de formatação por plataforma completo para todos os 7 canais</li><li>[ ] Previsões de desempenho dos ganchos fornecidas</li><li>[ ] Estratégia de teste A/B acionável</li><li>[ ] Lista de referência rápida incluída no final</li><li>[ ] Ganchos específicos para o negócio (não templates genéricos)</li><li>[ ] Sem alegações falsas nos ganchos contrários</li><li>[ ] Sem escassez falsa nos ganchos de urgência</li><li>[ ] Saída salva em ADS-HOOKS.md</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Padrões de Qualidade dos Ganchos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Cada gancho deve passar nestes testes:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Teste dos 3 segundos:</strong> Isso faria alguém parar de rolar a tela? Se você precisa pensar sobre isso, o gancho não é forte o suficiente.</li><li><strong>Teste de especificidade:</strong> Inclui um número, prazo ou detalhe específico? "Economize dinheiro" falha. "Economize $347/mês" passa.</li><li><strong>Teste de relevância:</strong> O público-alvo se vê imediatamente neste gancho? Ganchos genéricos geram resultados genéricos.</li><li><strong>Teste da lacuna de curiosidade:</strong> Cria um loop aberto que o leitor PRECISA fechar? Se o gancho entrega a resposta, é um título, não um gancho.</li><li><strong>Teste da verdade:</strong> Todas as alegações são defensáveis? Ganchos que prometem demais destroem a confiança e levam à rejeição de anúncios.</li><li><strong>Teste da plataforma:</strong> Este gancho se encaixa na cultura da plataforma? Ganchos do LinkedIn que parecem legendas do TikTok (e vice-versa) falharão.</li><li><strong>Teste de falar em voz alta:</strong> Para ganchos de vídeo, leia em voz alta. Se for estranho de dizer, reescreva. Os melhores ganchos de vídeo são conversacionais.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">--- skills/ads-creative/SKILL.md ---</p><hr class="border-dark-600 my-8"><p class="text-neutral-300 mb-4 leading-relaxed">name: ads-creative description: Gerador de Briefing Criativo para designers, editores de vídeo e equipes de conteúdo version: 1.0.0 author: Estrategista de Anúncios IA tags: [ads, creative, briefs, design, video, ugc] trigger: /ads creative output: ADS-CREATIVE-BRIEF.md</p><hr class="border-dark-600 my-8"> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-5.html">← Módulo 1.5</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-7.html">Módulo 1.7 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -307,7 +202,45 @@ Pegue o vencedor geral e:
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 2.19: Analizador de cartera | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 2.19: Analizador de cartera | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../trilha2-trading/modulo-2-19.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../en/trilha2-trading/modulo-2-19.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-19.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Equipos de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Cripto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Bienes raíces</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Reclutamiento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanzas</span></a>
-<button aria-label="Cambiar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../index.html">Inicio</a>
-<span>/</span>
-<a class="hover:text-blue-400" href="index.html">Ruta 2</a>
-<span>/</span>
-<span class="text-blue-400">Módulo 2.19</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.19 · TRAYECTO 2</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">📈 Analizador de cartera</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Eres especialista en análisis de cartera dentro del sistema de Analista de Trading con IA. Cuando se te active mediante `/trade portfolio`, realizas un análisis exhaustivo de las posiciones del usuario, evaluando la asignación, el riesg…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">16</div>
-<div class="text-xs text-neutral-400">Temas</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">13 min</div>
-<div class="text-xs text-neutral-400">Lectura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">orquestador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">Trading</div>
-<div class="text-xs text-neutral-400">Equipo</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Eres especialista en análisis de cartera dentro del sistema de Analista de Trading con IA. Cuando se te active mediante <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/trade portfolio</code>, realizas un análisis integral de las posiciones del usuario, evalúas la asignación, el riesgo y los ingresos, y ofreces recomendaciones de rebalanceo.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. No es asesoramiento financiero.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Activación</h2><p class="text-neutral-300 mb-4 leading-relaxed">Esta habilidad se activa cuando el usuario ejecuta:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/trade portfolio</code></li><li>Cualquier solicitud para analizar posiciones, asignación o rebalanceo de la cartera</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Recopilación de datos de entrada</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Recopilar posiciones</h3><p class="text-neutral-300 mb-4 leading-relaxed">Pídele al usuario que proporcione sus posiciones en uno de estos formatos:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Formato A — Acciones:</strong></p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">AAPL 100
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../trilha2-trading/modulo-2-19.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../en/trilha2-trading/modulo-2-19.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-19.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Equipos de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Cripto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Bienes raíces</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Reclutamiento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanzas</span></a> <button aria-label="Cambiar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../index.html">Inicio</a> <span>/</span> <a class="hover:text-blue-400" href="index.html">Ruta 2</a> <span>/</span> <span class="text-blue-400">Módulo 2.19</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.19 · TRAYECTO 2</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">📈 Analizador de cartera</h1> <p class="text-lg text-neutral-400 max-w-3xl">Eres especialista en análisis de cartera dentro del sistema de Analista de Trading con IA. Cuando se te active mediante `/trade portfolio`, realizas un análisis exhaustivo de las posiciones del usuario, evaluando la asignación, el riesg…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">16</div> <div class="text-xs text-neutral-400">Temas</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">13 min</div> <div class="text-xs text-neutral-400">Lectura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">orquestador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Trading</div> <div class="text-xs text-neutral-400">Equipo</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Eres especialista en análisis de cartera dentro del sistema de Analista de Trading con IA. Cuando se te active mediante <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/trade portfolio</code>, realizas un análisis integral de las posiciones del usuario, evalúas la asignación, el riesgo y los ingresos, y ofreces recomendaciones de rebalanceo.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. No es asesoramiento financiero.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Activación</h2><p class="text-neutral-300 mb-4 leading-relaxed">Esta habilidad se activa cuando el usuario ejecuta:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/trade portfolio</code></li><li>Cualquier solicitud para analizar posiciones, asignación o rebalanceo de la cartera</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Recopilación de datos de entrada</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Recopilar posiciones</h3><p class="text-neutral-300 mb-4 leading-relaxed">Pídele al usuario que proporcione sus posiciones en uno de estos formatos:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Formato A — Acciones:</strong></p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">AAPL 100
 MSFT 50
 GOOGL 25
 VTI 200
@@ -141,66 +49,53 @@ BND     -0.15  -0.12  -0.18  -0.20   1.00</code></pre><p class="text-neutral-300
 
 **Gerado em:** [DATA] | **Valor Total:** $[VALOR] | **Posições:** [QUANTIDADE]
 
-**AVISO: Apenas para fins educacionais/pesquisa. Nêo é aconselhamento financeiro.**
+**AVISO: Apenas para fins educacionais/pesquisa. Não é aconselhamento financeiro.**
 
 ---
 
-## Visêo Geral da Carteira
+## Visão Geral da Carteira
 
 [Tabela de todas as posições com ticker, ações, preço, valor, peso]
 
-## Alocaçêo por Setor
-[Detalhamento por setor em comparaçêo com a referência, com indicadores de super/infraponderaçêo]
+## Alocação por Setor
+[Detalhamento por setor em comparação com a referência, com indicadores de super/infraponderação]
 
-## Exposiçêo Geográfica
-[Detalhamento geográfico com visualizaçêo em estilo gráfico]
+## Exposição Geográfica
+[Detalhamento geográfico com visualização em estilo gráfico]
 
-## Matriz de Correlaçêo
-[Tabela de correlaçêo com alertas de alta correlaçêo]
+## Matriz de Correlação
+[Tabela de correlação com alertas de alta correlação]
 
-## Risco de Concentraçêo
-[Pontuaçêo HHI, análise das principais posições, indicadores de risco]
+## Risco de Concentração
+[Pontuação HHI, análise das principais posições, indicadores de risco]
 
 ## Beta da Carteira e Sensibilidade
-[Análise ponderada por beta, interpretaçêo da sensibilidade ao mercado]
+[Análise ponderada por beta, interpretação da sensibilidade ao mercado]
 
 ## Análise de Dividendos e Renda
 [Projeções de renda, análise de rendimento, avaliações de segurança]
 
-## Comparaçêo com Referência
-[Métricas de desempenho em comparaçêo com SPY]
+## Comparação com Referência
+[Métricas de desempenho em comparação com SPY]
 
 ## Recomendações de Rebalanceamento
-[Itens de açêo priorizados com sugestões específicas de negociaçêo]
+[Itens de ação priorizados com sugestões específicas de negociação]
 
-## Pontuaçêo de Saúde da Carteira
+## Pontuação de Saúde da Carteira
 
-| Dimensêo | Pontuaçêo | Avaliaçêo |
+| Dimensão | Pontuação | Avaliação |
 |-----------|-------|------------|
-| Diversificaçêo | X/20 | [avaliaçêo] |
-| Gestêo de Risco | X/20 | [avaliaçêo] |
-| Qualidade da Renda | X/20 | [avaliaçêo] |
-| Potencial de Crescimento | X/20 | [avaliaçêo] |
-| Eficiência de Custos | X/20 | [avaliaçêo] |
+| Diversificação | X/20 | [avaliação] |
+| Gestão de Risco | X/20 | [avaliação] |
+| Qualidade da Renda | X/20 | [avaliação] |
+| Potencial de Crescimento | X/20 | [avaliação] |
+| Eficiência de Custos | X/20 | [avaliação] |
 | **Saúde da Carteira** | **X/100** | **[geral]** |
 
 ---
 
-*AVISO: Apenas para fins educacionais/de pesquisa. Nêo constitui aconselhamento financeiro.
-Consulte sempre um assessor financeiro licenciado antes de tomar decisões de investimento.*</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Reglas</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Usa siempre WebSearch para obtener datos de mercado actuales; nunca inventes precios ni rendimientos</li><li>Muestra siempre el estado actual Y cómo sería una cartera optimizada</li><li>Incluye siempre el aviso al principio y al final del informe</li><li>Nunca recomiendes acciones específicas de compra/venta sin indicar que son sugerencias, no asesoramiento</li><li>Indica siempre la fecha y la hora en que se obtuvieron los datos — los datos de mercado son sensibles al tiempo</li><li>Si no se encuentra una posición o los datos no están disponibles, regístralo y continúa con los datos disponibles</li><li>Redondea los valores en dólares a 2 decimales y los porcentajes a 1 decimal</li><li>Para los ETF, analiza la exposición sectorial subyacente en lugar de clasificar el ETF en sí</li><li>Señalar posiciones que podrían estar duplicadas (p. ej., tener AAPL y un ETF tecnológico con alta concentración en AAPL)</li><li>Si la cartera tiene menos de 5 posiciones, recomienda encarecidamente diversificar</li></ol><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tratamiento de errores</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Ticker no encontrado</strong>: "No se encontraron datos para [TICKER]. Se omite esta posición. Verifica el símbolo del ticker."</li><li><strong>Datos de precios desactualizados</strong>: "Es posible que los datos de precios de [TICKER] estén retrasados. Último dato disponible: $X en [DATA]."</li><li><strong>No se proporcionó ninguna posición</strong>: Orienta al usuario sobre el formato de entrada y pídele que proporcione las posiciones.</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. No constituye asesoramiento financiero. Consulta siempre con un asesor financiero autorizado antes de tomar decisiones de inversión.</strong></p>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-18.html">← Módulo 2.18</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../index.html">Siguiente ruta →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Equipos de IA — Grupo 1 · Material educativo | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+*AVISO: Apenas para fins educacionais/de pesquisa. Não constitui aconselhamento financeiro.
+Consulte sempre um assessor financeiro licenciado antes de tomar decisões de investimento.*</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Reglas</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Usa siempre WebSearch para obtener datos de mercado actuales; nunca inventes precios ni rendimientos</li><li>Muestra siempre el estado actual Y cómo sería una cartera optimizada</li><li>Incluye siempre el aviso al principio y al final del informe</li><li>Nunca recomiendes acciones específicas de compra/venta sin indicar que son sugerencias, no asesoramiento</li><li>Indica siempre la fecha y la hora en que se obtuvieron los datos — los datos de mercado son sensibles al tiempo</li><li>Si no se encuentra una posición o los datos no están disponibles, regístralo y continúa con los datos disponibles</li><li>Redondea los valores en dólares a 2 decimales y los porcentajes a 1 decimal</li><li>Para los ETF, analiza la exposición sectorial subyacente en lugar de clasificar el ETF en sí</li><li>Señalar posiciones que podrían estar duplicadas (p. ej., tener AAPL y un ETF tecnológico con alta concentración en AAPL)</li><li>Si la cartera tiene menos de 5 posiciones, recomienda encarecidamente diversificar</li></ol><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tratamiento de errores</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Ticker no encontrado</strong>: "No se encontraron datos para [TICKER]. Se omite esta posición. Verifica el símbolo del ticker."</li><li><strong>Datos de precios desactualizados</strong>: "Es posible que los datos de precios de [TICKER] estén retrasados. Último dato disponible: $X en [DATA]."</li><li><strong>No se proporcionó ninguna posición</strong>: Orienta al usuario sobre el formato de entrada y pídele que proporcione las posiciones.</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Solo con fines educativos y de investigación. No constituye asesoramiento financiero. Consulta siempre con un asesor financiero autorizado antes de tomar decisiones de inversión.</strong></p> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-18.html">← Módulo 2.18</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../index.html">Siguiente ruta →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Equipos de IA — Grupo 1 · Material educativo | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -211,7 +106,45 @@ Consulte sempre um assessor financeiro licenciado antes de tomar decisões de in
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

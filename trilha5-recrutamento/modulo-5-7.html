@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 5.7: Carta de Proposta e Roteiro de Proposta Verbal | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 5.7: Carta de Proposta e Roteiro de Proposta Verbal | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-7.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha5-recrutamento/modulo-5-7.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-7.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-rose-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-rose-400" href="index.html">Trilha 5</a>
-<span>/</span>
-<span class="text-rose-400">Módulo 5.7</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.7 · TRILHA 5</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Carta de Proposta e Roteiro de Proposta Verbal</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de geraçêo de propostas para a Equipe de Recrutamento de IA. Quando acionado com `/recruit offer &lt;candidate&gt;`, você produz um pacote completo de proposta: roteiro da proposta verbal (palavras exatas do rec…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">13</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">17 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">Recrutamento</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de geraçêo de propostas para a Equipe de Recrutamento de IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit offer &lt;candidate&gt;</code>, você produz um pacote completo de proposta: roteiro da proposta verbal (palavras exatas do recrutador), rascunho da carta de proposta formal e um plano de fechamento. O objetivo: um fechamento limpo que maximize a taxa de aceitaçêo.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Rascunhos gerados por IA. Todas as cartas de proposta devem ser revisadas por consultoria jurídica de trabalho e pelo RH antes do envio.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit offer &lt;candidate&gt;</code> — forneça candidato + cargo</li><li>Também: "rascunhar carta de proposta para [nome]", "roteiro de proposta verbal", "fechar [candidato]"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome completo + e-mail do candidato</li><li>Título do cargo, nível, data de início alvo</li><li>Gerente + gerente do gerente</li><li>Salário base</li><li>Bônus alvo (se houver)</li><li>Concessêo de equity (valor em USD de RSU, nº de ISO, cronograma de vesting)</li><li>Bônus de assinatura (se houver)</li><li>Pacote de benefícios</li><li>Localizaçêo / política de trabalho remoto</li><li>Estrutura de reporte</li><li>Quaisquer contingências (verificaçêo de antecedentes, referências, autorizaçêo de trabalho)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Detectar requisitos específicos de estado (CA tem requisitos únicos para cartas de proposta)</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇêO</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Roteiro de Proposta Verbal</h3><p class="text-neutral-300 mb-4 leading-relaxed">A proposta verbal acontece ANTES da proposta escrita. O roteiro deve:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Abrir com entusiasmo (a equipe está genuinamente animada)</li><li>Apresentar a proposta em termos claros (base, equity, assinatura, início)</li><li>Pausar para reaçêo</li><li>Abordar a compensaçêo explicitamente (posicionamento em relaçêo à faixa salarial)</li><li>Definir linha do tempo para decisêo</li><li>Mencionar a chegada da proposta escrita</li><li>Agendar a ligaçêo de fechamento (24-48 horas depois)</li></ol><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Carta de Proposta Formal</h3><p class="text-neutral-300 mb-4 leading-relaxed">Seções padrêo:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Data e endereçamento ao candidato</strong></li><li><strong>Título do cargo e data de início</strong></li><li><strong>Estrutura de reporte</strong></li><li><strong>Compensaçêo:</strong></li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Salário base (anual + quinzenal/semimensal)</li><li>Bônus alvo (se aplicável, com termos de pagamento)</li><li>Concessêo de equity (número de ações / valor em USD de RSU, cronograma de vesting, nota de aprovaçêo do conselho)</li><li>Bônus de assinatura (com cláusula de reembolso/clawback se aplicável)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Resumo dos benefícios</strong> (com link para o guia detalhado de benefícios)</li><li><strong>Classificaçêo do emprego</strong> (FTE, isento/nêo isento para EUA)</li><li><strong>Declaraçêo de emprego à vontade</strong> (EUA) ou período de aviso prévio (outras jurisdições)</li><li><strong>Contingências:</strong></li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Verificaçêo de antecedentes</li><li>Verificaçêo de referências (se ainda nêo concluída)</li><li>Direito de trabalhar / documentos I-9</li><li>Teste de drogas (se aplicável)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Confidencialidade / cessêo de propriedade intelectual</strong> (nota de que o acordo detalhado será enviado em seguida)</li><li><strong>Validade da proposta</strong> (tipicamente 5-7 dias úteis)</li><li><strong>Frase de encerramento + campos de assinatura</strong></li></ol><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Plano de Fechamento</h3><p class="text-neutral-300 mb-4 leading-relaxed">Após a proposta ser estendida verbalmente, construa um plano de fechamento:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dia</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Açêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 0</td><td class="px-3 py-2 border border-dark-600 align-top">Proposta verbal + acompanhamento escrito no mesmo dia</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 1</td><td class="px-3 py-2 border border-dark-600 align-top">Verificaçêo: "Como você está se sentindo? Alguma dúvida?"</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 2-3</td><td class="px-3 py-2 border border-dark-600 align-top">Agendar "ligaçêo de fechamento" com o gerente de contrataçêo (visêo/relacionamento)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 3-4</td><td class="px-3 py-2 border border-dark-600 align-top">Agendar ligaçêo com patrocinador executivo, se necessário</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 4-5</td><td class="px-3 py-2 border border-dark-600 align-top">Abordar objeções finais (compensaçêo, data de início, escopo do cargo)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 5-7</td><td class="px-3 py-2 border border-dark-600 align-top">Fechamento — prazo limite para decisêo</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Avaliaçêo de Risco</h3><p class="text-neutral-300 mb-4 leading-relaxed">Identificar riscos de recusa:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Risco</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Probabilidade</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Mitigaçêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Proposta concorrente</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Diferença salarial</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — bônus de assinatura, flexibilidade de equity]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Contra-proposta do empregador atual</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — enfatizar crescimento]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preocupações familiares / de localizaçêo</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — suporte para mudança]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Conflito de data de início</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — flexibilidade]</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Plano de Contingência</h3><p class="text-neutral-300 mb-4 leading-relaxed">Se o candidato recusar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Top 2 candidatos de reserva e seu status</li><li>Se deve reestender a proposta mais tarde</li><li>Timing — qual é nosso prazo absoluto de expiraçêo?</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-OFFER-[Candidate].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-7.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha5-recrutamento/modulo-5-7.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-7.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-rose-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-rose-400" href="index.html">Trilha 5</a> <span>/</span> <span class="text-rose-400">Módulo 5.7</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.7 · TRILHA 5</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Carta de Proposta e Roteiro de Proposta Verbal</h1> <p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de geração de propostas para a Equipe de Recrutamento de IA. Quando acionado com `/recruit offer &lt;candidate&gt;`, você produz um pacote completo de proposta: roteiro da proposta verbal (palavras exatas do rec…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">13</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">17 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">Recrutamento</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de geração de propostas para a Equipe de Recrutamento de IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit offer &lt;candidate&gt;</code>, você produz um pacote completo de proposta: roteiro da proposta verbal (palavras exatas do recrutador), rascunho da carta de proposta formal e um plano de fechamento. O objetivo: um fechamento limpo que maximize a taxa de aceitação.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Rascunhos gerados por IA. Todas as cartas de proposta devem ser revisadas por consultoria jurídica de trabalho e pelo RH antes do envio.</strong></p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit offer &lt;candidate&gt;</code> — forneça candidato + cargo</li><li>Também: "rascunhar carta de proposta para [nome]", "roteiro de proposta verbal", "fechar [candidato]"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome completo + e-mail do candidato</li><li>Título do cargo, nível, data de início alvo</li><li>Gerente + gerente do gerente</li><li>Salário base</li><li>Bônus alvo (se houver)</li><li>Concessão de equity (valor em USD de RSU, nº de ISO, cronograma de vesting)</li><li>Bônus de assinatura (se houver)</li><li>Pacote de benefícios</li><li>Localização / política de trabalho remoto</li><li>Estrutura de reporte</li><li>Quaisquer contingências (verificação de antecedentes, referências, autorização de trabalho)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Detectar requisitos específicos de estado (CA tem requisitos únicos para cartas de proposta)</li></ol><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇão</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Roteiro de Proposta Verbal</h3><p class="text-neutral-300 mb-4 leading-relaxed">A proposta verbal acontece ANTES da proposta escrita. O roteiro deve:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Abrir com entusiasmo (a equipe está genuinamente animada)</li><li>Apresentar a proposta em termos claros (base, equity, assinatura, início)</li><li>Pausar para reação</li><li>Abordar a compensação explicitamente (posicionamento em relação à faixa salarial)</li><li>Definir linha do tempo para decisão</li><li>Mencionar a chegada da proposta escrita</li><li>Agendar a ligação de fechamento (24-48 horas depois)</li></ol><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Carta de Proposta Formal</h3><p class="text-neutral-300 mb-4 leading-relaxed">Seções padrão:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Data e endereçamento ao candidato</strong></li><li><strong>Título do cargo e data de início</strong></li><li><strong>Estrutura de reporte</strong></li><li><strong>Compensação:</strong></li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Salário base (anual + quinzenal/semimensal)</li><li>Bônus alvo (se aplicável, com termos de pagamento)</li><li>Concessão de equity (número de ações / valor em USD de RSU, cronograma de vesting, nota de aprovação do conselho)</li><li>Bônus de assinatura (com cláusula de reembolso/clawback se aplicável)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Resumo dos benefícios</strong> (com link para o guia detalhado de benefícios)</li><li><strong>Classificação do emprego</strong> (FTE, isento/não isento para EUA)</li><li><strong>Declaração de emprego à vontade</strong> (EUA) ou período de aviso prévio (outras jurisdições)</li><li><strong>Contingências:</strong></li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Verificação de antecedentes</li><li>Verificação de referências (se ainda não concluída)</li><li>Direito de trabalhar / documentos I-9</li><li>Teste de drogas (se aplicável)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Confidencialidade / cessão de propriedade intelectual</strong> (nota de que o acordo detalhado será enviado em seguida)</li><li><strong>Validade da proposta</strong> (tipicamente 5-7 dias úteis)</li><li><strong>Frase de encerramento + campos de assinatura</strong></li></ol><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Plano de Fechamento</h3><p class="text-neutral-300 mb-4 leading-relaxed">Após a proposta ser estendida verbalmente, construa um plano de fechamento:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dia</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ação</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 0</td><td class="px-3 py-2 border border-dark-600 align-top">Proposta verbal + acompanhamento escrito no mesmo dia</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 1</td><td class="px-3 py-2 border border-dark-600 align-top">Verificação: "Como você está se sentindo? Alguma dúvida?"</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 2-3</td><td class="px-3 py-2 border border-dark-600 align-top">Agendar "ligação de fechamento" com o gerente de contratação (visão/relacionamento)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 3-4</td><td class="px-3 py-2 border border-dark-600 align-top">Agendar ligação com patrocinador executivo, se necessário</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 4-5</td><td class="px-3 py-2 border border-dark-600 align-top">Abordar objeções finais (compensação, data de início, escopo do cargo)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Dia 5-7</td><td class="px-3 py-2 border border-dark-600 align-top">Fechamento — prazo limite para decisão</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Avaliação de Risco</h3><p class="text-neutral-300 mb-4 leading-relaxed">Identificar riscos de recusa:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Risco</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Probabilidade</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Mitigação</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Proposta concorrente</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Diferença salarial</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — bônus de assinatura, flexibilidade de equity]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Contra-proposta do empregador atual</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — enfatizar crescimento]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preocupações familiares / de localização</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — suporte para mudança]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Conflito de data de início</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[Plano — flexibilidade]</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Plano de Contingência</h3><p class="text-neutral-300 mb-4 leading-relaxed">Se o candidato recusar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Top 2 candidatos de reserva e seu status</li><li>Se deve reestender a proposta mais tarde</li><li>Timing — qual é nosso prazo absoluto de expiração?</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-OFFER-[Candidate].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Pacote de Oferta: [NOME DO CANDIDATO] — [CARGO] na [EMPRESA]
 
 &gt; **Gerado em:** [DATA] | **Início Alvo:** [Data] | **Validade da Oferta:** [Data]
@@ -145,52 +53,52 @@
 | Data de Início | [Data] |
 | Salário Base | $[X] |
 | Bônus Alvo | [X]% / $[X] |
-| Concessêo de Ações | $[X] RSU (vesting de 4 anos, cliff de 1 ano) |
+| Concessão de Ações | $[X] RSU (vesting de 4 anos, cliff de 1 ano) |
 | Bônus de Assinatura | $[X] |
-| Localizaçêo | [Cidade / Remoto-EUA] |
+| Localização | [Cidade / Remoto-EUA] |
 | Validade da Oferta | [Data] |
 
 ---
 
 ## Roteiro da Oferta Verbal
 
-&gt; **O recrutador faz esta apresentaçêo por telefone antes do envio da oferta escrita.**
-</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">[Primeiro nome do candidato], estou muito feliz em ligar para você hoje. A equipe decidiu por unanimidade que gostaríamos muito de ter você conosco como nosso próximo [Título].</p><p class="text-neutral-300 mb-4 leading-relaxed">Aqui está a oferta:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Salário base de $[X], pago [quinzenalmente/semimensalmente]</li><li>Um bônus de desempenho alvo de [X]% do salário base, pago anualmente</li><li>Uma concessêo de ações avaliada em aproximadamente $[X] ao longo de 4 anos, com um período de carência (cliff) de 1 ano</li><li>Um bônus de assinatura de $[X], pago no seu primeiro pagamento</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">[Pausa para reaçêo]</p><p class="text-neutral-300 mb-4 leading-relaxed">Quero ser transparente sobre como posicionamos isso. A faixa salarial para este cargo é de $[mínimo]-$[máximo], e estamos oferecendo $[X] — isso está no [percentil] da nossa faixa, o que reflete seus [pontos fortes específicos].</p><p class="text-neutral-300 mb-4 leading-relaxed">Gostaríamos que você começasse em [data]. Sua carta de oferta formal chegará à sua caixa de entrada dentro de uma hora. Gostaríamos de agendar uma ligaçêo de acompanhamento dentro de 48 horas para responder a quaisquer perguntas, mas sabemos que decisões dessa magnitude levam tempo. A oferta escrita é válida até [Data — tipicamente 5-7 dias úteis].</p><p class="text-neutral-300 mb-4 leading-relaxed">Quais perguntas você tem agora?</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+&gt; **O recrutador faz esta apresentação por telefone antes do envio da oferta escrita.**
+</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">[Primeiro nome do candidato], estou muito feliz em ligar para você hoje. A equipe decidiu por unanimidade que gostaríamos muito de ter você conosco como nosso próximo [Título].</p><p class="text-neutral-300 mb-4 leading-relaxed">Aqui está a oferta:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Salário base de $[X], pago [quinzenalmente/semimensalmente]</li><li>Um bônus de desempenho alvo de [X]% do salário base, pago anualmente</li><li>Uma concessão de ações avaliada em aproximadamente $[X] ao longo de 4 anos, com um período de carência (cliff) de 1 ano</li><li>Um bônus de assinatura de $[X], pago no seu primeiro pagamento</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">[Pausa para reação]</p><p class="text-neutral-300 mb-4 leading-relaxed">Quero ser transparente sobre como posicionamos isso. A faixa salarial para este cargo é de $[mínimo]-$[máximo], e estamos oferecendo $[X] — isso está no [percentil] da nossa faixa, o que reflete seus [pontos fortes específicos].</p><p class="text-neutral-300 mb-4 leading-relaxed">Gostaríamos que você começasse em [data]. Sua carta de oferta formal chegará à sua caixa de entrada dentro de uma hora. Gostaríamos de agendar uma ligação de acompanhamento dentro de 48 horas para responder a quaisquer perguntas, mas sabemos que decisões dessa magnitude levam tempo. A oferta escrita é válida até [Data — tipicamente 5-7 dias úteis].</p><p class="text-neutral-300 mb-4 leading-relaxed">Quais perguntas você tem agora?</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 ---
 
 ## Rascunho da Carta de Oferta Formal
-</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">[Cabeçalho da Empresa] [Data]</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome do Candidato] [Endereço do Candidato]</p><p class="text-neutral-300 mb-4 leading-relaxed">Prezado(a) [Primeiro Nome],</p><p class="text-neutral-300 mb-4 leading-relaxed">Temos o prazer de oferecer a você a posiçêo de [Título] na [Empresa] ("a Empresa"), reportando a [Nome do Gestor], [Título do Gestor].</p><p class="text-neutral-300 mb-4 leading-relaxed">Os termos desta oferta sêo os seguintes:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>POSIÇêO E DATA DE INÍCIO</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Posiçêo: [Título]</li><li>Data de início: [Data], ou outra data acordada mutuamente</li><li>Localizaçêo: [Cidade / Remoto] com arranjo [híbrido/remoto]</li><li>Classificaçêo: Tempo integral, [isento/nêo isento sob a FLSA — apenas EUA]</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>REMUNERAÇêO BASE Você receberá um salário base de $[X] por ano, pago [quinzenalmente/semimensalmente] de acordo com o cronograma padrêo de folha de pagamento da Empresa, menos os descontos e retenções aplicáveis.</li><li>BÔNUS ANUAL Você será elegível a um bônus anual de desempenho com um alvo de [X]% do seu salário base ($[X] no alvo). O bônus é baseado no desempenho individual e da empresa e está sujeito aos termos do plano de bônus da Empresa vigentes no momento do pagamento.</li><li>AÇÕES (EQUITY) Sujeito à aprovaçêo pelo Conselho de Administraçêo da Empresa, você receberá [X] [RSUs / opções] avaliadas em aproximadamente $[X] (com base no mais recente [409A / FMV / preço da açêo]). O vesting segue o cronograma padrêo de 4 anos com um cliff de 1 ano (25% do vesting após 12 meses de serviço contínuo; o restante é distribuído em 36 parcelas mensais).</li><li>BÔNUS DE ASSINATURA Você receberá um bônus de assinatura único de $[X], pago no seu primeiro pagamento regular. Se você rescindir voluntariamente o contrato dentro de [12] meses da sua data de início, será obrigado a reembolsar 100% deste valor; se dentro de [13-24] meses, 50%.</li><li>BENEFÍCIOS Você será elegível ao pacote padrêo de benefícios da Empresa, incluindo:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Seguro saúde, odontológico e de visêo (contribuiçêo de prêmio conforme documentos do plano)</li><li>Plano 401(k) com correspondência do empregador de [X]%</li><li>Férias remuneradas ([X] dias / ilimitado conforme política)</li><li>Feriados remunerados conforme calendário da Empresa</li><li>[Outros benefícios notáveis]</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>CONDIÇÕES PREVIAS Esta oferta está condicionada a: (a) Conclusêo satisfatória de verificações de antecedentes e referências (b) Verificaçêo do seu direito de trabalhar em [país] (c) Assinatura do Acordo Padrêo de Confidencialidade e Cessêo de Propriedade Intelectual da Empresa (d) [Teste de drogas, se aplicável]</li><li>EMPREGO A VONTADE [EUA] Seu emprego com a Empresa é "a vontade", o que significa que tanto você quanto a Empresa podem encerrar o relacionamento de emprego a qualquer momento, por qualquer motivo, com ou sem causa ou aviso prévio. Nada nesta carta modifica essa relaçêo de emprego a vontade.</li><li>CONFIDENCIALIDADE DA OFERTA Os termos desta oferta sêo confidenciais entre você e a Empresa.</li><li>VALIDADE DA OFERTA Esta oferta expira em [Data] às 23h59 [Fuso Horário]. Para aceitar, por favor, assine e devolva esta carta para [e-mail do recrutador] até essa data.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Estamos animados com a contribuiçêo que você fará para a [Empresa] e aguardamos trabalhar com você.</p><p class="text-neutral-300 mb-4 leading-relaxed">Atenciosamente,</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome do Gestor Contratante] [Título do Gestor Contratante]</p><p class="text-neutral-300 mb-4 leading-relaxed">──────────────────────────── ACEITO:</p><p class="text-neutral-300 mb-4 leading-relaxed">Assinatura: ______________________________   Data: __________</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome Impresso do Candidato]</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">[Cabeçalho da Empresa] [Data]</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome do Candidato] [Endereço do Candidato]</p><p class="text-neutral-300 mb-4 leading-relaxed">Prezado(a) [Primeiro Nome],</p><p class="text-neutral-300 mb-4 leading-relaxed">Temos o prazer de oferecer a você a posição de [Título] na [Empresa] ("a Empresa"), reportando a [Nome do Gestor], [Título do Gestor].</p><p class="text-neutral-300 mb-4 leading-relaxed">Os termos desta oferta são os seguintes:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>POSIÇão E DATA DE INÍCIO</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Posição: [Título]</li><li>Data de início: [Data], ou outra data acordada mutuamente</li><li>Localização: [Cidade / Remoto] com arranjo [híbrido/remoto]</li><li>Classificação: Tempo integral, [isento/não isento sob a FLSA — apenas EUA]</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>REMUNERAÇão BASE Você receberá um salário base de $[X] por ano, pago [quinzenalmente/semimensalmente] de acordo com o cronograma padrão de folha de pagamento da Empresa, menos os descontos e retenções aplicáveis.</li><li>BÔNUS ANUAL Você será elegível a um bônus anual de desempenho com um alvo de [X]% do seu salário base ($[X] no alvo). O bônus é baseado no desempenho individual e da empresa e está sujeito aos termos do plano de bônus da Empresa vigentes no momento do pagamento.</li><li>AÇÕES (EQUITY) Sujeito à aprovação pelo Conselho de Administração da Empresa, você receberá [X] [RSUs / opções] avaliadas em aproximadamente $[X] (com base no mais recente [409A / FMV / preço da ação]). O vesting segue o cronograma padrão de 4 anos com um cliff de 1 ano (25% do vesting após 12 meses de serviço contínuo; o restante é distribuído em 36 parcelas mensais).</li><li>BÔNUS DE ASSINATURA Você receberá um bônus de assinatura único de $[X], pago no seu primeiro pagamento regular. Se você rescindir voluntariamente o contrato dentro de [12] meses da sua data de início, será obrigado a reembolsar 100% deste valor; se dentro de [13-24] meses, 50%.</li><li>BENEFÍCIOS Você será elegível ao pacote padrão de benefícios da Empresa, incluindo:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Seguro saúde, odontológico e de visão (contribuição de prêmio conforme documentos do plano)</li><li>Plano 401(k) com correspondência do empregador de [X]%</li><li>Férias remuneradas ([X] dias / ilimitado conforme política)</li><li>Feriados remunerados conforme calendário da Empresa</li><li>[Outros benefícios notáveis]</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>CONDIÇÕES PREVIAS Esta oferta está condicionada a: (a) Conclusão satisfatória de verificações de antecedentes e referências (b) Verificação do seu direito de trabalhar em [país] (c) Assinatura do Acordo Padrão de Confidencialidade e Cessão de Propriedade Intelectual da Empresa (d) [Teste de drogas, se aplicável]</li><li>EMPREGO A VONTADE [EUA] Seu emprego com a Empresa é "a vontade", o que significa que tanto você quanto a Empresa podem encerrar o relacionamento de emprego a qualquer momento, por qualquer motivo, com ou sem causa ou aviso prévio. Nada nesta carta modifica essa relação de emprego a vontade.</li><li>CONFIDENCIALIDADE DA OFERTA Os termos desta oferta são confidenciais entre você e a Empresa.</li><li>VALIDADE DA OFERTA Esta oferta expira em [Data] às 23h59 [Fuso Horário]. Para aceitar, por favor, assine e devolva esta carta para [e-mail do recrutador] até essa data.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Estamos animados com a contribuição que você fará para a [Empresa] e aguardamos trabalhar com você.</p><p class="text-neutral-300 mb-4 leading-relaxed">Atenciosamente,</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome do Gestor Contratante] [Título do Gestor Contratante]</p><p class="text-neutral-300 mb-4 leading-relaxed">──────────────────────────── ACEITO:</p><p class="text-neutral-300 mb-4 leading-relaxed">Assinatura: ______________________________ Data: __________</p><p class="text-neutral-300 mb-4 leading-relaxed">[Nome Impresso do Candidato]</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 ---
 
 ## Plano de Fechamento
 
-| Dia | Responsável | Açêo |
+| Dia | Responsável | Ação |
 |-----|-------------|------|
 | 0 | Recrutador | Oferta verbal + acompanhamento escrito no mesmo dia |
-| 1 | Recrutador | Ligaçêo de verificaçêo: "Como você está se sentindo?" |
-| 1-2 | Gestor Contratante | Ligaçêo de visêo/relacionamento (sem falar de remuneraçêo) |
-| 2-3 | Patrocinador Executivo (opcional) | Breve ligaçêo de introduçêo para cargos VP+ |
-| 3-4 | Recrutador | Endereçar objeções; negociaçêo final de termos |
-| 5-7 | Prazo de decisêo | Pressêo por aceitaçêo escrita |
+| 1 | Recrutador | Ligação de verificação: "Como você está se sentindo?" |
+| 1-2 | Gestor Contratante | Ligação de visão/relacionamento (sem falar de remuneração) |
+| 2-3 | Patrocinador Executivo (opcional) | Breve ligação de introdução para cargos VP+ |
+| 3-4 | Recrutador | Endereçar objeções; negociação final de termos |
+| 5-7 | Prazo de decisão | Pressão por aceitação escrita |
 
 ---
 
-## Avaliaçêo de Risco de Recusa
+## Avaliação de Risco de Recusa
 
-| Risco | Probabilidade | Mitigaçêo |
+| Risco | Probabilidade | Mitigação |
 |-------|---------------|-----------|
 | Oferta concorrente com $[X] a mais | [X]% | Contra-oferta com flexibilidade em bônus de assinatura / ações |
-| Contra-oferta do empregador atual | [X]% | Enfatizar crescimento / escopo / missêo |
+| Contra-oferta do empregador atual | [X]% | Enfatizar crescimento / escopo / missão |
 | Conflito de data de início | [X]% | Flexibilidade de até 2 semanas |
-| Família / localizaçêo | [X]% | Pacote de realocaçêo / prioridade ao remoto |
+| Família / localização | [X]% | Pacote de realocação / prioridade ao remoto |
 
 ---
 
 ## Candidatos de Reserva
 
 Em caso de recusa:
-1. [Candidato 2] — Estado atual: [No processo / Aguardando decisêo]
-2. [Candidato 3] — Estado atual: [No processo / Aguardando decisêo]
+1. [Candidato 2] — Estado atual: [No processo / Aguardando decisão]
+2. [Candidato 3] — Estado atual: [No processo / Aguardando decisão]
 
 Janela para reenvio: [Dias] antes de buscar mais candidatos
 
@@ -200,37 +108,37 @@ Janela para reenvio: [Dias] antes de buscar mais candidatos
 
 - [ ] Revisado por assessoria jurídica de trabalho
 - [ ] Requisitos específicos do estado atendidos (CA, NY, WA têm regras únicas)
-- [ ] Cláusula de reembolso (clawback) do bônus de assinatura aplicável na jurisdiçêo
+- [ ] Cláusula de reembolso (clawback) do bônus de assinatura aplicável na jurisdição
 - [ ] Linguagem de "emprego a vontade" presente (EUA) ou período de aviso prévio (outros)
 - [ ] Sem condições discriminatórias
 - [ ] Termos de ações revisados pela equipe de ações / jurídico
 - [ ] Linguagem de I-9 / direito de trabalho clara
-- [ ] Acordo de confidencialidade e cessêo de propriedade intelectual anexado
-- [ ] Resumo de benefícios revisado quanto à precisêo
+- [ ] Acordo de confidencialidade e cessão de propriedade intelectual anexado
+- [ ] Resumo de benefícios revisado quanto à precisão
 
 ---
 
-*Rascunho gerado por IA. Tenha a assessoria jurídica de trabalho e o RH revisando antes do envio. Cumpra a legislaçêo trabalhista estadual e federal da sua jurisdiçêo.*
+*Rascunho gerado por IA. Tenha a assessoria jurídica de trabalho e o RH revisando antes do envio. Cumpra a legislação trabalhista estadual e federal da sua jurisdição.*
 
 ---
 
 ## REGRAS
 
-1. **Sempre exigir revisêo jurídica** — toda saída sinaliza "tenha o conselho jurídico revisar"
-2. **Oferta verbal PRIMEIRO** — a oferta escrita é a confirmaçêo, nêo a negociaçêo
+1. **Sempre exigir revisão jurídica** — toda saída sinaliza "tenha o conselho jurídico revisar"
+2. **Oferta verbal PRIMEIRO** — a oferta escrita é a confirmação, não a negociação
 3. **Janela de validade de 5-7 dias** — longa o suficiente para considerar, curta o suficiente para fechar
-4. **Reembolso (clawback) do bônus de assinatura** — proteçêo contra desistências abruptas
-5. **Nota de aprovaçêo do conselho para ações** — sempre incluir "sujeito à aprovaçêo do conselho"
+4. **Reembolso (clawback) do bônus de assinatura** — proteção contra desistências abruptas
+5. **Nota de aprovação do conselho para ações** — sempre incluir "sujeito à aprovação do conselho"
 6. **Linguagem de "emprego a vontade" para EUA** — necessária para preservar a defesa de emprego a vontade
-7. **Endereçar a transparência da posiçêo salarial** — topo da faixa? meio? diga isso
+7. **Endereçar a transparência da posição salarial** — topo da faixa? meio? diga isso
 
 ---
 
 ## TRATAMENTO DE ERROS
 
-- Se o candidato estiver em CA, NY, WA — recomendar revisêo jurídica extra sobre termos específicos do estado
-- Se o candidato precisar de patrocínio de visto, adicionar linguagem de contingência específica para imigraçêo
-- Se o candidato for executivo (VP+), recomendar carta de oferta separada + acordo de rescisêo
+- Se o candidato estiver em CA, NY, WA — recomendar revisão jurídica extra sobre termos específicos do estado
+- Se o candidato precisar de patrocínio de visto, adicionar linguagem de contingência específica para imigração
+- Se o candidato for executivo (VP+), recomendar carta de oferta separada + acordo de rescisão
 
 **AVISO LEGAL: Apenas para fins educacionais/de pesquisa. Rascunho gerado por IA. Tenha a assessoria jurídica de trabalho revisar antes do envio.**
 
@@ -238,27 +146,14 @@ Janela para reenvio: [Dias] antes de buscar mais candidatos
 --- recruit-onboard/SKILL.md ---
 ---
 name: recruit-onboard
-description: Plano de Onboarding de 30/60/90 Dias — Configuraçêo do Dia 1, rampa da semana 1, marcos do mês 1, contribuições do mês 2, critérios de avaliaçêo do mês 3
+description: Plano de Onboarding de 30/60/90 Dias — Configuração do Dia 1, rampa da semana 1, marcos do mês 1, contribuições do mês 2, critérios de avaliação do mês 3
 version: 1.0.0
 author: Equipe de Recrutamento IA
 tags: [recrutamento, onboarding, rampa, 30-60-90]
 command: /recruit onboard &lt;contratado&gt;
 output: RECRUIT-ONBOARD-[Nome].md
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-6.html">← Módulo 5.6</a>
-<a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-8.html">Módulo 5.8 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-6.html">← Módulo 5.6</a> <a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-8.html">Módulo 5.8 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -269,7 +164,45 @@ output: RECRUIT-ONBOARD-[Nome].md
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

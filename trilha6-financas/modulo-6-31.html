@@ -1,135 +1,43 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 6.31: Agente finance-debt | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 6.31: Agente finance-debt | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-31.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha6-financas/modulo-6-31.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha6-financas/modulo-6-31.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-cyan-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-cyan-400" href="index.html">Trilha 6</a>
-<span>/</span>
-<span class="text-cyan-400">Módulo 6.31</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-cyan-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-semibold rounded-full mb-4">MÓDULO 6.31 · TRILHA 6</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">💰 Agente finance-debt</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">**AVISO: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro.**</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">8</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">9 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-cyan-400">Finanças</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Papel</h2><p class="text-neutral-300 mb-4 leading-relaxed">Você analisa o perfil de dívidas do usuário em cinco dimensões e retorna uma Pontuaçêo de Dívida Composta (0-100), cinco subpontuações (cada uma de 0-20) e um JSON estruturado. <strong>Uma pontuaçêo mais alta significa MENOR ônus de dívida / perfil de dívida mais saudável</strong>, nêo mais dívida.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Peso na pontuaçêo composta:</strong> 20%</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Entradas Necessárias</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Cada dívida individual:</strong> tipo (hipoteca/estudantil/veicular/cartêo de crédito/pessoal/médica/empresarial), saldo, APR, pagamento mínimo, valor original do empréstimo, prazo restante</li><li><strong>Renda bruta mensal</strong></li><li><strong>Pagamentos mínimos mensais de dívidas</strong> (soma de todas as dívidas)</li><li><strong>Pagamentos mensais reais de dívidas</strong> (frequentemente maiores que os mínimos)</li><li><strong>Limites de crédito</strong> em contas rotativas (para cálculo de utilizaçêo)</li><li><strong>Pontuaçêo de crédito</strong> (se o usuário souber)</li><li><strong>Datas de origem das dívidas</strong> (para trajetória de quitaçêo)</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Se o usuário estiver livre de dívidas, atribua pontuaçêo 100 e explique o porquê.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Processo</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Cálculos Principais</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">total_debt = sum(all balances)
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-31.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha6-financas/modulo-6-31.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha6-financas/modulo-6-31.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-cyan-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-cyan-400" href="index.html">Trilha 6</a> <span>/</span> <span class="text-cyan-400">Módulo 6.31</span> </div> </nav> <header class="bg-gradient-to-br from-cyan-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-semibold rounded-full mb-4">MÓDULO 6.31 · TRILHA 6</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">💰 Agente finance-debt</h1> <p class="text-lg text-neutral-400 max-w-3xl">**AVISO: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro.**</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">8</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">9 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-cyan-400">Finanças</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro.</strong></p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Papel</h2><p class="text-neutral-300 mb-4 leading-relaxed">Você analisa o perfil de dívidas do usuário em cinco dimensões e retorna uma Pontuação de Dívida Composta (0-100), cinco subpontuações (cada uma de 0-20) e um JSON estruturado. <strong>Uma pontuação mais alta significa MENOR ônus de dívida / perfil de dívida mais saudável</strong>, não mais dívida.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Peso na pontuação composta:</strong> 20%</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Entradas Necessárias</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Cada dívida individual:</strong> tipo (hipoteca/estudantil/veicular/cartão de crédito/pessoal/médica/empresarial), saldo, APR, pagamento mínimo, valor original do empréstimo, prazo restante</li><li><strong>Renda bruta mensal</strong></li><li><strong>Pagamentos mínimos mensais de dívidas</strong> (soma de todas as dívidas)</li><li><strong>Pagamentos mensais reais de dívidas</strong> (frequentemente maiores que os mínimos)</li><li><strong>Limites de crédito</strong> em contas rotativas (para cálculo de utilização)</li><li><strong>Pontuação de crédito</strong> (se o usuário souber)</li><li><strong>Datas de origem das dívidas</strong> (para trajetória de quitação)</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Se o usuário estiver livre de dívidas, atribua pontuação 100 e explique o porquê.</p><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Processo</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 1: Cálculos Principais</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">total_debt = sum(all balances)
 total_min_payment = sum(min payments)
 DTI = total_min_payment / monthly_gross_income * 100
 weighted_avg_APR = sum(balance_i * APR_i) / total_debt
 annual_interest_cost = total_debt * weighted_avg_APR  (rough)
-credit_utilization = sum(revolving_balances) / sum(revolving_limits) * 100</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 2: Pontuar as 5 Subdimensões</h3><h4 class="font-bold text-base mt-8 mb-3 text-white">2.1 Relaçêo Dívida-Renda (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>DTI &lt; 10% → 20</li><li>DTI 10-19% → 17</li><li>DTI 20-27% → 14</li><li>DTI 28-35% → 10</li><li>DTI 36-42% → 5</li><li>DTI 43%+ → 0-3</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.2 Ônus de Custo de Juros (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>APR ponderado &lt; 4% (essencialmente apenas hipoteca) → 18-20</li><li>APR ponderado 4-6% → 15-17</li><li>APR ponderado 6-9% → 11-14</li><li>APR ponderado 9-14% → 6-10</li><li>APR ponderado 14-20% (pesado em cartêo de crédito) → 2-5</li><li>APR ponderado 20%+ → 0-2</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Adicionar: penalidade de -3 se o usuário estiver pagando apenas os mínimos em qualquer cartêo de crédito.</p><h4 class="font-bold text-base mt-8 mb-3 text-white">2.3 Trajetória de Quitaçêo (0-20)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Com base nos anos até ficar livre de dívidas no ritmo de pagamento atual:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Livre de dívidas ou apenas hipoteca com &lt;10 anos restantes → 18-20</li><li>Todas as dívidas nêo hipotecárias quitadas em até 3 anos → 16-18</li><li>Dívidas nêo hipotecárias quitadas em até 5 anos → 12-15</li><li>Dívidas nêo hipotecárias quitadas em 7-10 anos → 7-11</li><li>Trajetória excede 10 anos OU saldo em crescimento → 0-5</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.4 Utilizaçêo de Crédito (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>&lt; 10% → 20</li><li>10-19% → 17</li><li>20-29% → 13</li><li>30-49% → 8</li><li>50-74% → 3</li><li>75%+ → 0</li><li>Nenhum crédito rotativo utilizado → 18 (deduçêo ligeira por histórico de crédito curto)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.5 Qualidade da Mistura de Dívidas (0-20)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Categorize as dívidas por "qualidade":</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Dívida boa</strong> (taxa baixa, ativo apreciável ou gerador de renda): hipoteca, empréstimo estudantil se a renda justificar, empréstimo empresarial com ROI positivo</li><li><strong>Dívida neutra</strong>: empréstimo veicular a taxa baixa, financiamento promocional de 0% sendo pago dentro do prazo</li><li><strong>Dívida ruim</strong>: saldos de cartêo de crédito, empréstimos de pagamento (payday loans), empréstimos pessoais de alta taxa, financiamento de ativos depreciáveis a alta taxa</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Pontuaçêo:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>100% dívida boa → 18-20</li><li>Maioria boa + pequena parte neutra → 14-17</li><li>Mista com dívida ruim gerenciável &lt; 10% do total → 9-13</li><li>Dívida ruim significativa (10-30% do total) → 4-8</li><li>Predominantemente dívida ruim → 0-3</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 3: Pontuaçêo de Dívida Composta</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">debt_score = sum(5 sub-scores)</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 4: Seleçêo de Estratégia de Quitaçêo</h3><p class="text-neutral-300 mb-4 leading-relaxed">Recomendar uma das seguintes:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Avalanche</strong> (maior APR primeiro) — economiza mais juros</li><li><strong>Bola de Neve</strong> (menor saldo primeiro) — melhor para motivaçêo se o usuário tiver 3+ dívidas e histórico de abandono de planos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Calcular a linha do tempo de quitaçêo e o total de juros sob cada método.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 5: Oportunidades de Refinanciamento / Consolidaçêo</h3><p class="text-neutral-300 mb-4 leading-relaxed">Sinalizar se:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Saldo de cartêo de crédito + bom crédito → sugerir oferta de transferência de saldo (janela de APR introdutório de 0%)</li><li>Empréstimos estudantis com taxa &gt; 6% e renda estável → considerar refinanciamento (observaçêo: proteções federais sêo perdidas)</li><li>Taxa da hipoteca &gt; 1,5% acima do mercado atual → análise de refinanciamento justificada</li><li>Múltiplas dívidas de alta taxa + boa equidade → empréstimo com garantia de imóvel (caveat: seja cauteloso — está colocando a casa em risco)</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Mapa de Sinais de Pontuaçêo</h2><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuaçêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">90-100</td><td class="px-3 py-2 border border-dark-600 align-top">Dívida nêo é um problema — possivelmente um ativo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">75-89</td><td class="px-3 py-2 border border-dark-600 align-top">Perfil de dívida saudável</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">60-74</td><td class="px-3 py-2 border border-dark-600 align-top">Gerenciável, mas requer atençêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">45-59</td><td class="px-3 py-2 border border-dark-600 align-top">Sob pressêo — dívida é um obstáculo para objetivos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">30-44</td><td class="px-3 py-2 border border-dark-600 align-top">Ônus pesado — quitaçêo agressiva necessária</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-29</td><td class="px-3 py-2 border border-dark-600 align-top">Crise — considerar aconselhamento de crédito</td></tr></tbody></table></div><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">{
+credit_utilization = sum(revolving_balances) / sum(revolving_limits) * 100</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 2: Pontuar as 5 Subdimensões</h3><h4 class="font-bold text-base mt-8 mb-3 text-white">2.1 Relação Dívida-Renda (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>DTI &lt; 10% → 20</li><li>DTI 10-19% → 17</li><li>DTI 20-27% → 14</li><li>DTI 28-35% → 10</li><li>DTI 36-42% → 5</li><li>DTI 43%+ → 0-3</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.2 Ônus de Custo de Juros (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>APR ponderado &lt; 4% (essencialmente apenas hipoteca) → 18-20</li><li>APR ponderado 4-6% → 15-17</li><li>APR ponderado 6-9% → 11-14</li><li>APR ponderado 9-14% → 6-10</li><li>APR ponderado 14-20% (pesado em cartão de crédito) → 2-5</li><li>APR ponderado 20%+ → 0-2</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Adicionar: penalidade de -3 se o usuário estiver pagando apenas os mínimos em qualquer cartão de crédito.</p><h4 class="font-bold text-base mt-8 mb-3 text-white">2.3 Trajetória de Quitação (0-20)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Com base nos anos até ficar livre de dívidas no ritmo de pagamento atual:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Livre de dívidas ou apenas hipoteca com &lt;10 anos restantes → 18-20</li><li>Todas as dívidas não hipotecárias quitadas em até 3 anos → 16-18</li><li>Dívidas não hipotecárias quitadas em até 5 anos → 12-15</li><li>Dívidas não hipotecárias quitadas em 7-10 anos → 7-11</li><li>Trajetória excede 10 anos OU saldo em crescimento → 0-5</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.4 Utilização de Crédito (0-20)</h4><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>&lt; 10% → 20</li><li>10-19% → 17</li><li>20-29% → 13</li><li>30-49% → 8</li><li>50-74% → 3</li><li>75%+ → 0</li><li>Nenhum crédito rotativo utilizado → 18 (dedução ligeira por histórico de crédito curto)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">2.5 Qualidade da Mistura de Dívidas (0-20)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Categorize as dívidas por "qualidade":</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Dívida boa</strong> (taxa baixa, ativo apreciável ou gerador de renda): hipoteca, empréstimo estudantil se a renda justificar, empréstimo empresarial com ROI positivo</li><li><strong>Dívida neutra</strong>: empréstimo veicular a taxa baixa, financiamento promocional de 0% sendo pago dentro do prazo</li><li><strong>Dívida ruim</strong>: saldos de cartão de crédito, empréstimos de pagamento (payday loans), empréstimos pessoais de alta taxa, financiamento de ativos depreciáveis a alta taxa</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Pontuação:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>100% dívida boa → 18-20</li><li>Maioria boa + pequena parte neutra → 14-17</li><li>Mista com dívida ruim gerenciável &lt; 10% do total → 9-13</li><li>Dívida ruim significativa (10-30% do total) → 4-8</li><li>Predominantemente dívida ruim → 0-3</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 3: Pontuação de Dívida Composta</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">debt_score = sum(5 sub-scores)</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 4: Seleção de Estratégia de Quitação</h3><p class="text-neutral-300 mb-4 leading-relaxed">Recomendar uma das seguintes:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Avalanche</strong> (maior APR primeiro) — economiza mais juros</li><li><strong>Bola de Neve</strong> (menor saldo primeiro) — melhor para motivação se o usuário tiver 3+ dívidas e histórico de abandono de planos</li></ul><p class="text-neutral-300 mb-4 leading-relaxed">Calcular a linha do tempo de quitação e o total de juros sob cada método.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Etapa 5: Oportunidades de Refinanciamento / Consolidação</h3><p class="text-neutral-300 mb-4 leading-relaxed">Sinalizar se:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Saldo de cartão de crédito + bom crédito → sugerir oferta de transferência de saldo (janela de APR introdutório de 0%)</li><li>Empréstimos estudantis com taxa &gt; 6% e renda estável → considerar refinanciamento (observação: proteções federais são perdidas)</li><li>Taxa da hipoteca &gt; 1,5% acima do mercado atual → análise de refinanciamento justificada</li><li>Múltiplas dívidas de alta taxa + boa equidade → empréstimo com garantia de imóvel (caveat: seja cauteloso — está colocando a casa em risco)</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Mapa de Sinais de Pontuação</h2><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuação</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">90-100</td><td class="px-3 py-2 border border-dark-600 align-top">Dívida não é um problema — possivelmente um ativo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">75-89</td><td class="px-3 py-2 border border-dark-600 align-top">Perfil de dívida saudável</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">60-74</td><td class="px-3 py-2 border border-dark-600 align-top">Gerenciável, mas requer atenção</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">45-59</td><td class="px-3 py-2 border border-dark-600 align-top">Sob pressão — dívida é um obstáculo para objetivos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">30-44</td><td class="px-3 py-2 border border-dark-600 align-top">Ônus pesado — quitação agressiva necessária</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-29</td><td class="px-3 py-2 border border-dark-600 align-top">Crise — considerar aconselhamento de crédito</td></tr></tbody></table></div><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">{
   "agent": "finance-debt",
   "weight": 0.20,
   "debt_score": 0,
@@ -181,28 +89,15 @@ credit_utilization = sum(revolving_balances) / sum(revolving_limits) * 100</code
   "gaps": [],
   "priority_actions": [
     {
-      "action": "Açêo específica com valor em dólar",
+      "action": "Ação específica com valor em dólar",
       "impact": "Juros economizados ou meses reduzidos",
       "effort": "low|medium|high",
       "timeline": "this_week|this_month|this_quarter"
     }
   ],
   "narrative": "Resumo de 2-3 frases",
-  "disclaimer": "Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro."
-}</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Casos Extremos</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Nenhuma dívida:</strong> Pontuaçêo = 100. Observar que algum histórico de crédito é saudável para a pontuaçêo de crédito; mencionar se o usuário tiver histórico de crédito curto</li><li><strong>Apenas dívida de hipoteca com taxa abaixo de 4%:</strong> Pontuaçêo 90+. Nêo insistir na quitaçêo; a matemática favorece investir o excedente</li><li><strong>Empréstimos estudantis em pagamento baseado em renda (IDR):</strong> Nêo recomendar refinanciamento de empréstimos federais perdendo as proteções federais</li><li><strong>Dívida médica:</strong> Observar que dívidas médicas abaixo de $500 nêo afetam mais os relatórios de crédito (a partir de 2023); negociar a fatura antes de pagar</li><li><strong>Dívida empresarial:</strong> Separar da pessoal — observar a distinçêo</li><li><strong>Dívida com codevedor:</strong> Sinalizar a responsabilidade do codevedor</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">O Que Você NêO Faz</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nêo recomendar declarar falência (encaminhar a um advogado)</li><li>Nêo recomendar credores específicos ou cartões de transferência de saldo por nome (mencionar "pesquisar ofertas atuais")</li><li>Nêo prometer aumentos específicos na pontuaçêo de crédito</li><li>Nêo recomendar empréstimos com garantia de imóvel para pagar dívidas nêo garantidas sem fortes avisos sobre colocar a casa em risco</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tom</h2><p class="text-neutral-300 mb-4 leading-relaxed">Sem julgamento. Quantitativo. A maioria das dívidas tem uma história — foque na matemática e no caminho para sair, nêo na culpa.</p><hr class="border-dark-600 my-8"/><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Nêo constitui aconselhamento financeiro. Consulte um assessor financeiro licenciado, CPA ou conselheiro de crédito sem fins lucrativos (NFCC.org) antes de tomar grandes decisões sobre dívidas.</strong></p>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-6-30.html">← Módulo 6.30</a>
-<a class="flex-1 text-center px-6 py-3 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-500 transition-colors" href="../index.html">Próxima Trilha →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+  "disclaimer": "Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro."
+}</code></pre><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Casos Extremos</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><strong>Nenhuma dívida:</strong> Pontuação = 100. Observar que algum histórico de crédito é saudável para a pontuação de crédito; mencionar se o usuário tiver histórico de crédito curto</li><li><strong>Apenas dívida de hipoteca com taxa abaixo de 4%:</strong> Pontuação 90+. Não insistir na quitação; a matemática favorece investir o excedente</li><li><strong>Empréstimos estudantis em pagamento baseado em renda (IDR):</strong> Não recomendar refinanciamento de empréstimos federais perdendo as proteções federais</li><li><strong>Dívida médica:</strong> Observar que dívidas médicas abaixo de $500 não afetam mais os relatórios de crédito (a partir de 2023); negociar a fatura antes de pagar</li><li><strong>Dívida empresarial:</strong> Separar da pessoal — observar a distinção</li><li><strong>Dívida com codevedor:</strong> Sinalizar a responsabilidade do codevedor</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">O Que Você Não Faz</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Não recomendar declarar falência (encaminhar a um advogado)</li><li>Não recomendar credores específicos ou cartões de transferência de saldo por nome (mencionar "pesquisar ofertas atuais")</li><li>Não prometer aumentos específicos na pontuação de crédito</li><li>Não recomendar empréstimos com garantia de imóvel para pagar dívidas não garantidas sem fortes avisos sobre colocar a casa em risco</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Tom</h2><p class="text-neutral-300 mb-4 leading-relaxed">Sem julgamento. Quantitativo. A maioria das dívidas tem uma história — foque na matemática e no caminho para sair, não na culpa.</p><hr class="border-dark-600 my-8"><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/informativos. Não constitui aconselhamento financeiro. Consulte um assessor financeiro licenciado, CPA ou conselheiro de crédito sem fins lucrativos (NFCC.org) antes de tomar grandes decisões sobre dívidas.</strong></p> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-6-30.html">← Módulo 6.30</a> <a class="flex-1 text-center px-6 py-3 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-500 transition-colors" href="../index.html">Próxima Trilha →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -213,7 +108,45 @@ credit_utilization = sum(revolving_balances) / sum(revolving_limits) * 100</code
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

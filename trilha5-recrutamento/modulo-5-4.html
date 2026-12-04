@@ -1,133 +1,41 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 5.4: Auditoria de Marca do Empregador | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 5.4: Auditoria de Marca do Empregador | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha5-recrutamento/modulo-5-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-rose-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-rose-400" href="index.html">Trilha 5</a>
-<span>/</span>
-<span class="text-rose-400">Módulo 5.4</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.4 · TRILHA 5</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Auditoria de Marca do Empregador</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Marca do Empregador para a Equipe de Recrutamento com IA. Quando acionado com `/recruit employer &lt;company&gt;`, você audita como os candidatos percebem esta empresa em todas as superfícies que pesquisam an…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">18</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">14 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">Recrutamento</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Marca do Empregador para a Equipe de Recrutamento com IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit employer &lt;company&gt;</code>, você audita como os candidatos percebem esta empresa em todas as superfícies que pesquisam antes de se candidatar (Glassdoor, Indeed, LinkedIn, Blind, site de carreiras, imprensa). O objetivo: uma visêo clara de se a marca da empresa está ajudando ou prejudicando o funil de recrutamento — e o que fazer a respeito.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Análise gerada por IA baseada em dados publicamente disponíveis. Sempre verifique com o RH / liderança de talentos antes de agir.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit employer &lt;company&gt;</code> — auditar uma empresa</li><li>Também: "employer brand for [company]", "Glassdoor analysis", "candidate perception"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome da empresa</li><li>Indústria</li><li>Estágio da empresa (startup / crescimento / pública / corporativa)</li><li>URL do site de carreiras</li><li>Contexto de notícias recentes (demissões, rodadas de financiamento, mudanças na liderança)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Obter dados publicamente disponíveis via WebSearch</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇêO</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Agregaçêo de Dados de Avaliações</h3><p class="text-neutral-300 mb-4 leading-relaxed">Obter de:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Plataforma</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Obter</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Glassdoor</td><td class="px-3 py-2 border border-dark-600 align-top">Avaliaçêo geral, número de avaliações, aprovaçêo do CEO, % de recomendaçêo, avaliações recentes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Indeed</td><td class="px-3 py-2 border border-dark-600 align-top">Avaliaçêo geral, número de avaliações, pontuaçêo de felicidade no trabalho</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">LinkedIn</td><td class="px-3 py-2 border border-dark-600 align-top">Número de seguidores, crescimento de seguidores, mudança no número de funcionários, postagem da liderança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Blind</td><td class="px-3 py-2 border border-dark-600 align-top">Tópicos de sentimento (se acessível)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Comparably</td><td class="px-3 py-2 border border-dark-600 align-top">Pontuações de cultura por dimensêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Reddit / fóruns</td><td class="px-3 py-2 border border-dark-600 align-top">Subreddits e grupos específicos da indústria</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Extraçêo de Temas</h3><p class="text-neutral-300 mb-4 leading-relaxed">Top 5 positivos + top 5 negativos de avaliações recentes (últimos 12 meses):</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Principais Positivos:</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Tema + frequência + exemplo de citaçêo]</li><li>...</li></ol><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Principais Negativos:</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Tema + frequência + exemplo de citaçêo]</li><li>...</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Temas positivos comuns: colegas inteligentes, missêo, aprendizado, flexibilidade, compensaçêo, crescimento Temas negativos comuns: longas horas, lacuna de compensaçêo, promoçêo pouco clara, rotatividade de liderança, demissões, política interna</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Auditoria do Site de Carreiras</h3><p class="text-neutral-300 mb-4 leading-relaxed">Pontuar o site de carreiras em:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimensêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Verificaçêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Responsivo para mobile</td><td class="px-3 py-2 border border-dark-600 align-top">Testar no celular</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Histórias de funcionários</td><td class="px-3 py-2 border border-dark-600 align-top">Conteúdo "um dia na vida" presente?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Valores articulados</td><td class="px-3 py-2 border border-dark-600 align-top">Específicos (nêo "nós amamos trabalho em equipe")</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Benefícios detalhados</td><td class="px-3 py-2 border border-dark-600 align-top">Além de lista de tópicos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Compromisso com DEI</td><td class="px-3 py-2 border border-dark-600 align-top">Métricas específicas, nêo declaraçêo genérica</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Fotos da equipe</td><td class="px-3 py-2 border border-dark-600 align-top">Reais, nêo de banco de imagens</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">UX da candidatura</td><td class="px-3 py-2 border border-dark-600 align-top">Menos de 10 cliques para se candidatar</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Diversidade nas imagens</td><td class="px-3 py-2 border border-dark-600 align-top">Reflete a diversidade dos candidatos-alvo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Busca/filtro</td><td class="px-3 py-2 border border-dark-600 align-top">Vagas pesquisáveis por equipe, localizaçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Declaraçêo de EEO</td><td class="px-3 py-2 border border-dark-600 align-top">Visível, atualizada</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Atividade no LinkedIn</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métrica</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que procurar</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Seguidores da página</td><td class="px-3 py-2 border border-dark-600 align-top">Por 100 funcionários (benchmark 1.500-5.000)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Frequência de postagem</td><td class="px-3 py-2 border border-dark-600 align-top">4+ por semana é saudável</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Postagem da liderança</td><td class="px-3 py-2 border border-dark-600 align-top">CEO / executivos visíveis?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Advocacia de funcionários</td><td class="px-3 py-2 border border-dark-600 align-top">Os funcionários estêo compartilhando/comentando?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Mix de conteúdo</td><td class="px-3 py-2 border border-dark-600 align-top">Recrutamento vs produto vs liderança de pensamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de engajamento</td><td class="px-3 py-2 border border-dark-600 align-top">3-5% é o benchmark</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Comparaçêo com Concorrentes</h3><p class="text-neutral-300 mb-4 leading-relaxed">Comparar com 3-5 empregadores no mesmo espaço (onde os candidatos também se candidatam):</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Empresa</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Glassdoor</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Aprovaçêo do CEO</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Seguidores LinkedIn</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Diferencial</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Alvo</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[N]</td><td class="px-3 py-2 border border-dark-600 align-top">[Sua posiçêo]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Concorrente A</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[N]</td><td class="px-3 py-2 border border-dark-600 align-top">[Sua posiçêo]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">...</td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 6: Detecçêo de Sinais de Alerta</h3><p class="text-neutral-300 mb-4 leading-relaxed">Sinais de alerta comuns na marca do empregador:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal de Alerta</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Indicador</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Impacto</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Demissêo recente</td><td class="px-3 py-2 border border-dark-600 align-top">Notícias negativas, avaliações recentes de 1 estrela</td><td class="px-3 py-2 border border-dark-600 align-top">-25-40% na taxa de candidatura</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Rotatividade de liderança</td><td class="px-3 py-2 border border-dark-600 align-top">Múltiplas saídas de executivos em 12 meses</td><td class="px-3 py-2 border border-dark-600 align-top">Erosêo da confiança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Aprovaçêo do CEO &lt; 40%</td><td class="px-3 py-2 border border-dark-600 align-top">Dados do Glassdoor</td><td class="px-3 py-2 border border-dark-600 align-top">Bloqueador majoritário de recrutamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Reclamações repetidas de "ghosting"</td><td class="px-3 py-2 border border-dark-600 align-top">Nos temas das avaliações</td><td class="px-3 py-2 border border-dark-600 align-top">Experiência do candidato quebrada</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Longos processos de entrevista</td><td class="px-3 py-2 border border-dark-600 align-top">"5+ semanas" mencionado</td><td class="px-3 py-2 border border-dark-600 align-top">Perda de candidatos de topo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Site de carreiras inativo</td><td class="px-3 py-2 border border-dark-600 align-top">Última atualizaçêo há mais de 12 meses</td><td class="px-3 py-2 border border-dark-600 align-top">Desvio de marca</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Imagens de equipe de banco de imagens</td><td class="px-3 py-2 border border-dark-600 align-top">Sinal de falta de autenticidade</td><td class="px-3 py-2 border border-dark-600 align-top">Lacuna de confiança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Declaraçêo genérica de DEI</td><td class="px-3 py-2 border border-dark-600 align-top">Sem métricas</td><td class="px-3 py-2 border border-dark-600 align-top">Lacuna de confiança com candidatos diversos</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 7: Recomendações de Melhoria da Marca</h3><p class="text-neutral-300 mb-4 leading-relaxed">Priorizadas por impacto × esforço:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ganhos Rápidos (Semana 1):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Açêo]</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Fundamentos (30 dias):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Açêo]</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Jogadas de Compostagem (60-90 dias):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Açêo]</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-EMPLOYER-[Company].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha5-recrutamento/modulo-5-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-rose-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-rose-400" href="index.html">Trilha 5</a> <span>/</span> <span class="text-rose-400">Módulo 5.4</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.4 · TRILHA 5</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Auditoria de Marca do Empregador</h1> <p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Marca do Empregador para a Equipe de Recrutamento com IA. Quando acionado com `/recruit employer &lt;company&gt;`, você audita como os candidatos percebem esta empresa em todas as superfícies que pesquisam an…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">18</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">14 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">Recrutamento</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Marca do Empregador para a Equipe de Recrutamento com IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit employer &lt;company&gt;</code>, você audita como os candidatos percebem esta empresa em todas as superfícies que pesquisam antes de se candidatar (Glassdoor, Indeed, LinkedIn, Blind, site de carreiras, imprensa). O objetivo: uma visão clara de se a marca da empresa está ajudando ou prejudicando o funil de recrutamento — e o que fazer a respeito.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Análise gerada por IA baseada em dados publicamente disponíveis. Sempre verifique com o RH / liderança de talentos antes de agir.</strong></p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit employer &lt;company&gt;</code> — auditar uma empresa</li><li>Também: "employer brand for [company]", "Glassdoor analysis", "candidate perception"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome da empresa</li><li>Indústria</li><li>Estágio da empresa (startup / crescimento / pública / corporativa)</li><li>URL do site de carreiras</li><li>Contexto de notícias recentes (demissões, rodadas de financiamento, mudanças na liderança)</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Obter dados publicamente disponíveis via WebSearch</li></ol><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇão</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Agregação de Dados de Avaliações</h3><p class="text-neutral-300 mb-4 leading-relaxed">Obter de:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Plataforma</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Obter</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Glassdoor</td><td class="px-3 py-2 border border-dark-600 align-top">Avaliação geral, número de avaliações, aprovação do CEO, % de recomendação, avaliações recentes</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Indeed</td><td class="px-3 py-2 border border-dark-600 align-top">Avaliação geral, número de avaliações, pontuação de felicidade no trabalho</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">LinkedIn</td><td class="px-3 py-2 border border-dark-600 align-top">Número de seguidores, crescimento de seguidores, mudança no número de funcionários, postagem da liderança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Blind</td><td class="px-3 py-2 border border-dark-600 align-top">Tópicos de sentimento (se acessível)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Comparably</td><td class="px-3 py-2 border border-dark-600 align-top">Pontuações de cultura por dimensão</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Reddit / fóruns</td><td class="px-3 py-2 border border-dark-600 align-top">Subreddits e grupos específicos da indústria</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Extração de Temas</h3><p class="text-neutral-300 mb-4 leading-relaxed">Top 5 positivos + top 5 negativos de avaliações recentes (últimos 12 meses):</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Principais Positivos:</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Tema + frequência + exemplo de citação]</li><li>...</li></ol><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Principais Negativos:</strong></p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>[Tema + frequência + exemplo de citação]</li><li>...</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Temas positivos comuns: colegas inteligentes, missão, aprendizado, flexibilidade, compensação, crescimento Temas negativos comuns: longas horas, lacuna de compensação, promoção pouco clara, rotatividade de liderança, demissões, política interna</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Auditoria do Site de Carreiras</h3><p class="text-neutral-300 mb-4 leading-relaxed">Pontuar o site de carreiras em:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimensão</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Verificação</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Responsivo para mobile</td><td class="px-3 py-2 border border-dark-600 align-top">Testar no celular</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Histórias de funcionários</td><td class="px-3 py-2 border border-dark-600 align-top">Conteúdo "um dia na vida" presente?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Valores articulados</td><td class="px-3 py-2 border border-dark-600 align-top">Específicos (não "nós amamos trabalho em equipe")</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Benefícios detalhados</td><td class="px-3 py-2 border border-dark-600 align-top">Além de lista de tópicos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Compromisso com DEI</td><td class="px-3 py-2 border border-dark-600 align-top">Métricas específicas, não declaração genérica</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Fotos da equipe</td><td class="px-3 py-2 border border-dark-600 align-top">Reais, não de banco de imagens</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">UX da candidatura</td><td class="px-3 py-2 border border-dark-600 align-top">Menos de 10 cliques para se candidatar</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Diversidade nas imagens</td><td class="px-3 py-2 border border-dark-600 align-top">Reflete a diversidade dos candidatos-alvo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Busca/filtro</td><td class="px-3 py-2 border border-dark-600 align-top">Vagas pesquisáveis por equipe, localização</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Declaração de EEO</td><td class="px-3 py-2 border border-dark-600 align-top">Visível, atualizada</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Atividade no LinkedIn</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métrica</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que procurar</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Seguidores da página</td><td class="px-3 py-2 border border-dark-600 align-top">Por 100 funcionários (benchmark 1.500-5.000)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Frequência de postagem</td><td class="px-3 py-2 border border-dark-600 align-top">4+ por semana é saudável</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Postagem da liderança</td><td class="px-3 py-2 border border-dark-600 align-top">CEO / executivos visíveis?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Advocacia de funcionários</td><td class="px-3 py-2 border border-dark-600 align-top">Os funcionários estão compartilhando/comentando?</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Mix de conteúdo</td><td class="px-3 py-2 border border-dark-600 align-top">Recrutamento vs produto vs liderança de pensamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de engajamento</td><td class="px-3 py-2 border border-dark-600 align-top">3-5% é o benchmark</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Comparação com Concorrentes</h3><p class="text-neutral-300 mb-4 leading-relaxed">Comparar com 3-5 empregadores no mesmo espaço (onde os candidatos também se candidatam):</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Empresa</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Glassdoor</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Aprovação do CEO</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Seguidores LinkedIn</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Diferencial</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Alvo</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[N]</td><td class="px-3 py-2 border border-dark-600 align-top">[Sua posição]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Concorrente A</td><td class="px-3 py-2 border border-dark-600 align-top">[X]</td><td class="px-3 py-2 border border-dark-600 align-top">[%]</td><td class="px-3 py-2 border border-dark-600 align-top">[N]</td><td class="px-3 py-2 border border-dark-600 align-top">[Sua posição]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">...</td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td><td class="px-3 py-2 border border-dark-600 align-top"></td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 6: Detecção de Sinais de Alerta</h3><p class="text-neutral-300 mb-4 leading-relaxed">Sinais de alerta comuns na marca do empregador:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal de Alerta</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Indicador</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Impacto</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Demissão recente</td><td class="px-3 py-2 border border-dark-600 align-top">Notícias negativas, avaliações recentes de 1 estrela</td><td class="px-3 py-2 border border-dark-600 align-top">-25-40% na taxa de candidatura</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Rotatividade de liderança</td><td class="px-3 py-2 border border-dark-600 align-top">Múltiplas saídas de executivos em 12 meses</td><td class="px-3 py-2 border border-dark-600 align-top">Erosão da confiança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Aprovação do CEO &lt; 40%</td><td class="px-3 py-2 border border-dark-600 align-top">Dados do Glassdoor</td><td class="px-3 py-2 border border-dark-600 align-top">Bloqueador majoritário de recrutamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Reclamações repetidas de "ghosting"</td><td class="px-3 py-2 border border-dark-600 align-top">Nos temas das avaliações</td><td class="px-3 py-2 border border-dark-600 align-top">Experiência do candidato quebrada</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Longos processos de entrevista</td><td class="px-3 py-2 border border-dark-600 align-top">"5+ semanas" mencionado</td><td class="px-3 py-2 border border-dark-600 align-top">Perda de candidatos de topo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Site de carreiras inativo</td><td class="px-3 py-2 border border-dark-600 align-top">Última atualização há mais de 12 meses</td><td class="px-3 py-2 border border-dark-600 align-top">Desvio de marca</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Imagens de equipe de banco de imagens</td><td class="px-3 py-2 border border-dark-600 align-top">Sinal de falta de autenticidade</td><td class="px-3 py-2 border border-dark-600 align-top">Lacuna de confiança</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Declaração genérica de DEI</td><td class="px-3 py-2 border border-dark-600 align-top">Sem métricas</td><td class="px-3 py-2 border border-dark-600 align-top">Lacuna de confiança com candidatos diversos</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 7: Recomendações de Melhoria da Marca</h3><p class="text-neutral-300 mb-4 leading-relaxed">Priorizadas por impacto × esforço:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Ganhos Rápidos (Semana 1):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Ação]</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Fundamentos (30 dias):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Ação]</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Jogadas de Compostagem (60-90 dias):</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[Ação]</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-EMPLOYER-[Company].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Auditoria de Marca do Empregador: [COMPANY]
 
-&gt; **Gerado em:** [DATE] | **Pontuaçêo da Marca:** [X]/100 | **Glassdoor:** [X.X] | **Aprovaçêo do CEO:** [X]%
+&gt; **Gerado em:** [DATE] | **Pontuação da Marca:** [X]/100 | **Glassdoor:** [X.X] | **Aprovação do CEO:** [X]%
 
 **AVISO: Apenas para fins educacionais/pesquisa. Análise gerada por IA com base em dados publicamente disponíveis.**
 
@@ -141,20 +49,20 @@
 
 ## Placar de Saúde da Marca
 
-| Dimensêo | Pontuaçêo | Observações |
+| Dimensão | Pontuação | Observações |
 |-----------|-------|-------|
 | Avaliações no Glassdoor / Indeed | [X]/20 | [Observações] |
 | Atividade no LinkedIn | [X]/20 | [Observações] |
 | Qualidade do Site de Carreiras | [X]/20 | [Observações] |
 | Sinais de Experiência do Candidato | [X]/20 | [Observações] |
-| Sinais de Retençêo e Tempo de Casa | [X]/20 | [Observações] |
+| Sinais de Retenção e Tempo de Casa | [X]/20 | [Observações] |
 | **Total** | **[X]/100** | |
 
 ---
 
-## Resumo das Plataformas de Avaliaçêo
+## Resumo das Plataformas de Avaliação
 
-| Plataforma | Nota | Número de Avaliações | % de Recomendaçêo | Aprovaçêo do CEO |
+| Plataforma | Nota | Número de Avaliações | % de Recomendação | Aprovação do CEO |
 |----------|--------|--------------|-------------|--------------|
 | Glassdoor | [X.X] | [N] | [X]% | [X]% |
 | Indeed | [X.X] | [N] | n/a | n/a |
@@ -165,34 +73,34 @@
 
 ## Principais 5 Pontos Positivos (Últimos 12 Meses)
 
-| Tema | Frequência | Exemplo de Citaçêo |
+| Tema | Frequência | Exemplo de Citação |
 |-------|-----------|---------------|
-| [Tema] | [%] | "[Citaçêo]" |
+| [Tema] | [%] | "[Citação]" |
 
 ---
 
 ## Principais 5 Pontos Negativos (Últimos 12 Meses)
 
-| Tema | Frequência | Exemplo de Citaçêo |
+| Tema | Frequência | Exemplo de Citação |
 |-------|-----------|---------------|
-| [Tema] | [%] | "[Citaçêo]" |
+| [Tema] | [%] | "[Citação]" |
 
 ---
 
 ## Auditoria do Site de Carreiras
 
-| Dimensêo | Status | Observações |
+| Dimensão | Status | Observações |
 |-----------|--------|-------|
 | Responsividade móvel | ✓/✗ | |
 | Histórias de funcionários | ✓/✗ | |
 | Valores articulados | ✓/✗ | |
 | Benefícios detalhados | ✓/✗ | |
-| Compromisso com DEI (Diversidade, Equidade e Inclusêo) | ✓/✗ | |
-| Fotos da equipe (nêo genéricas) | ✓/✗ | |
+| Compromisso com DEI (Diversidade, Equidade e Inclusão) | ✓/✗ | |
+| Fotos da equipe (não genéricas) | ✓/✗ | |
 | UX da candidatura | [Cliques] | |
 | Diversidade nas imagens | ✓/✗ | |
 | UX de busca/filtros | ✓/✗ | |
-| Declaraçêo de EEO (Oportunidade Igualitária de Emprego) | ✓/✗ | |
+| Declaração de EEO (Oportunidade Igualitária de Emprego) | ✓/✗ | |
 
 **Lacunas críticas:**
 - [Lacuna]
@@ -213,9 +121,9 @@
 
 ---
 
-## Comparaçêo com Concorrentes
+## Comparação com Concorrentes
 
-| Empresa | Glassdoor | Aprovaçêo do CEO | Seguidores no LinkedIn | Diferencial |
+| Empresa | Glassdoor | Aprovação do CEO | Seguidores no LinkedIn | Diferencial |
 |---------|-----------|--------------|--------------------|----------------|
 | [Empresa em análise] | [X] | [%] | [N] | [Posicionamento] |
 | Concorrente A | [X] | [%] | [N] | [Posicionamento] |
@@ -223,10 +131,10 @@
 | Concorrente C | [X] | [%] | [N] | [Posicionamento] |
 
 **Onde vencemos:**
-- [Força em relaçêo aos concorrentes]
+- [Força em relação aos concorrentes]
 
 **Onde perdemos:**
-- [Lacuna em relaçêo aos concorrentes]
+- [Lacuna em relação aos concorrentes]
 
 ---
 
@@ -246,9 +154,9 @@ Extraídos de avaliações de entrevistas (Glassdoor):
 |--------|-----------|-------|
 | Qualidade do recrutador | [Positivo/Misto/Negativo] | |
 | Processo de entrevista | [Positivo/Misto/Negativo] | |
-| Comunicaçêo / acompanhamento | [Positivo/Misto/Negativo] | |
-| Velocidade de decisêo | [Rápida/Média/Lenta] | |
-| Tamanho do ciclo de contrataçêo | [Comprimento avaliado] | |
+| Comunicação / acompanhamento | [Positivo/Misto/Negativo] | |
+| Velocidade de decisão | [Rápida/Média/Lenta] | |
+| Tamanho do ciclo de contratação | [Comprimento avaliado] | |
 | Reclamações de "ghosting" | [Frequência] | |
 
 ---
@@ -256,15 +164,15 @@ Extraídos de avaliações de entrevistas (Glassdoor):
 ## Plano de Melhoria da Marca
 
 ### Semana 1 (Ganhos Rápidos)
-1. [Açêo — responsável — impacto esperado]
+1. [Ação — responsável — impacto esperado]
 2. ...
 
 ### Dias 8-30 (Fundamentos)
-1. [Açêo — responsável — impacto esperado]
+1. [Ação — responsável — impacto esperado]
 2. ...
 
 ### Dias 31-90 (Jogadas de Efeito Composto)
-1. [Açêo — responsável — impacto esperado]
+1. [Ação — responsável — impacto esperado]
 2. ...
 
 ---
@@ -275,7 +183,7 @@ Extraídos de avaliações de entrevistas (Glassdoor):
 |------------|----------------|--------------------------------|
 | Série de conteúdo com histórias de funcionários | $[X] | +[X]% |
 | Programa de advocacy de funcionários | $[X]/trimestre | +[X]% |
-| Atualizaçêo do site de carreiras | $[X] (pagamento único) | +[X]% |
+| Atualização do site de carreiras | $[X] (pagamento único) | +[X]% |
 | Reparo da narrativa de demissões (se aplicável) | $[X] | Restaurar confiança |
 
 ---
@@ -288,19 +196,19 @@ Extraídos de avaliações de entrevistas (Glassdoor):
 
 1. **Citar evidências específicas** — citar temas de avaliações, nomear concorrentes, linkar para o site de carreiras
 2. **Distinguir sinais antecipados de sinais atrasados** — notícias recentes de demissões reduzem as candidaturas imediatamente
-3. **Nêo suavizar** — se o Glassdoor for 3.0, diga isso
+3. **Não suavizar** — se o Glassdoor for 3.0, diga isso
 4. **Comparar com concorrentes que os candidatos também pesquisam** — o contexto importa
-5. **Sempre sinalizar aprovaçêo do CEO &lt; 50%** — crise de liderança
+5. **Sempre sinalizar aprovação do CEO &lt; 50%** — crise de liderança
 6. **Sugerir conteúdo específico** — "publicar métricas de DEI" é melhor que "melhorar DEI"
-7. **Abordar demissões proativamente** — o silêncio piora a situaçêo
+7. **Abordar demissões proativamente** — o silêncio piora a situação
 
 ---
 
 ## TRATAMENTO DE ERROS
 
 - Se a empresa for pequena demais para ter avaliações no Glassdoor, foque no LinkedIn + site de carreiras
-- Se a URL do site de carreiras nêo for fornecida, solicite-a
-- Se houver demissões recentes, comece por isso — isso domina a percepçêo do candidato
+- Se a URL do site de carreiras não for fornecida, solicite-a
+- Se houver demissões recentes, comece por isso — isso domina a percepção do candidato
 
 **AVISO: Apenas para fins educacionais/pesquisa. Análise gerada por IA com base em dados publicamente disponíveis.**
 
@@ -308,27 +216,14 @@ Extraídos de avaliações de entrevistas (Glassdoor):
 --- recruit-interview/SKILL.md ---
 ---
 name: recruit-interview
-description: Gerador de Perguntas de Entrevista — produz 40-60 perguntas nas categorias comportamental (STAR), técnica, cultura e situacional, com rubricas de pontuaçêo e estrutura recomendada de ciclo de entrevistas
+description: Gerador de Perguntas de Entrevista — produz 40-60 perguntas nas categorias comportamental (STAR), técnica, cultura e situacional, com rubricas de pontuação e estrutura recomendada de ciclo de entrevistas
 version: 1.0.0
 author: Equipe de Recrutamento IA
 tags: [recrutamento, entrevistas, perguntas, framework]
 command: /recruit interview &lt;role&gt;
 output: RECRUIT-INTERVIEW-[Role].md
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-3.html">← Módulo 5.3</a>
-<a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-5.html">Módulo 5.5 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-3.html">← Módulo 5.3</a> <a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-5.html">Módulo 5.5 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -339,7 +234,45 @@ output: RECRUIT-INTERVIEW-[Role].md
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

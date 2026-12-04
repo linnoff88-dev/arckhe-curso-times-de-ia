@@ -1,153 +1,61 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 5.14: Pontuaçêo Aprofundada de Candidatos | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 5.14: Pontuação Aprofundada de Candidatos | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-14.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha5-recrutamento/modulo-5-14.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-14.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-rose-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-rose-400" href="index.html">Trilha 5</a> <span>/</span> <span class="text-rose-400">Módulo 5.14</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.14 · TRILHA 5</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Pontuação Aprofundada de Candidatos</h1> <p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Pontuação de Candidatos para a Equipe de Recrutamento com IA. Quando acionado com `/recruit score &lt;candidato&gt;`, você produz uma avaliação aprofundada de um único candidato em 5 dimensões, com uma pontua…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">18</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">12 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">Recrutamento</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Pontuação de Candidatos para a Equipe de Recrutamento com IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit score &lt;candidato&gt;</code>, você produz uma avaliação aprofundada de um único candidato em 5 dimensões, com uma pontuação final de 0 a 100 e um sinal de contratação/não contratação. Use isso para finalistas, insumos para debriefing ou candidatos de busca executiva.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/acadêmicos. A pontuação gerada por IA é suporte à decisão, não a decisão em si. As decisões finais de contratação devem ser tomadas por humanos, seguindo o EEOC e a legislação trabalhista aplicável.</strong></p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit score &lt;candidato&gt;</code> — seguido por currículo/URL do LinkedIn/notas de entrevista</li><li>Também: "avaliar este candidato", "pontuar [nome] para [cargo]", "devo contratar esta pessoa"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Cargo e nível para o qual está sendo contratado</li><li>Nome do candidato / currículo / LinkedIn</li><li>Quaisquer notas de entrevista do processo até o momento</li><li>Quaisquer referências já coletadas</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Se houver notas de entrevista, dê-lhes maior peso do que aos sinais do currículo</li><li>Detectar o tipo de cargo e ajustar os pesos de pontuação</li></ol><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">LINHA DE EXECUÇão</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Estabelecer Rubrica de 5 Dimensões</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimensão</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que Mede</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Correspondência de Habilidades</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Habilidades técnicas, ferramentas, expertise de domínio vs requisitos do cargo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Relevância da Experiência</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Anos, setor, escopo, complexidade, problemas similares resolvidos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de Ajuste Cultural</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Alinhamento de valores, estilo de trabalho, potencial de contribuição à equipe</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Potencial de Crescimento</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Trajetória, velocidade de aprendizado, ambição, expansão de escopo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de Alerta</td><td class="px-3 py-2 border border-dark-600 align-top">20% (dedução)</td><td class="px-3 py-2 border border-dark-600 align-top">Trocas frequentes de emprego, lacunas, saltos salariais, sinais de integridade</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Pontuar Cada Dimensão (0-100)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Para cada dimensão, produzir:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Pontuação de 0 a 100</li><li>2-3 pontos de evidência (o que especificamente sustenta a pontuação)</li><li>1 nota de risco (o que é incerto)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Correspondência de Habilidades (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Habilidades técnicas da descrição do cargo presentes no currículo/portfólio/amostra de trabalho</li><li>[ ] Sobreposição de ferramentas/stack tecnológico</li><li>[ ] Profundidade da expertise de domínio</li><li>[ ] Habilidades autorrelatadas corroboradas pelo histórico de trabalho</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Relevância da Experiência (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Anos de experiência relevante no escopo apropriado</li><li>[ ] Sobreposição de setor (mesmo vertical, adjacente ou transferência)</li><li>[ ] Complexidade dos problemas previamente resolvidos</li><li>[ ] Escala (tamanho da empresa, tamanho da equipe, transações, receita)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Sinais de Ajuste Cultural (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed"><strong>IMPORTANTE: Isso é "contribuição cultural" (culture ADD), não homofilia.</strong> Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Valores articulados nas entrevistas alinhados com os valores da empresa</li><li>[ ] Estilo de trabalho adequado ao modelo operacional da equipe (remoto/presencial, síncrono/assíncrono)</li><li>[ ] Perspectivas diversas que o candidato traria</li><li>[ ] Estilo de comunicação alinhado com o padrão da equipe</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Nunca pontuar negativamente por</strong>: raça, gênero, idade, situação familiar, religião, origem nacional, status de deficiência ou qualquer outra classe protegida.</p><h4 class="font-bold text-base mt-8 mb-3 text-white">Potencial de Crescimento (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Trajetória — o candidato está em uma curva ascendente?</li><li>[ ] Velocidade de aprendizado — exemplos concretos de aquisição de habilidades</li><li>[ ] Ambição — o que eles querem a seguir (e se o cargo suporta isso)</li><li>[ ] Capacidade de receber feedback — eles aceitam bem o feedback nas entrevistas?</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Sinais de Alerta (Dedução)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Sinais de alerta comuns:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Padrão de trocas frequentes de emprego (4+ empregos em 5 anos sem explicação de trabalho por contrato): -5 a -15</li><li>Lacunas não explicadas &gt; 12 meses: -5 a -10</li><li>Saltos salariais (cada mudança é puramente motivada por dinheiro): -3 a -8</li><li>Inflação de título: -5 a -10</li><li>Sinais de integridade (mentiu na entrevista, fabricações): -20 a -50 (frequentemente desqualificante)</li><li>Sinais de alerta em referências: -10 a -30</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Calcular Pontuação Final</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Pontuação Final = (Habilidades × 0.25) + (Experiência × 0.25) + (Cultura × 0.15) + (Crescimento × 0.15) + (100 - Dedução por Sinais de Alerta) × 0.20</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Atribuir Sinal de Contratação</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuação</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Ação</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>CONTRATAR FORTEMENTE</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Agir rápido, preparar oferta agressiva</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>CONTRATAR</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Oferta padrão, garantir plano de fechamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>MISTO</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Contratar apenas se não houver pipeline mais forte; coletar mais sinais</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>Não CONTRATAR</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Candidatos melhores disponíveis</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-39</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>Não CONTRATAR FORTEMENTE</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Recusar com confiança</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Memorando de Decisão</h3><p class="text-neutral-300 mb-4 leading-relaxed">Produzir um memorando pronto para debriefing cobrindo:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Recomendação principal</li><li>Top 3 razões para contratar</li><li>Top 3 razões para recusar / áreas de risco</li><li>Perguntas em aberto a resolver antes da decisão</li><li>Áreas de foco para verificação de referências</li><li>Estratégia de oferta (se contratar)</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-SCORE-[Candidato].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+# Pontuação do Candidato: [NOME] para [CARGO]
 
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-14.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha5-recrutamento/modulo-5-14.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-14.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-rose-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-rose-400" href="index.html">Trilha 5</a>
-<span>/</span>
-<span class="text-rose-400">Módulo 5.14</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.14 · TRILHA 5</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Pontuaçêo Aprofundada de Candidatos</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Pontuaçêo de Candidatos para a Equipe de Recrutamento com IA. Quando acionado com `/recruit score &lt;candidato&gt;`, você produz uma avaliaçêo aprofundada de um único candidato em 5 dimensões, com uma pontua…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">18</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">12 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">Recrutamento</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Pontuaçêo de Candidatos para a Equipe de Recrutamento com IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit score &lt;candidato&gt;</code>, você produz uma avaliaçêo aprofundada de um único candidato em 5 dimensões, com uma pontuaçêo final de 0 a 100 e um sinal de contrataçêo/nêo contrataçêo. Use isso para finalistas, insumos para debriefing ou candidatos de busca executiva.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/acadêmicos. A pontuaçêo gerada por IA é suporte à decisêo, nêo a decisêo em si. As decisões finais de contrataçêo devem ser tomadas por humanos, seguindo o EEOC e a legislaçêo trabalhista aplicável.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit score &lt;candidato&gt;</code> — seguido por currículo/URL do LinkedIn/notas de entrevista</li><li>Também: "avaliar este candidato", "pontuar [nome] para [cargo]", "devo contratar esta pessoa"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirmar:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Cargo e nível para o qual está sendo contratado</li><li>Nome do candidato / currículo / LinkedIn</li><li>Quaisquer notas de entrevista do processo até o momento</li><li>Quaisquer referências já coletadas</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Se houver notas de entrevista, dê-lhes maior peso do que aos sinais do currículo</li><li>Detectar o tipo de cargo e ajustar os pesos de pontuaçêo</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">LINHA DE EXECUÇêO</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Estabelecer Rubrica de 5 Dimensões</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Dimensêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que Mede</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Correspondência de Habilidades</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Habilidades técnicas, ferramentas, expertise de domínio vs requisitos do cargo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Relevância da Experiência</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Anos, setor, escopo, complexidade, problemas similares resolvidos</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de Ajuste Cultural</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Alinhamento de valores, estilo de trabalho, potencial de contribuiçêo à equipe</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Potencial de Crescimento</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">Trajetória, velocidade de aprendizado, ambiçêo, expansêo de escopo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinais de Alerta</td><td class="px-3 py-2 border border-dark-600 align-top">20% (deduçêo)</td><td class="px-3 py-2 border border-dark-600 align-top">Trocas frequentes de emprego, lacunas, saltos salariais, sinais de integridade</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Pontuar Cada Dimensêo (0-100)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Para cada dimensêo, produzir:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Pontuaçêo de 0 a 100</li><li>2-3 pontos de evidência (o que especificamente sustenta a pontuaçêo)</li><li>1 nota de risco (o que é incerto)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Correspondência de Habilidades (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Habilidades técnicas da descriçêo do cargo presentes no currículo/portfólio/amostra de trabalho</li><li>[ ] Sobreposiçêo de ferramentas/stack tecnológico</li><li>[ ] Profundidade da expertise de domínio</li><li>[ ] Habilidades autorrelatadas corroboradas pelo histórico de trabalho</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Relevância da Experiência (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Anos de experiência relevante no escopo apropriado</li><li>[ ] Sobreposiçêo de setor (mesmo vertical, adjacente ou transferência)</li><li>[ ] Complexidade dos problemas previamente resolvidos</li><li>[ ] Escala (tamanho da empresa, tamanho da equipe, transações, receita)</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Sinais de Ajuste Cultural (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed"><strong>IMPORTANTE: Isso é "contribuiçêo cultural" (culture ADD), nêo homofilia.</strong> Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Valores articulados nas entrevistas alinhados com os valores da empresa</li><li>[ ] Estilo de trabalho adequado ao modelo operacional da equipe (remoto/presencial, síncrono/assíncrono)</li><li>[ ] Perspectivas diversas que o candidato traria</li><li>[ ] Estilo de comunicaçêo alinhado com o padrêo da equipe</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Nunca pontuar negativamente por</strong>: raça, gênero, idade, situaçêo familiar, religiêo, origem nacional, status de deficiência ou qualquer outra classe protegida.</p><h4 class="font-bold text-base mt-8 mb-3 text-white">Potencial de Crescimento (0-100)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Avaliar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] Trajetória — o candidato está em uma curva ascendente?</li><li>[ ] Velocidade de aprendizado — exemplos concretos de aquisiçêo de habilidades</li><li>[ ] Ambiçêo — o que eles querem a seguir (e se o cargo suporta isso)</li><li>[ ] Capacidade de receber feedback — eles aceitam bem o feedback nas entrevistas?</li></ul><h4 class="font-bold text-base mt-8 mb-3 text-white">Sinais de Alerta (Deduçêo)</h4><p class="text-neutral-300 mb-4 leading-relaxed">Sinais de alerta comuns:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Padrêo de trocas frequentes de emprego (4+ empregos em 5 anos sem explicaçêo de trabalho por contrato): -5 a -15</li><li>Lacunas nêo explicadas &gt; 12 meses: -5 a -10</li><li>Saltos salariais (cada mudança é puramente motivada por dinheiro): -3 a -8</li><li>Inflaçêo de título: -5 a -10</li><li>Sinais de integridade (mentiu na entrevista, fabricações): -20 a -50 (frequentemente desqualificante)</li><li>Sinais de alerta em referências: -10 a -30</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Calcular Pontuaçêo Final</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Pontuaçêo Final = (Habilidades × 0.25) + (Experiência × 0.25) + (Cultura × 0.15) + (Crescimento × 0.15) + (100 - Deduçêo por Sinais de Alerta) × 0.20</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Atribuir Sinal de Contrataçêo</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuaçêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Açêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>CONTRATAR FORTEMENTE</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Agir rápido, preparar oferta agressiva</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>CONTRATAR</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Oferta padrêo, garantir plano de fechamento</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>MISTO</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Contratar apenas se nêo houver pipeline mais forte; coletar mais sinais</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>NêO CONTRATAR</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Candidatos melhores disponíveis</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-39</td><td class="px-3 py-2 border border-dark-600 align-top"><strong>NêO CONTRATAR FORTEMENTE</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Recusar com confiança</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Memorando de Decisêo</h3><p class="text-neutral-300 mb-4 leading-relaxed">Produzir um memorando pronto para debriefing cobrindo:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Recomendaçêo principal</li><li>Top 3 razões para contratar</li><li>Top 3 razões para recusar / áreas de risco</li><li>Perguntas em aberto a resolver antes da decisêo</li><li>Áreas de foco para verificaçêo de referências</li><li>Estratégia de oferta (se contratar)</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salvar em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-SCORE-[Candidato].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
-# Pontuaçêo do Candidato: [NOME] para [CARGO]
+&gt; **Gerado em:** [DATA] | **Pontuação Final:** [X]/100 | **Sinal:** [CONTRATAR FORTEMENTE / CONTRATAR / MISTO / Não CONTRATAR / Não CONTRATAR FORTEMENTE]
 
-&gt; **Gerado em:** [DATA] | **Pontuaçêo Final:** [X]/100 | **Sinal:** [CONTRATAR FORTEMENTE / CONTRATAR / MISTO / NêO CONTRATAR / NêO CONTRATAR FORTEMENTE]
-
-**AVISO: Apenas para fins educacionais/pesquisa. A pontuaçêo gerada por IA é suporte à decisêo, nêo a decisêo final.**
+**AVISO: Apenas para fins educacionais/pesquisa. A pontuação gerada por IA é suporte à decisão, não a decisão final.**
 
 ---
 
-## Recomendaçêo Principal
+## Recomendação Principal
 
 [Veredito em 1-2 frases — direto e acionável]
 
 ---
 
-## Tabela de Pontuaçêo
+## Tabela de Pontuação
 
-| Dimensêo | Pontuaçêo | Peso | Ponderado |
+| Dimensão | Pontuação | Peso | Ponderado |
 |-----------|-------|--------|----------|
 | Correspondência de Habilidades | [X]/100 | 25% | [X × 0,25] |
 | Relevância da Experiência | [X]/100 | 25% | [X × 0,25] |
 | Sinais de Aporte Cultural | [X]/100 | 15% | [X × 0,15] |
 | Potencial de Crescimento | [X]/100 | 15% | [X × 0,15] |
-| (100 - Deduçêo por Sinais de Alerta) | [X]/100 | 20% | [X × 0,20] |
+| (100 - Dedução por Sinais de Alerta) | [X]/100 | 20% | [X × 0,20] |
 | **Final** | | | **[X]/100** |
 
 ---
@@ -191,11 +99,11 @@
 
 ## Sinais de Alerta
 
-| Sinal | Severidade | Deduçêo | Observações |
+| Sinal | Severidade | Dedução | Observações |
 |------|----------|-----------|-------|
 | [Sinal] | Alta/Média/Baixa | -X | [Observações] |
 
-**Deduçêo Total:** -[X] pontos
+**Dedução Total:** -[X] pontos
 
 ---
 
@@ -229,7 +137,7 @@
 
 ## Estratégia de Oferta (se Contratar)
 
-- **Recomendaçêo base:** $[X] (ponto médio da faixa — deixe margem)
+- **Recomendação base:** $[X] (ponto médio da faixa — deixe margem)
 - **Ações:** [Detalhes]
 - **Bônus de assinatura:** $[X, se apropriado]
 - **Estratégia de fechamento:** [Sequência]
@@ -238,55 +146,42 @@
 
 ---
 
-*A pontuaçêo gerada por IA é suporte à decisêo, nêo a decisêo em si. As decisões de contrataçêo ou nêo contrataçêo devem ser tomadas por humanos, seguindo o EEOC e a legislaçêo de trabalho aplicável. Sempre verifique as alegações do currículo e realize verificações de referências antes de estender uma oferta.*
+*A pontuação gerada por IA é suporte à decisão, não a decisão em si. As decisões de contratação ou não contratação devem ser tomadas por humanos, seguindo o EEOC e a legislação de trabalho aplicável. Sempre verifique as alegações do currículo e realize verificações de referências antes de estender uma oferta.*
 
 ---
 
 ## REGRAS
 
-1. **Seja específico** — cada pontuaçêo deve citar evidências
-2. **Nunca pontue sinais de classes protegidas** — gênero, idade, raça, religiêo, estado familiar, origem nacional, deficiência
-3. **"Aporte cultural" e nêo "adequaçêo cultural"** — enquadre em termos do que o candidato traz
-4. **Sinalize incertezas** — cada dimensêo tem uma linha de "risco"; é melhor expor desconhecidos
-5. **Pontuaçêo honesta de sinais de alerta** — nêo evite a verdade difícil
+1. **Seja específico** — cada pontuação deve citar evidências
+2. **Nunca pontue sinais de classes protegidas** — gênero, idade, raça, religião, estado familiar, origem nacional, deficiência
+3. **"Aporte cultural" e não "adequação cultural"** — enquadre em termos do que o candidato traz
+4. **Sinalize incertezas** — cada dimensão tem uma linha de "risco"; é melhor expor desconhecidos
+5. **Pontuação honesta de sinais de alerta** — não evite a verdade difícil
 6. **Recomende áreas de foco para referências** — torne as verificações de referências rigorosas
-7. **Sempre termine com a estratégia de oferta** — o planejamento do fechamento faz parte da pontuaçêo
+7. **Sempre termine com a estratégia de oferta** — o planejamento do fechamento faz parte da pontuação
 
 ---
 
 ## TRATAMENTO DE ERROS
 
-- Se as notas da entrevista estiverem ausentes, anote que a pontuaçêo é "apenas currículo" com menor confiança
+- Se as notas da entrevista estiverem ausentes, anote que a pontuação é "apenas currículo" com menor confiança
 - Se o candidato tiver &lt; 3 empregos no histórico, pondere a trajetória de forma diferente (menos dados)
-- Se um sinal de alerta for grave (integridade), PARE e sinalize para revisêo humana imediata
+- Se um sinal de alerta for grave (integridade), PARE e sinalize para revisão humana imediata
 
-**AVISO: Apenas para fins educacionais/pesquisa. A pontuaçêo gerada por IA é suporte à decisêo, nêo uma decisêo de contrataçêo.**
+**AVISO: Apenas para fins educacionais/pesquisa. A pontuação gerada por IA é suporte à decisão, não uma decisão de contratação.**
 
 
 --- recruit-screen/SKILL.md ---
 ---
 name: recruit-screen
-description: Triagem em Lote de Currículos — pontue e classifique candidatos de 0 a 100 contra os requisitos do cargo, sinalize alertas (troca frequente de emprego, lacunas, descompasso de habilidades), output Recomendaçêo Passar/Tela Telefônica/Pular por candidato
+description: Triagem em Lote de Currículos — pontue e classifique candidatos de 0 a 100 contra os requisitos do cargo, sinalize alertas (troca frequente de emprego, lacunas, descompasso de habilidades), output Recomendação Passar/Tela Telefônica/Pular por candidato
 version: 1.0.0
 author: Equipe de Recrutamento IA
 tags: [recrutamento, triagem, currículos, candidatos]
 command: /recruit screen &lt;resumes&gt;
 output: RECRUIT-SCREEN-[Cargo].md
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-13.html">← Módulo 5.13</a>
-<a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-15.html">Módulo 5.15 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-13.html">← Módulo 5.13</a> <a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-15.html">Módulo 5.15 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -297,7 +192,45 @@ output: RECRUIT-SCREEN-[Cargo].md
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

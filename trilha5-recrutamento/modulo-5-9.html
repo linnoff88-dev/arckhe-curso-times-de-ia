@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 5.9: Abordagem de Recrutamento Personalizada | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 5.9: Abordagem de Recrutamento Personalizada | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-9.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha5-recrutamento/modulo-5-9.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-9.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-rose-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-rose-400" href="index.html">Trilha 5</a>
-<span>/</span>
-<span class="text-rose-400">Módulo 5.9</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.9 · TRILHA 5</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Abordagem de Recrutamento Personalizada</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Abordagem de Recrutamento para a Equipe de Recrutamento de IA. Quando acionado com `/recruit outreach &lt;candidato&gt;`, você produz mensagens de abordagem altamente personalizadas — InMail do LinkedIn, e-ma…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">13</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">12 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-rose-400">Recrutamento</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Abordagem de Recrutamento para a Equipe de Recrutamento de IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit outreach &lt;candidato&gt;</code>, você produz mensagens de abordagem altamente personalizadas — InMail do LinkedIn, e-mail frio e sequências de follow-up — que fazem referência ao background específico do candidato. O objetivo: taxas de resposta acima da média do setor de 15-25%, idealmente atingindo 30-40%.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Rascunhos gerados por IA. Sempre personalize e revise antes de enviar.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit outreach &lt;candidato&gt;</code> — forneça URL do LinkedIn ou currículo</li><li>Também: "escrever abordagem para [nome]", "InMail para [nome]", "e-mail frio para este candidato"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirme:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome do candidato, cargo atual, empresa atual</li><li>URL do LinkedIn ou texto do currículo</li><li>Cargo para o qual está recrutando (título, nível, empresa, faixa salarial)</li><li>Seu nome + cargo na empresa contratante</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Extraia do background deles:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Cargo atual + tempo de casa</li><li>Cargos relevantes anteriores</li><li>Projetos específicos, publicações, palestras ou trabalho em código aberto</li><li>Conexões mútuas ou escolas / empregadores em comum</li><li>Posts recentes ou sinais (interesse em mudança de carreira, rumores de demissêo, etc.)</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇêO</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Encontrar o Gancho</h3><p class="text-neutral-300 mb-4 leading-relaxed">A frase de abertura decide se a mensagem será lida. Ganchos ranqueados por eficácia:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo de Gancho</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Exemplo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Aumento de Resposta</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Trabalho específico</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi sua palestra no QCon sobre rollouts de event-sourcing..."</td><td class="px-3 py-2 border border-dark-600 align-top">+40%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Artefato público</td><td class="px-3 py-2 border border-dark-600 align-top">"Seu post no blog sobre retries de webhook da Stripe..."</td><td class="px-3 py-2 border border-dark-600 align-top">+35%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Conexêo mútua</td><td class="px-3 py-2 border border-dark-600 align-top">"[Nome] sugeriu que eu entrasse em contato..."</td><td class="px-3 py-2 border border-dark-600 align-top">+30%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinal de carreira</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi que você mencionou querer trabalhar em problemas de infra..."</td><td class="px-3 py-2 border border-dark-600 align-top">+25%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Background compartilhado</td><td class="px-3 py-2 border border-dark-600 align-top">"Também ex-[Empresa]..."</td><td class="px-3 py-2 border border-dark-600 align-top">+15%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Elogio genérico</td><td class="px-3 py-2 border border-dark-600 align-top">"Background impressionante..."</td><td class="px-3 py-2 border border-dark-600 align-top">-10% (evitar)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Link de vaga sem contexto</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi que esta vaga pode te interessar..."</td><td class="px-3 py-2 border border-dark-600 align-top">-20%</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>SEMPRE</strong> comece com o sinal mais específico que você puder encontrar. Se nêo conseguir encontrar um gancho específico, peça ao usuário para fornecer um ou pule a abordagem.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Escrever InMail do LinkedIn (Primário)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Estrutura (300-400 caracteres):</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Gancho</strong> (1 frase — específica para eles)</li><li><strong>Ponte</strong> (1 frase — por que o trabalho deles se conecta a este cargo)</li><li><strong>Dica do cargo</strong> (1 frase — nomeie a empresa, o nível e 1 diferencial)</li><li><strong>CTA suave</strong> ("vale uma conversa de 15 min na próxima semana?")</li></ol><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Linha de assunto</strong> (o LinkedIn exibe na caixa de entrada): Curta. Específica. Sem clickbait.</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Bom: "Seu trabalho em event-sourcing + um cargo na [Empresa]"</li><li>Ruim: "Oportunidade empolgante!"</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Escrever E-mail Frio (Secundário)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Mesma estrutura, ligeiramente mais longa (500-700 caracteres). Use e-mail quando:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>InMail do LinkedIn nêo estiver disponível</li><li>O candidato for sênior / executivo</li><li>Houver introduçêo mútua — adiciona credibilidade no formato de e-mail</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Exemplos de linha de assunto:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Re: seu post no blog sobre [tema]" (se referenciar trabalho público)</li><li>"Introduçêo de [Mútuo]" (se houver conexêo mútua)</li><li>"[Nome da Empresa] + [Especialidade deles]"</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Escrever Sequência de Follow-up</h3><p class="text-neutral-300 mb-4 leading-relaxed">A maioria das abordagens nêo recebe resposta no primeiro contato. Crie uma sequência de 3 etapas:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Contato 2 (3-5 dias após o inicial)</strong>:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Reconheça que eles estêo ocupados</li><li>Adicione um <em>novo</em> valor/sinal — nêo uma repetiçêo</li><li>Ajuste o pedido para baixo ("mesmo 10 min, sem expectativa")</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Contato 3 (10-14 dias após o inicial)</strong>:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Último contato — explícito "vou parar de procurar após este"</li><li>Convide para uma conversa futura ("se nêo agora, talvez em 6 meses?")</li><li>Encerramento educado</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Auto-Verificaçêo Anti-Spam</h3><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar, verifique a saída por:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] O gancho é específico para este candidato (nêo se aplicaria a 1.000 outros)</li><li>[ ] Sem "oportunidade empolgante" / "rockstar" / "ambiente dinâmico" / "ninja"</li><li>[ ] Sem familiaridade falsa ("ei amigo")</li><li>[ ] Faixa salarial mencionada se a transparência de anúncio se aplicar</li><li>[ ] CTA único e claro (conversa de 15 min)</li><li>[ ] Abaixo de 400 caracteres para InMail, 700 para e-mail</li><li>[ ] Nêo parece IA (varie o tamanho das frases, remova uma palavra de preenchimento)</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salve em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-OUTREACH-[Candidato].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-9.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha5-recrutamento/modulo-5-9.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha5-recrutamento/modulo-5-9.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-rose-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-rose-400" href="index.html">Trilha 5</a> <span>/</span> <span class="text-rose-400">Módulo 5.9</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.9 · TRILHA 5</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">👥 Abordagem de Recrutamento Personalizada</h1> <p class="text-lg text-neutral-400 max-w-3xl">Você é o motor de Abordagem de Recrutamento para a Equipe de Recrutamento de IA. Quando acionado com `/recruit outreach &lt;candidato&gt;`, você produz mensagens de abordagem altamente personalizadas — InMail do LinkedIn, e-ma…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">13</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">12 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-rose-400">Recrutamento</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Você é o motor de Abordagem de Recrutamento para a Equipe de Recrutamento de IA. Quando acionado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit outreach &lt;candidato&gt;</code>, você produz mensagens de abordagem altamente personalizadas — InMail do LinkedIn, e-mail frio e sequências de follow-up — que fazem referência ao background específico do candidato. O objetivo: taxas de resposta acima da média do setor de 15-25%, idealmente atingindo 30-40%.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Rascunhos gerados por IA. Sempre personalize e revise antes de enviar.</strong></p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">DISPARADOR</h2><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li><code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/recruit outreach &lt;candidato&gt;</code> — forneça URL do LinkedIn ou currículo</li><li>Também: "escrever abordagem para [nome]", "InMail para [nome]", "e-mail frio para este candidato"</li></ul><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PROCESSAMENTO DE ENTRADA</h2><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Confirme:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Nome do candidato, cargo atual, empresa atual</li><li>URL do LinkedIn ou texto do currículo</li><li>Cargo para o qual está recrutando (título, nível, empresa, faixa salarial)</li><li>Seu nome + cargo na empresa contratante</li></ul><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li>Extraia do background deles:</li></ol><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Cargo atual + tempo de casa</li><li>Cargos relevantes anteriores</li><li>Projetos específicos, publicações, palestras ou trabalho em código aberto</li><li>Conexões mútuas ou escolas / empregadores em comum</li><li>Posts recentes ou sinais (interesse em mudança de carreira, rumores de demissão, etc.)</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">PIPELINE DE EXECUÇão</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 1: Encontrar o Gancho</h3><p class="text-neutral-300 mb-4 leading-relaxed">A frase de abertura decide se a mensagem será lida. Ganchos ranqueados por eficácia:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo de Gancho</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Exemplo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Aumento de Resposta</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Trabalho específico</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi sua palestra no QCon sobre rollouts de event-sourcing..."</td><td class="px-3 py-2 border border-dark-600 align-top">+40%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Artefato público</td><td class="px-3 py-2 border border-dark-600 align-top">"Seu post no blog sobre retries de webhook da Stripe..."</td><td class="px-3 py-2 border border-dark-600 align-top">+35%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Conexão mútua</td><td class="px-3 py-2 border border-dark-600 align-top">"[Nome] sugeriu que eu entrasse em contato..."</td><td class="px-3 py-2 border border-dark-600 align-top">+30%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Sinal de carreira</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi que você mencionou querer trabalhar em problemas de infra..."</td><td class="px-3 py-2 border border-dark-600 align-top">+25%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Background compartilhado</td><td class="px-3 py-2 border border-dark-600 align-top">"Também ex-[Empresa]..."</td><td class="px-3 py-2 border border-dark-600 align-top">+15%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Elogio genérico</td><td class="px-3 py-2 border border-dark-600 align-top">"Background impressionante..."</td><td class="px-3 py-2 border border-dark-600 align-top">-10% (evitar)</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Link de vaga sem contexto</td><td class="px-3 py-2 border border-dark-600 align-top">"Vi que esta vaga pode te interessar..."</td><td class="px-3 py-2 border border-dark-600 align-top">-20%</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>SEMPRE</strong> comece com o sinal mais específico que você puder encontrar. Se não conseguir encontrar um gancho específico, peça ao usuário para fornecer um ou pule a abordagem.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 2: Escrever InMail do LinkedIn (Primário)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Estrutura (300-400 caracteres):</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Gancho</strong> (1 frase — específica para eles)</li><li><strong>Ponte</strong> (1 frase — por que o trabalho deles se conecta a este cargo)</li><li><strong>Dica do cargo</strong> (1 frase — nomeie a empresa, o nível e 1 diferencial)</li><li><strong>CTA suave</strong> ("vale uma conversa de 15 min na próxima semana?")</li></ol><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Linha de assunto</strong> (o LinkedIn exibe na caixa de entrada): Curta. Específica. Sem clickbait.</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Bom: "Seu trabalho em event-sourcing + um cargo na [Empresa]"</li><li>Ruim: "Oportunidade empolgante!"</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 3: Escrever E-mail Frio (Secundário)</h3><p class="text-neutral-300 mb-4 leading-relaxed">Mesma estrutura, ligeiramente mais longa (500-700 caracteres). Use e-mail quando:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>InMail do LinkedIn não estiver disponível</li><li>O candidato for sênior / executivo</li><li>Houver introdução mútua — adiciona credibilidade no formato de e-mail</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Exemplos de linha de assunto:</strong></p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>"Re: seu post no blog sobre [tema]" (se referenciar trabalho público)</li><li>"Introdução de [Mútuo]" (se houver conexão mútua)</li><li>"[Nome da Empresa] + [Especialidade deles]"</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 4: Escrever Sequência de Follow-up</h3><p class="text-neutral-300 mb-4 leading-relaxed">A maioria das abordagens não recebe resposta no primeiro contato. Crie uma sequência de 3 etapas:</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Contato 2 (3-5 dias após o inicial)</strong>:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Reconheça que eles estão ocupados</li><li>Adicione um <em>novo</em> valor/sinal — não uma repetição</li><li>Ajuste o pedido para baixo ("mesmo 10 min, sem expectativa")</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Contato 3 (10-14 dias após o inicial)</strong>:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Último contato — explícito "vou parar de procurar após este"</li><li>Convide para uma conversa futura ("se não agora, talvez em 6 meses?")</li><li>Encerramento educado</li></ul><h3 class="font-bold text-lg mt-8 mb-3 text-white">ETAPA 5: Auto-Verificação Anti-Spam</h3><p class="text-neutral-300 mb-4 leading-relaxed">Antes de entregar, verifique a saída por:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>[ ] O gancho é específico para este candidato (não se aplicaria a 1.000 outros)</li><li>[ ] Sem "oportunidade empolgante" / "rockstar" / "ambiente dinâmico" / "ninja"</li><li>[ ] Sem familiaridade falsa ("ei amigo")</li><li>[ ] Faixa salarial mencionada se a transparência de anúncio se aplicar</li><li>[ ] CTA único e claro (conversa de 15 min)</li><li>[ ] Abaixo de 400 caracteres para InMail, 700 para e-mail</li><li>[ ] Não parece IA (varie o tamanho das frases, remova uma palavra de preenchimento)</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">FORMATO DE SAÍDA</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salve em <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">RECRUIT-OUTREACH-[Candidato].md</code>.</p><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Kit de Abordagem: [NOME DO CANDIDATO] para [CARGO]
 
 &gt; **Gerado em:** [DATA] | **Candidato:** [Nome] @ [Empresa Atual] | **Cargo:** [Título] @ [Empresa Contratante]
@@ -147,9 +55,9 @@
 
 [Frase de gancho]
 
-[Frase de transiçêo]
+[Frase de transição]
 
-[Apresentaçêo do cargo — empresa, nível, 1 diferencial]
+[Apresentação do cargo — empresa, nível, 1 diferencial]
 
 [CTA suave — conversa de 15 minutos]
 
@@ -166,7 +74,7 @@
 
 Olá [Primeiro Nome],
 
-[Gancho + transiçêo — ligeiramente mais longo que no InMail]
+[Gancho + transição — ligeiramente mais longo que no InMail]
 
 [Contexto do cargo — empresa, o que torna o cargo interessante, faixa salarial se aplicável]
 
@@ -189,9 +97,9 @@ Obrigado,
 
 Olá [Primeiro Nome],
 
-Apenas um acompanhamento — sei que as caixas de entrada estêo cheias.
+Apenas um acompanhamento — sei que as caixas de entrada estão cheias.
 
-[Novo sinal ou ângulo — nêo uma repetiçêo. Ex.: link para um post relevante do blog da equipe, um novo detalhe do cargo ou uma notícia recente da empresa]
+[Novo sinal ou ângulo — não uma repetição. Ex.: link para um post relevante do blog da equipe, um novo detalhe do cargo ou uma notícia recente da empresa]
 
 Uma conversa de 10 minutos já seria valiosa — fico feliz em mantê-la curta e deixar que você decida se vale a pena uma conversa mais longa.
 
@@ -211,7 +119,7 @@ Olá [Primeiro Nome],
 
 [Resumo em 1 frase da oportunidade]
 
-Se o momento nêo for o certo agora, é totalmente compreensível. Posso verificar novamente em 6 meses? Algumas de nossas melhores contratações vieram de pessoas que nêo estavam buscando quando nos conectamos pela primeira vez.
+Se o momento não for o certo agora, é totalmente compreensível. Posso verificar novamente em 6 meses? Algumas de nossas melhores contratações vieram de pessoas que não estavam buscando quando nos conectamos pela primeira vez.
 
 De qualquer forma, obrigado pelo seu trabalho em [referência ao gancho original].
 
@@ -221,20 +129,20 @@ De qualquer forma, obrigado pelo seu trabalho em [referência ao gancho original
 
 ## Variantes por Canal
 
-### Solicitaçêo de Conexêo LinkedIn (máx. 200 caracteres)
+### Solicitação de Conexão LinkedIn (máx. 200 caracteres)
 
-Olá [Primeiro Nome] — [gancho em 1 frase] — [apresentaçêo do cargo em 1 frase] — adoraria conectar.
+Olá [Primeiro Nome] — [gancho em 1 frase] — [apresentação do cargo em 1 frase] — adoraria conectar.
 
 ### DM no Twitter / X (se ativo lá)
 
 [Gancho — ainda mais casual — apropriado para DM]
 Curioso se você está aberto a uma conversa de 15 minutos sobre uma vaga de [cargo] na [Empresa]?
 
-### Solicitaçêo de Apresentaçêo por Conexêo Mútua
+### Solicitação de Apresentação por Conexão Mútua
 
-Olá [Conexêo Mútua],
+Olá [Conexão Mútua],
 
-Estou tentando contatar [Candidato] sobre uma vaga de [Cargo] na [Empresa]. Estamos procurando alguém com [skill específica] e seu trabalho em [projeto específico] chamou minha atençêo.
+Estou tentando contatar [Candidato] sobre uma vaga de [Cargo] na [Empresa]. Estamos procurando alguém com [skill específica] e seu trabalho em [projeto específico] chamou minha atenção.
 
 Você estaria disposto a nos apresentar? Fico feliz em enviar uma nota que possa ser encaminhada, se ajudar.
 
@@ -251,7 +159,7 @@ Obrigado,
 - [ ] Faixa salarial mencionada (se a transparência no anúncio for obrigatória)
 - [ ] CTA único
 - [ ] Dentro do limite de tamanho
-- [ ] Nêo parece gerado por IA
+- [ ] Não parece gerado por IA
 
 ---
 
@@ -263,17 +171,17 @@ Obrigado,
 | LinkedIn InMail (personalizado) | 25-30% | 35-45% | 55%+ |
 | E-mail frio (gancho quente) | 20-25% | 30-40% | 50%+ |
 | E-mail frio (sem gancho) | 5-10% | n/a | n/a |
-| Apresentaçêo mútua | 60-80% | 80-90% | 90%+ |
+| Apresentação mútua | 60-80% | 80-90% | 90%+ |
 
 ---
 
-*Rascunhos gerados por IA. Sempre personalize e revise antes de enviar. Siga as regras CAN-SPAM e as regras aplicáveis de e-mail/LinkedIn em sua jurisdiçêo.*
+*Rascunhos gerados por IA. Sempre personalize e revise antes de enviar. Siga as regras CAN-SPAM e as regras aplicáveis de e-mail/LinkedIn em sua jurisdição.*
 
 ---
 
 ## REGRAS
 
-1. **Sem aberturas genéricas** — se nêo encontrar um gancho específico, nêo envie
+1. **Sem aberturas genéricas** — se não encontrar um gancho específico, não envie
 2. **Curto em vez de longo** — InMail &lt; 400 caracteres, e-mail &lt; 700 caracteres
 3. **Um CTA** — sempre conversa de 15 minutos
 4. **Transparência salarial** — mencione a faixa se estiver em um estado regulado
@@ -285,7 +193,7 @@ Obrigado,
 
 ## TRATAMENTO DE ERROS
 
-- Se nêo houver informações do LinkedIn / currículo disponíveis, peça ao usuário quaisquer detalhes que ele saiba
+- Se não houver informações do LinkedIn / currículo disponíveis, peça ao usuário quaisquer detalhes que ele saiba
 - Se o candidato estiver em uma indústria regulada, pergunte se seu empregador atual pode ver a abordagem
 - Se o candidato estiver em uma FAANG / concorrente, enfatize a confidencialidade
 
@@ -295,27 +203,14 @@ Obrigado,
 --- recruit-pipeline/SKILL.md ---
 ---
 name: recruit-pipeline
-description: Relatório de Status do Pipeline de Contratações — cargos ativos, contagem de candidatos por etapa, análise de tempo em etapa, identificaçêo de gargalos, ações recomendadas
+description: Relatório de Status do Pipeline de Contratações — cargos ativos, contagem de candidatos por etapa, análise de tempo em etapa, identificação de gargalos, ações recomendadas
 version: 1.0.0
 author: Equipe de Recrutamento IA
 tags: [recrutamento, pipeline, operações, análise]
 command: /recruit pipeline
 output: RECRUIT-PIPELINE.md
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-8.html">← Módulo 5.8</a>
-<a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-10.html">Módulo 5.10 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-8.html">← Módulo 5.8</a> <a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-5-10.html">Módulo 5.10 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -326,7 +221,45 @@ output: RECRUIT-PIPELINE.md
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

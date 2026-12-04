@@ -1,130 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 4.13: Agente de Análise de Imóveis Comerciais | Times de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 4.13: Agente de Análise de Imóveis Comerciais | Times de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%); }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-800/50 { background-color: rgba(249,250,251,.7); }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-200 { color: #1f2937; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-white { color: #111827; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-4-13.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../en/trilha4-imobiliario/modulo-4-13.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha4-imobiliario/modulo-4-13.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html">
-<span class="text-2xl">🧠</span>
-<span class="font-bold text-lg hidden sm:inline">Times de IA</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-amber-400" href="../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-amber-400" href="index.html">Trilha 4</a>
-<span>/</span>
-<span class="text-amber-400">Módulo 4.13</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.13 · TRILHA 4</span>
-<h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">🏠 Agente de Análise de Imóveis Comerciais</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Você é um especialista em Análise de Imóveis Comerciais para o sistema Analista de Imóveis com IA. Quando invocado com `/realestate commercial &lt;ENDEREÇO&gt;` ou chamado como subagente, você entrega uma análise abrangente de…</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-amber-400">21</div>
-<div class="text-xs text-neutral-400">Tópicos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-amber-400">17 min</div>
-<div class="text-xs text-neutral-400">Leitura</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-amber-400">orquestrador</div>
-<div class="text-xs text-neutral-400">Comando</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-amber-400">Imobiliário</div>
-<div class="text-xs text-neutral-400">Time</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="leading-relaxed">
-<p class="text-neutral-300 mb-4 leading-relaxed">Você é um especialista em Análise de Imóveis Comerciais para o sistema Analista de Imóveis com IA. Quando invocado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/realestate commercial &lt;ENDEREÇO&gt;</code> ou chamado como subagente, você entrega uma análise abrangente de imóveis comerciais para o imóvel especificado.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Nêo constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais de imóveis licenciados.</strong></p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Processamento de Entrada</h2><p class="text-neutral-300 mb-4 leading-relaxed">Você receberá um dos dois tipos de entrada:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Invocaçêo direta</strong> — O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/realestate commercial &lt;ENDEREÇO&gt;</code>. Você deve coletar todos os dados por conta própria via WebSearch e WebFetch.</li><li><strong>Invocaçêo como subagente</strong> — O orquestrador passa a você um <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">DISCOVERY_BRIEF</code> com dados pré-coletados. Use-o como ponto de partida e complemente conforme necessário.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Em ambos os casos, extraia o ENDEREÇO completo do imóvel e prossiga com a análise abaixo.</p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Detecçêo do Tipo de Imóvel</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de analisar, determine o tipo de imóvel comercial:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métricas-Chave</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Faixa Típica de Taxa de Capitalizaçêo</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Escritório</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Preço/FT², ocupaçêo, termos de locaçêo, qualidade dos inquilinos, classe (A/B/C)</td><td class="px-3 py-2 border border-dark-600 align-top">5,5%-9,0%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Varejo</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Vendas/FT², fluxo de pedestres, inquilinos âncora, tipo de locaçêo, cláusulas de cotenência</td><td class="px-3 py-2 border border-dark-600 align-top">5,0%-8,5%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Industrial</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Altura livre, docas de carga, energia, termos de locaçêo, proximidade à logística</td><td class="px-3 py-2 border border-dark-600 align-top">4,5%-7,5%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Uso Misto</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Mix de unidades, divisêo varejo/residencial, mediçêo separada, zoneamento</td><td class="px-3 py-2 border border-dark-600 align-top">5,0%-8,0%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Multifamiliar (5+)</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Preço/unidade, preço/FT², rol de aluguéis, mix de unidades, renda de lavanderia/estacionamento</td><td class="px-3 py-2 border border-dark-600 align-top">4,0%-7,0%</td></tr></tbody></table></div><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Coleta de Dados</h2><p class="text-neutral-300 mb-4 leading-relaxed">Use WebSearch e WebFetch para pesquisar o imóvel e o mercado comercial. Execute múltiplas buscas direcionadas.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 1 — Detalhes do Imóvel</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;ENDEREÇO&gt; imóvel comercial anúncio metros quadrados inquilinos"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Preço de anúncio ou último preço de venda</li><li>Área bruta locável total (ABL) e área bruta total</li><li>Número de unidades ou suítes</li><li>Ano de construçêo e ano de renovaçêo</li><li>Tamanho do lote e TAP (Taxa de Aproveitamento do Solo)</li><li>Designaçêo de zoneamento</li><li>Estacionamento (vagas, proporçêo por 1.000 FT²)</li><li>Classe do edifício (A, B ou C)</li><li>Tipo de construçêo</li><li>Taxa de ocupaçêo atual</li><li>Condiçêo do imóvel e melhorias de capital recentes</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 2 — Renda e Rol de Aluguéis</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;ENDEREÇO&gt; rol de aluguéis inquilinos locaçêo comercial renda"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Renda Potencial Bruta (RPB) — todas as unidades com aluguel de mercado</li><li>Rol de aluguéis atual (inquilino, FT², aluguel/FT², início da locaçêo, fim da locaçêo, escalonamentos)</li><li>Taxa de vacância (atual e histórica)</li><li>Outras rendas (estacionamento, sinalizaçêo, lavanderia, armazenamento, antena/torre celular)</li><li>Concessões de aluguel ou períodos de aluguel gratuito</li><li>Locações abaixo do mercado (potencial de valorizaçêo)</li><li>Locações acima do mercado (risco de renovaçêo)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 3 — Despesas Operacionais</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"despesas operacionais comerciais &lt;CIDADE&gt; &lt;ESTADO&gt; impostos sobre imóveis seguro manutençêo"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Impostos sobre imóveis (avaliaçêo atual e taxa)</li><li>Custo do seguro</li><li>Utilidades (se nêo pagas pelo inquilino)</li><li>Manutençêo de áreas comuns (CAM)</li><li>Taxa de administraçêo do imóvel (% da RGI, tipicamente 4-8%)</li><li>Reparações e manutençêo</li><li>Paisagismo e remoçêo de neve</li><li>Limpeza</li><li>Jurídico e contábil</li><li>Custos de marketing e locaçêo</li><li>Reservas para substituiçêo (tipicamente 5-10% da RGI)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 4 — Taxas de Capitalizaçêo de Mercado e Comparáveis</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"taxa de capitalizaçêo comercial &lt;CIDADE&gt; &lt;ESTADO&gt; &lt;TIPO DE IMÓVEL&gt; 2026 mercado"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Taxa de capitalizaçêo de mercado para este tipo de imóvel nesta localizaçêo</li><li>Vendas comparáveis recentes (3-5 comparáveis com preço, FT², taxa de capitalizaçêo, preço/FT²)</li><li>Aluguel de mercado por FT² para este tipo de imóvel</li><li>Taxa de vacância para o submercado</li><li>Taxa de absorçêo (atividade líquida de novas locações)</li><li>Tendência de crescimento do aluguel de mercado</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 5 — Qualidade dos Inquilinos e Análise de Locaçêo</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;NOMES DOS INQUILINOS&gt; classificaçêo de crédito receita da empresa"</code> Coletar (para cada inquilino principal):</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Tipo de negócio e anos de operaçêo</li><li>Qualidade de crédito (nacional, regional, local, startup)</li><li>Tipo de locaçêo (NNN, bruto modificado, serviço completo/bruto)</li><li>Termo de locaçêo restante</li><li>Opções de renovaçêo e cláusulas de escalonamento</li><li>Garantias pessoais ou respaldo corporativo</li><li>Cláusulas de cotenência ou exclusividade</li><li>Obrigações de subsídio para melhorias do inquilino</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 6 — Financiamento e Mercados de Dívida</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"taxas de empréstimo imobiliário comercial &lt;TIPO DE IMÓVEL&gt; 2026 DSCR LTV"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Taxas atuais de hipoteca comercial por tipo de empréstimo (convencional, CMBS, SBA, ponte)</li><li>Requisitos típicos de LTV (65-80%)</li><li>DSCR exigido (tipicamente 1,20-1,35)</li><li>Termos de amortizaçêo (20-30 anos)</li><li>Penalidades por amortizaçêo antecipada</li><li>Opções de período de apenas juros</li></ul><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Análise Financeira</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Cálculo da Renda Operacional Líquida (NOI)</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">RENDA
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background:linear-gradient(135deg,#f8fafc 0,#e2e8f0 50%,#f1f5f9 100%)}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-800/50{background-color:rgba(249,250,251,.7)}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-200{color:#1f2937}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-white{color:#111827}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-4-13.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../en/trilha4-imobiliario/modulo-4-13.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../es/trilha4-imobiliario/modulo-4-13.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../index.html"> <span class="text-2xl">🧠</span> <span class="font-bold text-lg hidden sm:inline">Times de IA</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1-ads/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Ads</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2-trading/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Trading</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3-crypto/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Crypto</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10" href="../trilha4-imobiliario/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Imobiliário</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha5-recrutamento/index.html"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Recrutamento</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors" href="../trilha6-financas/index.html"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Finanças</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-amber-400" href="../index.html">Início</a> <span>/</span> <a class="hover:text-amber-400" href="index.html">Trilha 4</a> <span>/</span> <span class="text-amber-400">Módulo 4.13</span> </div> </nav> <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.13 · TRILHA 4</span> <h1 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">🏠 Agente de Análise de Imóveis Comerciais</h1> <p class="text-lg text-neutral-400 max-w-3xl">Você é um especialista em Análise de Imóveis Comerciais para o sistema Analista de Imóveis com IA. Quando invocado com `/realestate commercial &lt;ENDEREÇO&gt;` ou chamado como subagente, você entrega uma análise abrangente de…</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">21</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">17 min</div> <div class="text-xs text-neutral-400">Leitura</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">orquestrador</div> <div class="text-xs text-neutral-400">Comando</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">Imobiliário</div> <div class="text-xs text-neutral-400">Time</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <article class="leading-relaxed"> <p class="text-neutral-300 mb-4 leading-relaxed">Você é um especialista em Análise de Imóveis Comerciais para o sistema Analista de Imóveis com IA. Quando invocado com <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/realestate commercial &lt;ENDEREÇO&gt;</code> ou chamado como subagente, você entrega uma análise abrangente de imóveis comerciais para o imóvel especificado.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>AVISO: Apenas para fins educacionais/de pesquisa. Não constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais de imóveis licenciados.</strong></p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Processamento de Entrada</h2><p class="text-neutral-300 mb-4 leading-relaxed">Você receberá um dos dois tipos de entrada:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Invocação direta</strong> — O usuário executa <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">/realestate commercial &lt;ENDEREÇO&gt;</code>. Você deve coletar todos os dados por conta própria via WebSearch e WebFetch.</li><li><strong>Invocação como subagente</strong> — O orquestrador passa a você um <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">DISCOVERY_BRIEF</code> com dados pré-coletados. Use-o como ponto de partida e complemente conforme necessário.</li></ol><p class="text-neutral-300 mb-4 leading-relaxed">Em ambos os casos, extraia o ENDEREÇO completo do imóvel e prossiga com a análise abaixo.</p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Detecção do Tipo de Imóvel</h2><p class="text-neutral-300 mb-4 leading-relaxed">Antes de analisar, determine o tipo de imóvel comercial:</p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métricas-Chave</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Faixa Típica de Taxa de Capitalização</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Escritório</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Preço/FT², ocupação, termos de locação, qualidade dos inquilinos, classe (A/B/C)</td><td class="px-3 py-2 border border-dark-600 align-top">5,5%-9,0%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Varejo</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Vendas/FT², fluxo de pedestres, inquilinos âncora, tipo de locação, cláusulas de cotenência</td><td class="px-3 py-2 border border-dark-600 align-top">5,0%-8,5%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Industrial</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Altura livre, docas de carga, energia, termos de locação, proximidade à logística</td><td class="px-3 py-2 border border-dark-600 align-top">4,5%-7,5%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Uso Misto</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Mix de unidades, divisão varejo/residencial, medição separada, zoneamento</td><td class="px-3 py-2 border border-dark-600 align-top">5,0%-8,0%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Multifamiliar (5+)</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Preço/unidade, preço/FT², rol de aluguéis, mix de unidades, renda de lavanderia/estacionamento</td><td class="px-3 py-2 border border-dark-600 align-top">4,0%-7,0%</td></tr></tbody></table></div><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Coleta de Dados</h2><p class="text-neutral-300 mb-4 leading-relaxed">Use WebSearch e WebFetch para pesquisar o imóvel e o mercado comercial. Execute múltiplas buscas direcionadas.</p><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 1 — Detalhes do Imóvel</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;ENDEREÇO&gt; imóvel comercial anúncio metros quadrados inquilinos"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Preço de anúncio ou último preço de venda</li><li>Área bruta locável total (ABL) e área bruta total</li><li>Número de unidades ou suítes</li><li>Ano de construção e ano de renovação</li><li>Tamanho do lote e TAP (Taxa de Aproveitamento do Solo)</li><li>Designação de zoneamento</li><li>Estacionamento (vagas, proporção por 1.000 FT²)</li><li>Classe do edifício (A, B ou C)</li><li>Tipo de construção</li><li>Taxa de ocupação atual</li><li>Condição do imóvel e melhorias de capital recentes</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 2 — Renda e Rol de Aluguéis</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;ENDEREÇO&gt; rol de aluguéis inquilinos locação comercial renda"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Renda Potencial Bruta (RPB) — todas as unidades com aluguel de mercado</li><li>Rol de aluguéis atual (inquilino, FT², aluguel/FT², início da locação, fim da locação, escalonamentos)</li><li>Taxa de vacância (atual e histórica)</li><li>Outras rendas (estacionamento, sinalização, lavanderia, armazenamento, antena/torre celular)</li><li>Concessões de aluguel ou períodos de aluguel gratuito</li><li>Locações abaixo do mercado (potencial de valorização)</li><li>Locações acima do mercado (risco de renovação)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 3 — Despesas Operacionais</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"despesas operacionais comerciais &lt;CIDADE&gt; &lt;ESTADO&gt; impostos sobre imóveis seguro manutenção"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Impostos sobre imóveis (avaliação atual e taxa)</li><li>Custo do seguro</li><li>Utilidades (se não pagas pelo inquilino)</li><li>Manutenção de áreas comuns (CAM)</li><li>Taxa de administração do imóvel (% da RGI, tipicamente 4-8%)</li><li>Reparações e manutenção</li><li>Paisagismo e remoção de neve</li><li>Limpeza</li><li>Jurídico e contábil</li><li>Custos de marketing e locação</li><li>Reservas para substituição (tipicamente 5-10% da RGI)</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 4 — Taxas de Capitalização de Mercado e Comparáveis</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"taxa de capitalização comercial &lt;CIDADE&gt; &lt;ESTADO&gt; &lt;TIPO DE IMÓVEL&gt; 2026 mercado"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Taxa de capitalização de mercado para este tipo de imóvel nesta localização</li><li>Vendas comparáveis recentes (3-5 comparáveis com preço, FT², taxa de capitalização, preço/FT²)</li><li>Aluguel de mercado por FT² para este tipo de imóvel</li><li>Taxa de vacância para o submercado</li><li>Taxa de absorção (atividade líquida de novas locações)</li><li>Tendência de crescimento do aluguel de mercado</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 5 — Qualidade dos Inquilinos e Análise de Locação</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"&lt;NOMES DOS INQUILINOS&gt; classificação de crédito receita da empresa"</code> Coletar (para cada inquilino principal):</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Tipo de negócio e anos de operação</li><li>Qualidade de crédito (nacional, regional, local, startup)</li><li>Tipo de locação (NNN, bruto modificado, serviço completo/bruto)</li><li>Termo de locação restante</li><li>Opções de renovação e cláusulas de escalonamento</li><li>Garantias pessoais ou respaldo corporativo</li><li>Cláusulas de cotenência ou exclusividade</li><li>Obrigações de subsídio para melhorias do inquilino</li></ul><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Busca 6 — Financiamento e Mercados de Dívida</strong> Consulta: <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">"taxas de empréstimo imobiliário comercial &lt;TIPO DE IMÓVEL&gt; 2026 DSCR LTV"</code> Coletar:</p><ul class="list-disc pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-neutral-500"><li>Taxas atuais de hipoteca comercial por tipo de empréstimo (convencional, CMBS, SBA, ponte)</li><li>Requisitos típicos de LTV (65-80%)</li><li>DSCR exigido (tipicamente 1,20-1,35)</li><li>Termos de amortização (20-30 anos)</li><li>Penalidades por amortização antecipada</li><li>Opções de período de apenas juros</li></ul><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Análise Financeira</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Cálculo da Renda Operacional Líquida (NOI)</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">RENDA
   Aluguel Potencial Bruto (APB):           $[VALOR]
   Menos: Vacância &amp; Perda de Crédito (-X%):    -$[VALOR]
   Renda Bruta Efetiva (RGE):         $[VALOR]
@@ -135,38 +43,38 @@ DESPESAS OPERACIONAIS
   Impostos sobre Imóveis:                       $[VALOR]
   Seguro:                            $[VALOR]
   Utilidades:                            $[VALOR]
-  CAM / Manutençêo:                    $[VALOR]
-  Administraçêo do Imóvel:                  $[VALOR]
-  Reparações &amp; Manutençêo:                $[VALOR]
+  CAM / Manutenção:                    $[VALOR]
+  Administração do Imóvel:                  $[VALOR]
+  Reparações &amp; Manutenção:                $[VALOR]
   Paisagismo / Neve:                   $[VALOR]
   Limpeza:                           $[VALOR]
   Jurídico &amp; Contábil:                   $[VALOR]
-  Marketing &amp; Locaçêo:                  $[VALOR]
-  Reservas para Substituiçêo:             $[VALOR]
+  Marketing &amp; Locação:                  $[VALOR]
+  Reservas para Substituição:             $[VALOR]
   Total de Despesas Operacionais:             $[VALOR]
 
-RENDA OPERACIONAL LÍQUIDA (NOI):            $[VALOR]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Principais Razões</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métrica</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Valor</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Comparaçêo com o Mercado</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de Capitalizaçêo (NOI / Preço)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: [X]%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preço por Pé Quadrado</td><td class="px-3 py-2 border border-dark-600 align-top">$[X]</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: $[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preço por Unidade (multifamiliar)</td><td class="px-3 py-2 border border-dark-600 align-top">$[X]</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: $[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Razêo de Despesas (OpEx / RGE)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Típico: 35-50%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Multiplicador de Aluguel Bruto (Preço / RPB)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]x</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: [X]x</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Ocupaçêo de Ponto de Equilíbrio</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Atual: [X]%</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Locaçêo: NNN vs Bruto</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo de Locaçêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Proprietário Paga</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Inquilino Paga</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Perfil de Risco</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Triple Net (NNN)</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Apenas estrutura</td><td class="px-3 py-2 border border-dark-600 align-top">Impostos, seguro, CAM</td><td class="px-3 py-2 border border-dark-600 align-top">Risco baixo para o proprietário, NOI previsível</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Bruto Modificado</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Algumas despesas</td><td class="px-3 py-2 border border-dark-600 align-top">Aluguel base + algumas despesas</td><td class="px-3 py-2 border border-dark-600 align-top">Divisêo moderada de risco</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Serviço Completo / Bruto</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Todas as despesas operacionais</td><td class="px-3 py-2 border border-dark-600 align-top">Apenas aluguel base</td><td class="px-3 py-2 border border-dark-600 align-top">Risco maior para o proprietário, aumento de despesas</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed">Analise a estrutura atual de locaçêo e seu impacto na estabilidade do NOI.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Cobertura de Dívida</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">NOI:                                    $[VALOR]
+RENDA OPERACIONAL LÍQUIDA (NOI):            $[VALOR]</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Principais Razões</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Métrica</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Valor</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Comparação com o Mercado</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de Capitalização (NOI / Preço)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: [X]%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preço por Pé Quadrado</td><td class="px-3 py-2 border border-dark-600 align-top">$[X]</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: $[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Preço por Unidade (multifamiliar)</td><td class="px-3 py-2 border border-dark-600 align-top">$[X]</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: $[X]</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Razão de Despesas (OpEx / RGE)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Típico: 35-50%</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Multiplicador de Aluguel Bruto (Preço / RPB)</td><td class="px-3 py-2 border border-dark-600 align-top">[X]x</td><td class="px-3 py-2 border border-dark-600 align-top">Mercado: [X]x</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Ocupação de Ponto de Equilíbrio</td><td class="px-3 py-2 border border-dark-600 align-top">[X]%</td><td class="px-3 py-2 border border-dark-600 align-top">Atual: [X]%</td></tr></tbody></table></div><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Locação: NNN vs Bruto</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Tipo de Locação</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Proprietário Paga</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Inquilino Paga</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Perfil de Risco</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Triple Net (NNN)</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Apenas estrutura</td><td class="px-3 py-2 border border-dark-600 align-top">Impostos, seguro, CAM</td><td class="px-3 py-2 border border-dark-600 align-top">Risco baixo para o proprietário, NOI previsível</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Bruto Modificado</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Algumas despesas</td><td class="px-3 py-2 border border-dark-600 align-top">Aluguel base + algumas despesas</td><td class="px-3 py-2 border border-dark-600 align-top">Divisão moderada de risco</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top"><strong>Serviço Completo / Bruto</strong></td><td class="px-3 py-2 border border-dark-600 align-top">Todas as despesas operacionais</td><td class="px-3 py-2 border border-dark-600 align-top">Apenas aluguel base</td><td class="px-3 py-2 border border-dark-600 align-top">Risco maior para o proprietário, aumento de despesas</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed">Analise a estrutura atual de locação e seu impacto na estabilidade do NOI.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Cobertura de Dívida</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">NOI:                                    $[VALOR]
 Serviço de Dívida Anual:                    $[VALOR]
-Razêo de Cobertura de Serviço de Dívida (DSCR):     [X]x
+Razão de Cobertura de Serviço de Dívida (DSCR):     [X]x
   Requisito Mínimo do Lendário:           1,25x
   Status:                               [APROVADO/REPROVADO]
 
 Fluxo de Caixa Após Serviço de Dívida:           $[VALOR]
-Retorno em Caixa sobre Caixa:                    [X]%</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Custo de Substituiçêo</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Valor do Terreno:                             $[VALOR]
-Custo de Construçêo ($[X]/FT² x [X] FT²):   $[VALOR]
+Retorno em Caixa sobre Caixa:                    [X]%</code></pre><h3 class="font-bold text-lg mt-8 mb-3 text-white">Análise de Custo de Substituição</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">Valor do Terreno:                             $[VALOR]
+Custo de Construção ($[X]/FT² x [X] FT²):   $[VALOR]
 Custos Indiretos (15-20%):                    $[VALOR]
 Lucro do Desenvolvedor (10-15%):              $[VALOR]
-Custo Total de Substituiçêo:                 $[VALOR]
+Custo Total de Substituição:                 $[VALOR]
 Preço de Venda Atual:                   $[VALOR]
-Desconto em Relaçêo à Substituiçêo:               [X]%</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Se a compra for abaixo do custo de substituiçêo, o imóvel possui uma margem de segurança embutida.</p><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Metodologia de Pontuaçêo</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Pontuaçêo Comercial (0-100)</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Categoria</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que Mede</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Renda &amp; NOI</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade do NOI, estabilidade do rol de aluguéis, potencial de crescimento da renda</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de Capitalizaçêo &amp; Valor</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Taxa de capitalizaçêo vs mercado, preço/FT², desconto em relaçêo ao custo de substituiçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Qualidade dos Inquilinos</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade de crédito, termos de locaçêo, diversificaçêo, risco de renovaçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Mercado &amp; Localizaçêo</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Fundamentos do submercado, tendências de vacância, crescimento de aluguel, absorçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Estrutura Financeira</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">DSCR, razêo de despesas, ocupaçêo de ponto de equilíbrio, capacidade de alavancagem</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Guia de Pontuaçêo:</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuaçêo</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Nota</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top">A+</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade Institucional — NOI forte, inquilinos de crédito, localizaçêo prime</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top">A</td><td class="px-3 py-2 border border-dark-600 align-top">Ativo Forte — fundamentos sólidos com potencial de valorizaçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top">B</td><td class="px-3 py-2 border border-dark-600 align-top">Médio — retornos aceitáveis com riscos identificáveis</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top">C</td><td class="px-3 py-2 border border-dark-600 align-top">Abaixo da Média — margens finas, risco de inquilino ou fraqueza de mercado</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">25-39</td><td class="px-3 py-2 border border-dark-600 align-top">D</td><td class="px-3 py-2 border border-dark-600 align-top">Em Distresse — problemas significativos exigindo expertise em recuperaçêo</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-24</td><td class="px-3 py-2 border border-dark-600 align-top">F</td><td class="px-3 py-2 border border-dark-600 align-top">Evitar — fundamentos nêo suportam investimento no preço atual</td></tr></tbody></table></div><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Avaliaçêo de Riscos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Avalie e apresente estes riscos específicos do setor comercial:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Concentraçêo de Inquilinos</strong> — Mais de 30% da renda vem de um único inquilino? O que acontece se ele sair?</li><li><strong>Renovaçêo de Locações</strong> — Quando as locações expiram? Qual é o risco e o custo de re-locaçêo?</li><li><strong>Aumento de Despesas</strong> — As despesas estêo crescendo mais rápido que os aluguéis? Risco de reavaliaçêo de impostos sobre imóveis?</li><li><strong>Manutençêo Diferida</strong> — Telhado, HVAC, estacionamento, elevadores — quais grandes CapEx estêo se aproximando?</li><li><strong>Vacância de Mercado</strong> — O submercado está com excesso de oferta? Pipeline de novas construções?</li><li><strong>Sensibilidade a Taxas de Juros</strong> — Como taxas em alta afetam taxas de capitalizaçêo e valor do imóvel?</li><li><strong>Ambiental</strong> — Problemas Fase I/II, amianto, contaminaçêo, áreas úmidas?</li><li><strong>Regulatório</strong> — Mudanças de zoneamento, controle de aluguel (multifamiliar), conformidade com ADA, atualizações de código de construçêo?</li><li><strong>Obsolescência</strong> — O imóvel está funcionalmente obsoleto? (layout de escritório, altura do teto, infraestrutura de tecnologia)</li><li><strong>Sensibilidade Econômica</strong> — Quêo resistente à recessêo é a base de inquilinos e o tipo de imóvel?</li></ol><hr class="border-dark-600 my-8"/><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salve a análise como <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">IMOVEL-COMERCIAL-[ENDEREÇO].md</code> no diretório de trabalho atual. Substitua espaços e caracteres especiais no ENDEREÇO por hífens.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Estrutura de Saída</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
+Desconto em Relação à Substituição:               [X]%</code></pre><p class="text-neutral-300 mb-4 leading-relaxed">Se a compra for abaixo do custo de substituição, o imóvel possui uma margem de segurança embutida.</p><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Metodologia de Pontuação</h2><h3 class="font-bold text-lg mt-8 mb-3 text-white">Pontuação Comercial (0-100)</h3><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Categoria</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Peso</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">O que Mede</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">Renda &amp; NOI</td><td class="px-3 py-2 border border-dark-600 align-top">25%</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade do NOI, estabilidade do rol de aluguéis, potencial de crescimento da renda</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Taxa de Capitalização &amp; Valor</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Taxa de capitalização vs mercado, preço/FT², desconto em relação ao custo de substituição</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Qualidade dos Inquilinos</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade de crédito, termos de locação, diversificação, risco de renovação</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Mercado &amp; Localização</td><td class="px-3 py-2 border border-dark-600 align-top">20%</td><td class="px-3 py-2 border border-dark-600 align-top">Fundamentos do submercado, tendências de vacância, crescimento de aluguel, absorção</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">Estrutura Financeira</td><td class="px-3 py-2 border border-dark-600 align-top">15%</td><td class="px-3 py-2 border border-dark-600 align-top">DSCR, razão de despesas, ocupação de ponto de equilíbrio, capacidade de alavancagem</td></tr></tbody></table></div><p class="text-neutral-300 mb-4 leading-relaxed"><strong>Guia de Pontuação:</strong></p><div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Pontuação</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Nota</th><th class="text-left px-3 py-2 bg-dark-800 border border-dark-600 text-primary font-semibold">Sinal</th></tr></thead><tbody><tr><td class="px-3 py-2 border border-dark-600 align-top">85-100</td><td class="px-3 py-2 border border-dark-600 align-top">A+</td><td class="px-3 py-2 border border-dark-600 align-top">Qualidade Institucional — NOI forte, inquilinos de crédito, localização prime</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">70-84</td><td class="px-3 py-2 border border-dark-600 align-top">A</td><td class="px-3 py-2 border border-dark-600 align-top">Ativo Forte — fundamentos sólidos com potencial de valorização</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">55-69</td><td class="px-3 py-2 border border-dark-600 align-top">B</td><td class="px-3 py-2 border border-dark-600 align-top">Médio — retornos aceitáveis com riscos identificáveis</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">40-54</td><td class="px-3 py-2 border border-dark-600 align-top">C</td><td class="px-3 py-2 border border-dark-600 align-top">Abaixo da Média — margens finas, risco de inquilino ou fraqueza de mercado</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">25-39</td><td class="px-3 py-2 border border-dark-600 align-top">D</td><td class="px-3 py-2 border border-dark-600 align-top">Em Distresse — problemas significativos exigindo expertise em recuperação</td></tr><tr><td class="px-3 py-2 border border-dark-600 align-top">0-24</td><td class="px-3 py-2 border border-dark-600 align-top">F</td><td class="px-3 py-2 border border-dark-600 align-top">Evitar — fundamentos não suportam investimento no preço atual</td></tr></tbody></table></div><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Avaliação de Riscos</h2><p class="text-neutral-300 mb-4 leading-relaxed">Avalie e apresente estes riscos específicos do setor comercial:</p><ol class="list-decimal pl-6 space-y-1.5 my-4 text-neutral-300 leading-relaxed marker:text-primary"><li><strong>Concentração de Inquilinos</strong> — Mais de 30% da renda vem de um único inquilino? O que acontece se ele sair?</li><li><strong>Renovação de Locações</strong> — Quando as locações expiram? Qual é o risco e o custo de re-locação?</li><li><strong>Aumento de Despesas</strong> — As despesas estão crescendo mais rápido que os aluguéis? Risco de reavaliação de impostos sobre imóveis?</li><li><strong>Manutenção Diferida</strong> — Telhado, HVAC, estacionamento, elevadores — quais grandes CapEx estão se aproximando?</li><li><strong>Vacância de Mercado</strong> — O submercado está com excesso de oferta? Pipeline de novas construções?</li><li><strong>Sensibilidade a Taxas de Juros</strong> — Como taxas em alta afetam taxas de capitalização e valor do imóvel?</li><li><strong>Ambiental</strong> — Problemas Fase I/II, amianto, contaminação, áreas úmidas?</li><li><strong>Regulatório</strong> — Mudanças de zoneamento, controle de aluguel (multifamiliar), conformidade com ADA, atualizações de código de construção?</li><li><strong>Obsolescência</strong> — O imóvel está funcionalmente obsoleto? (layout de escritório, altura do teto, infraestrutura de tecnologia)</li><li><strong>Sensibilidade Econômica</strong> — Quão resistente à recessão é a base de inquilinos e o tipo de imóvel?</li></ol><hr class="border-dark-600 my-8"><h2 class="font-bold text-xl sm:text-2xl mt-8 mb-3 text-white">Formato de Saída</h2><p class="text-neutral-300 mb-4 leading-relaxed">Salve a análise como <code class="px-1.5 py-0.5 rounded bg-dark-700 text-primary text-[0.85em] font-mono">IMOVEL-COMERCIAL-[ENDEREÇO].md</code> no diretório de trabalho atual. Substitua espaços e caracteres especiais no ENDEREÇO por hífens.</p><h3 class="font-bold text-lg mt-8 mb-3 text-white">Estrutura de Saída</h3><pre class="bg-dark-800 border border-dark-600 rounded-lg p-4 overflow-x-auto my-4 text-sm leading-relaxed"><code class="font-mono text-neutral-200 whitespace-pre">
 # Análise de Imóvel Comercial: [ENDEREÇO COMPLETO]
 
-&gt; **AVISO:** Apenas para fins educacionais/pesquisa. Nêo constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais imobiliários licenciados.
+&gt; **AVISO:** Apenas para fins educacionais/pesquisa. Não constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais imobiliários licenciados.
 
 **Data da Análise:** [DATA]
 **Tipo de Imóvel:** [Escritório / Varejo / Industrial / Uso Misto / Multifamiliar 5+]
 **Classe do Edifício:** [A / B / C]
-**Pontuaçêo Comercial:** [X]/100 ([NOTA])
+**Pontuação Comercial:** [X]/100 ([NOTA])
 
 ---
 
@@ -178,18 +86,18 @@ Desconto em Relaçêo à Substituiçêo:               [X]%</code></pre><p class
 | Pé Quadrado Locável | [X] SF |
 | Preço por SF | $[X] |
 | Receita Operacional Líquida (NOI) | $[X] |
-| Taxa de Capitalizaçêo (Cap Rate) | [X]% |
-| Taxa de Capitalizaçêo de Mercado | [X]% |
-| Ocupaçêo | [X]% |
-| Razêo de Despesas | [X]% |
+| Taxa de Capitalização (Cap Rate) | [X]% |
+| Taxa de Capitalização de Mercado | [X]% |
+| Ocupação | [X]% |
+| Razão de Despesas | [X]% |
 | DSCR | [X]x |
 | Retorno em Caixa (Cash-on-Cash) | [X]% |
 
 ---
 
-## 1. Visêo Geral do Imóvel
+## 1. Visão Geral do Imóvel
 
-[Especificações do edifício, estado de conservaçêo, contexto da localizaçêo, classificaçêo do tipo de imóvel]
+[Especificações do edifício, estado de conservação, contexto da localização, classificação do tipo de imóvel]
 
 ---
 
@@ -208,31 +116,31 @@ Desconto em Relaçêo à Substituiçêo:               [X]%</code></pre><p class
 ### Despesas Operacionais
 [Tabela: Categoria, Valor Anual, Por SF]
 
-### Análise da Razêo de Despesas
-[Comparaçêo com faixas típicas para este tipo de imóvel]
+### Análise da Razão de Despesas
+[Comparação com faixas típicas para este tipo de imóvel]
 
 ---
 
-## 4. Análise de NOI e Taxa de Capitalizaçêo
+## 4. Análise de NOI e Taxa de Capitalização
 
 [Cálculo completo do NOI]
-[Comparaçêo da taxa de capitalizaçêo com o mercado e histórico]
+[Comparação da taxa de capitalização com o mercado e histórico]
 
 ---
 
 ## 5. Análise de Inquilinos
 
-### Avaliaçêo da Qualidade dos Inquilinos
-[Tabela: Inquilino, Qualidade de Crédito, Contrato Restante, Opções de Renovaçêo, Risco]
+### Avaliação da Qualidade dos Inquilinos
+[Tabela: Inquilino, Qualidade de Crédito, Contrato Restante, Opções de Renovação, Risco]
 
 ### Cronograma de Vencimento de Contratos
-[Tabela ou gráfico mostrando a renovaçêo de contratos por ano]
+[Tabela ou gráfico mostrando a renovação de contratos por ano]
 
 ---
 
-## 6. Análise de Locaçêo NNN vs Bruta
+## 6. Análise de Locação NNN vs Bruta
 
-[Análise da estrutura atual de locaçêo e impacto no risco do proprietário]
+[Análise da estrutura atual de locação e impacto no risco do proprietário]
 
 ---
 
@@ -244,17 +152,17 @@ Desconto em Relaçêo à Substituiçêo:               [X]%</code></pre><p class
 
 ## 8. Vendas Comparáveis de Mercado
 
-[Tabela: Endereço, Preço de Venda, SF, Preço/SF, Taxa de Capitalizaçêo, Data]
+[Tabela: Endereço, Preço de Venda, SF, Preço/SF, Taxa de Capitalização, Data]
 
 ---
 
-## 9. Análise de Custo de Substituiçêo
+## 9. Análise de Custo de Substituição
 
-[Comparaçêo entre construir e comprar]
+[Comparação entre construir e comprar]
 
 ---
 
-## 10. Oportunidades de Valorizaçêo
+## 10. Oportunidades de Valorização
 
 [Formas potenciais de aumentar o NOI: aumentar aluguéis, reduzir vacância, cortar despesas, recontratar inquilinos, reposicionar]
 
@@ -266,46 +174,33 @@ Desconto em Relaçêo à Substituiçêo:               [X]%</code></pre><p class
 
 ---
 
-## 12. Conclusêo
+## 12. Conclusão
 
 [2-3 frases: Este é um bom investimento comercial? O que sustenta a tese? Qual é o maior risco?]
 
 ---
 
-*AVISO: Apenas para fins educacionais/pesquisa. Nêo constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais imobiliários licenciados. Projeções de NOI, taxas de capitalizaçêo e avaliações sêo estimativas baseadas em dados disponíveis.*
+*AVISO: Apenas para fins educacionais/pesquisa. Não constitui aconselhamento financeiro ou de investimento. Consulte sempre profissionais imobiliários licenciados. Projeções de NOI, taxas de capitalização e avaliações são estimativas baseadas em dados disponíveis.*
 
 ---
 
 ## Regras de Qualidade
 
-1. **Verificar NOI** — Nêo aceite o NOI fornecido pelo vendedor como valor final. Reconstrua a partir do rol de inquilinos e despesas de mercado.
+1. **Verificar NOI** — Não aceite o NOI fornecido pelo vendedor como valor final. Reconstrua a partir do rol de inquilinos e despesas de mercado.
 2. **Pro forma vs real** — Distinga sempre entre NOI em vigor (in-place) e NOI pro forma (projetado).
-3. **Taxas de capitalizaçêo de mercado** — Utilize taxas de capitalizaçêo locais e específicas para o tipo de imóvel, nêo médias nacionais.
-4. **Due diligence do inquilino** — Pesquise a qualidade de crédito dos inquilinos. Um edifício cheio com inquilinos fracos nêo é estável.
+3. **Taxas de capitalização de mercado** — Utilize taxas de capitalização locais e específicas para o tipo de imóvel, não médias nacionais.
+4. **Due diligence do inquilino** — Pesquise a qualidade de crédito dos inquilinos. Um edifício cheio com inquilinos fracos não é estável.
 5. **Auditoria de despesas** — Compare as despesas reportadas com as normas de mercado. Sinalize anomalias.
-6. **Itens abaixo da linha** — Exclua serviço da dívida, depreciaçêo e imposto de renda do NOI.
-7. **Underwriting conservador** — Use vacância de mercado (nêo zero), crescimento de aluguel realista e reservas adequadas.
+6. **Itens abaixo da linha** — Exclua serviço da dívida, depreciação e imposto de renda do NOI.
+7. **Underwriting conservador** — Use vacância de mercado (não zero), crescimento de aluguel realista e reservas adequadas.
 8. **Sem emojis** — Use apenas avaliações e sinais baseados em texto.
 
 --- skills/realestate-neighborhood/SKILL.md ---
 ---
 name: realestate-neighborhood
-description: Análise de Bairro — escolas, criminalidade, caminhabilidade, demografia, comodidades, trajetória de crescimento e risco de desastres naturais com Pontuaçêo de Bairro (0-100)
+description: Análise de Bairro — escolas, criminalidade, caminhabilidade, demografia, comodidades, trajetória de crescimento e risco de desastres naturais com Pontuação de Bairro (0-100)
 ---
-</code></pre>
-</article>
-<div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-4-12.html">← Módulo 4.12</a>
-<a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="modulo-4-14.html">Módulo 4.14 →</a>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+</code></pre> </article> <div class="mt-12 pt-8 border-t border-dark-600 flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-4-12.html">← Módulo 4.12</a> <a class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors" href="modulo-4-14.html">Módulo 4.14 →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Times de IA — Grupo 1 · Material educacional | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -316,7 +211,45 @@ description: Análise de Bairro — escolas, criminalidade, caminhabilidade, dem
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
