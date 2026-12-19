@@ -1,10 +1,10 @@
-[![arckhe-curso-times-de-ia — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/)
+[![arckhe-curso-times-de-ia — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/guia/)
 
 # arckhe-curso-times-de-ia — ARCKHÉ AI
 
 Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
 
-**URL:** https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/
+**URL:** https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/guia/
 
 ## Estrutura
 
@@ -22,7 +22,7 @@ Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
 
 ## Navegação
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/)
+- [Página publicada](https://linnoff88-dev.github.io/arckhe-curso-times-de-ia/guia/)
 - [Repositório](https://github.com/linnoff88-dev/arckhe-curso-times-de-ia)
 
 ---
